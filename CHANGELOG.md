@@ -24,3 +24,8 @@
 ## v0.1.5
 - Adaptive top menu replaces permanent sidebar.
 - News source directory with household-relevance topic filters; no claim of live ingestion.
+
+## v0.2.0
+- Official PIB RSS candidate collector with date filtering, deduplication and relevance ranking; candidates remain unpublished workflow artifacts.
+- Reviewed multilingual starter edition, source dates, radio playlist and hypothetical household cost calculator.
+- Commercial publishers remain links; human editorial review and browser acceptance required.

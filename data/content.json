@@ -67,7 +67,7 @@
       "language": "Language",
       "explore": "Explore",
       "newsTitle": "News that matters to your household",
-      "newsNote": "Follow these sources for verified updates. This edition is a source directory, not an automatically refreshed news feed.",
+      "newsNote": "Reviewed stories are separate from automatically collected, unpublished candidates. Check source dates.",
       "living": "Cost of living",
       "jobs": "Jobs & income",
       "banking": "Savings & banking",
@@ -76,7 +76,29 @@
       "allTopics": "All topics",
       "readSource": "Read source",
       "lookFor": "What to look for",
-      "newsSources": "News sources"
+      "newsSources": "News sources",
+      "briefing": "Daily briefing",
+      "reviewed": "Reviewed editorial stories",
+      "noStories": "No reviewed stories for this topic.",
+      "archive": "Older reviewed story — not breaking news",
+      "play": "Play briefing",
+      "pause": "Pause",
+      "resume": "Resume",
+      "next": "Next",
+      "previous": "Previous",
+      "speed": "Speed",
+      "radioDone": "Briefing finished",
+      "scenario": "Household impact calculator",
+      "scenarioNote": "Illustration only: enter your own monthly expense and hypothetical percentage change. This is not a forecast.",
+      "monthlyCost": "Monthly expense (₹)",
+      "costChange": "Hypothetical change (%)",
+      "monthlyImpact": "Monthly expense change",
+      "budgetAfter": "Remaining budget after change",
+      "invalidScenario": "Enter valid amounts and a change between -100% and 100%.",
+      "sourceDate": "Published",
+      "sourceDirectory": "More news sources",
+      "noRadio": "No reviewed stories to play.",
+      "sourceLabel": "Source"
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -145,7 +167,7 @@
       "language": "भाषा",
       "explore": "देखें",
       "newsTitle": "आपके परिवार के लिए महत्वपूर्ण समाचार",
-      "newsNote": "सत्यापित जानकारी के लिए इन स्रोतों को देखें। यह स्रोत सूची है, स्वतः अपडेट होने वाला समाचार फ़ीड नहीं।",
+      "newsNote": "समीक्षित समाचार स्वतः एकत्रित अप्रकाशित सामग्री से अलग हैं। स्रोत की तारीख देखें।",
       "living": "जीवन यापन खर्च",
       "jobs": "रोजगार और आय",
       "banking": "बचत और बैंकिंग",
@@ -154,7 +176,29 @@
       "allTopics": "सभी विषय",
       "readSource": "स्रोत पढ़ें",
       "lookFor": "क्या देखें",
-      "newsSources": "समाचार स्रोत"
+      "newsSources": "समाचार स्रोत",
+      "briefing": "दैनिक समाचार",
+      "reviewed": "समीक्षित समाचार",
+      "noStories": "इस विषय में समीक्षित समाचार नहीं हैं।",
+      "archive": "पुराना समीक्षित समाचार — ताज़ा खबर नहीं",
+      "play": "समाचार सुनें",
+      "pause": "विराम",
+      "resume": "जारी रखें",
+      "next": "अगला",
+      "previous": "पिछला",
+      "speed": "गति",
+      "radioDone": "समाचार समाप्त",
+      "scenario": "परिवार पर प्रभाव की गणना",
+      "scenarioNote": "केवल उदाहरण: अपना मासिक खर्च और काल्पनिक प्रतिशत बदलाव दर्ज करें। यह पूर्वानुमान नहीं है।",
+      "monthlyCost": "मासिक खर्च (₹)",
+      "costChange": "काल्पनिक बदलाव (%)",
+      "monthlyImpact": "मासिक खर्च में बदलाव",
+      "budgetAfter": "बदलाव के बाद शेष बजट",
+      "invalidScenario": "वैध राशि और -100% से 100% के बीच बदलाव दर्ज करें।",
+      "sourceDate": "प्रकाशित",
+      "sourceDirectory": "अधिक समाचार स्रोत",
+      "noRadio": "सुनने के लिए समीक्षित समाचार नहीं हैं।",
+      "sourceLabel": "स्रोत"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -223,7 +267,7 @@
       "language": "ಭಾಷೆ",
       "explore": "ಅನ್ವೇಷಿಸಿ",
       "newsTitle": "ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಮುಖ್ಯವಾದ ಸುದ್ದಿ",
-      "newsNote": "ಪರಿಶೀಲಿತ ಮಾಹಿತಿಗಾಗಿ ಈ ಮೂಲಗಳನ್ನು ನೋಡಿ. ಇದು ಮೂಲಗಳ ಪಟ್ಟಿ, ಸ್ವಯಂಚಾಲಿತ ಸುದ್ದಿ ಫೀಡ್ ಅಲ್ಲ.",
+      "newsNote": "ಪರಿಶೀಲಿಸಿದ ಸುದ್ದಿಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಂಗ್ರಹಿಸಿದ ಅಪ್ರಕಟಿತ ವಿಷಯದಿಂದ ಪ್ರತ್ಯೇಕ. ಮೂಲದ ದಿನಾಂಕ ನೋಡಿ.",
       "living": "ಜೀವನ ವೆಚ್ಚ",
       "jobs": "ಉದ್ಯೋಗ ಮತ್ತು ಆದಾಯ",
       "banking": "ಉಳಿತಾಯ ಮತ್ತು ಬ್ಯಾಂಕಿಂಗ್",
@@ -232,7 +276,29 @@
       "allTopics": "ಎಲ್ಲ ವಿಷಯಗಳು",
       "readSource": "ಮೂಲ ಓದಿ",
       "lookFor": "ಏನು ಗಮನಿಸಬೇಕು",
-      "newsSources": "ಸುದ್ದಿ ಮೂಲಗಳು"
+      "newsSources": "ಸುದ್ದಿ ಮೂಲಗಳು",
+      "briefing": "ದಿನದ ಸುದ್ದಿ",
+      "reviewed": "ಪರಿಶೀಲಿಸಿದ ಸುದ್ದಿಗಳು",
+      "noStories": "ಈ ವಿಷಯದಲ್ಲಿ ಪರಿಶೀಲಿಸಿದ ಸುದ್ದಿಗಳಿಲ್ಲ.",
+      "archive": "ಹಳೆಯ ಪರಿಶೀಲಿಸಿದ ಸುದ್ದಿ — ತಾಜಾ ಸುದ್ದಿ ಅಲ್ಲ",
+      "play": "ಸುದ್ದಿ ಕೇಳಿ",
+      "pause": "ವಿರಾಮ",
+      "resume": "ಮುಂದುವರಿಸಿ",
+      "next": "ಮುಂದಿನದು",
+      "previous": "ಹಿಂದಿನದು",
+      "speed": "ವೇಗ",
+      "radioDone": "ಸುದ್ದಿ ಮುಗಿದಿದೆ",
+      "scenario": "ಕುಟುಂಬದ ಪರಿಣಾಮ ಲೆಕ್ಕಾಚಾರ",
+      "scenarioNote": "ಉದಾಹರಣೆ ಮಾತ್ರ: ನಿಮ್ಮ ಮಾಸಿಕ ವೆಚ್ಚ ಮತ್ತು ಕಾಲ್ಪನಿಕ ಶೇಕಡಾ ಬದಲಾವಣೆ ನಮೂದಿಸಿ. ಇದು ಮುನ್ಸೂಚನೆಯಲ್ಲ.",
+      "monthlyCost": "ಮಾಸಿಕ ವೆಚ್ಚ (₹)",
+      "costChange": "ಕಾಲ್ಪನಿಕ ಬದಲಾವಣೆ (%)",
+      "monthlyImpact": "ಮಾಸಿಕ ವೆಚ್ಚ ಬದಲಾವಣೆ",
+      "budgetAfter": "ಬದಲಾವಣೆಯ ನಂತರ ಉಳಿದ ಬಜೆಟ್",
+      "invalidScenario": "ಮಾನ್ಯ ಮೊತ್ತ ಮತ್ತು -100% ರಿಂದ 100% ಬದಲಾವಣೆ ನಮೂದಿಸಿ.",
+      "sourceDate": "ಪ್ರಕಟಣೆ",
+      "sourceDirectory": "ಇನ್ನಷ್ಟು ಸುದ್ದಿ ಮೂಲಗಳು",
+      "noRadio": "ಕೇಳಲು ಪರಿಶೀಲಿಸಿದ ಸುದ್ದಿಗಳಿಲ್ಲ.",
+      "sourceLabel": "ಮೂಲ"
     }
   },
   "articles": [
@@ -588,5 +654,53 @@
         "jobs"
       ]
     }
-  ]
+  ],
+  "newsEdition": {
+    "reviewedOn": "2026-12-12",
+    "stories": [
+      {
+        "id": "food-security-20261210",
+        "date": "2026-12-10",
+        "source": "Press Information Bureau",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348077&lang=1&reg=6",
+        "topics": [
+          "living",
+          "schemes"
+        ],
+        "score": 90,
+        "title": {
+          "en": "Food support and the household budget",
+          "hi": "खाद्य सहायता और परिवार का बजट",
+          "kn": "ಆಹಾರ ನೆರವು ಮತ್ತು ಕುಟುಂಬದ ಬಜೆಟ್"
+        },
+        "body": {
+          "en": "A government discussion highlighted how food assistance can ease household spending. For families, the useful question is whether they qualify for existing food support, not whether a national poverty statistic changes their own entitlement. Check current eligibility and ration information through official channels. No new benefit is promised by this report.",
+          "hi": "सरकारी चर्चा में बताया गया कि खाद्य सहायता परिवार का खर्च कम कर सकती है। परिवार के लिए महत्वपूर्ण प्रश्न मौजूदा सहायता की पात्रता है, न कि राष्ट्रीय गरीबी आँकड़े से अपना अधिकार बदलना। आधिकारिक माध्यमों से राशन और पात्रता की जानकारी जाँचें। इस रिपोर्ट में नए लाभ का वादा नहीं है।",
+          "kn": "ಆಹಾರ ನೆರವು ಕುಟುಂಬದ ವೆಚ್ಚವನ್ನು ಕಡಿಮೆ ಮಾಡಬಹುದು ಎಂದು ಸರ್ಕಾರಿ ಚರ್ಚೆ ತಿಳಿಸಿದೆ. ಕುಟುಂಬಕ್ಕೆ ಮುಖ್ಯವಾದುದು ಈಗಿರುವ ನೆರವಿನ ಅರ್ಹತೆ; ರಾಷ್ಟ್ರೀಯ ಬಡತನದ ಅಂಕಿಅಂಶದಿಂದ ತಮ್ಮ ಹಕ್ಕು ಬದಲಾಗುವುದಿಲ್ಲ. ಅಧಿಕೃತ ಮಾರ್ಗಗಳಿಂದ ಪಡಿತರ ಮತ್ತು ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ. ಈ ವರದಿಯಲ್ಲಿ ಹೊಸ ಸೌಲಭ್ಯದ ಭರವಸೆ ಇಲ್ಲ."
+        }
+      },
+      {
+        "id": "inclusion-20261201",
+        "date": "2026-12-01",
+        "source": "Press Information Bureau",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344145&lang=1&reg=3",
+        "topics": [
+          "jobs",
+          "schemes",
+          "banking"
+        ],
+        "score": 75,
+        "title": {
+          "en": "Employment and public assistance: what to check",
+          "hi": "रोजगार और सरकारी सहायता: क्या जाँचें",
+          "kn": "ಉದ್ಯೋಗ ಮತ್ತು ಸಾರ್ವಜನಿಕ ನೆರವು: ಏನು ಪರಿಶೀಲಿಸಬೇಕು"
+        },
+        "body": {
+          "en": "A PIB overview discusses employment and public assistance in India's poverty reduction. National progress does not establish that a particular household has qualified for a benefit or obtained a job. Check official employment listings and scheme eligibility; avoid agents demanding payment for guaranteed jobs or benefits.",
+          "hi": "पीआईबी के विवरण में गरीबी घटाने में रोजगार और सरकारी सहायता की भूमिका बताई गई है। राष्ट्रीय प्रगति से किसी परिवार की पात्रता या नौकरी सुनिश्चित नहीं होती। आधिकारिक रोजगार सूची और योजना पात्रता जाँचें; पक्की नौकरी या लाभ के नाम पर पैसे माँगने वालों से बचें।",
+          "kn": "ಭಾರತದಲ್ಲಿ ಬಡತನ ಕಡಿತಕ್ಕೆ ಉದ್ಯೋಗ ಮತ್ತು ಸಾರ್ವಜನಿಕ ನೆರವಿನ ಪಾತ್ರವನ್ನು PIB ವಿವರಿಸಿದೆ. ರಾಷ್ಟ್ರೀಯ ಪ್ರಗತಿಯಿಂದ ನಿರ್ದಿಷ್ಟ ಕುಟುಂಬಕ್ಕೆ ಉದ್ಯೋಗ ಅಥವಾ ಸೌಲಭ್ಯ ಖಚಿತವಾಗುವುದಿಲ್ಲ. ಅಧಿಕೃತ ಉದ್ಯೋಗ ಪಟ್ಟಿ ಮತ್ತು ಯೋಜನೆಯ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ; ಖಚಿತ ಉದ್ಯೋಗ ಅಥವಾ ಸೌಲಭ್ಯಕ್ಕಾಗಿ ಹಣ ಕೇಳುವವರಿಂದ ದೂರವಿರಿ."
+        }
+      }
+    ]
+  }
 }
