@@ -149,7 +149,15 @@
       "footerInformation": "Information",
       "footerRisk": "Education only. Investments involve risk; returns are not guaranteed. Health information is not medical advice.",
       "footerCopyright": "HealthyMoney — an independent educational initiative.",
-      "footerGithub": "Project on GitHub"
+      "footerGithub": "Project on GitHub",
+      "articleSummary": "In this article",
+      "keyPoints": "Key points",
+      "takeaway": "What this means in everyday life",
+      "furtherLearning": "Further learning",
+      "readOriginal": "Read the original source",
+      "sourceContext": "What you can learn here",
+      "householdUse": "Why it may matter to your household",
+      "lessonPoints": "Practical points to remember"
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -300,7 +308,15 @@
       "footerInformation": "जानकारी",
       "footerRisk": "केवल शिक्षा। निवेश में जोखिम है; रिटर्न की गारंटी नहीं। स्वास्थ्य जानकारी चिकित्सा सलाह नहीं है।",
       "footerCopyright": "HealthyMoney — स्वतंत्र शैक्षिक पहल।",
-      "footerGithub": "GitHub प्रोजेक्ट"
+      "footerGithub": "GitHub प्रोजेक्ट",
+      "articleSummary": "इस लेख में",
+      "keyPoints": "मुख्य बातें",
+      "takeaway": "रोज़मर्रा के जीवन में इसका अर्थ",
+      "furtherLearning": "आगे सीखें",
+      "readOriginal": "मूल स्रोत पढ़ें",
+      "sourceContext": "यहाँ क्या जान सकते हैं",
+      "householdUse": "यह आपके परिवार के लिए क्यों उपयोगी है",
+      "lessonPoints": "याद रखने योग्य व्यावहारिक बातें"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -451,7 +467,15 @@
       "footerInformation": "ಮಾಹಿತಿ",
       "footerRisk": "ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಮಾತ್ರ. ಹೂಡಿಕೆಯಲ್ಲಿ ಅಪಾಯವಿದೆ; ಆದಾಯಕ್ಕೆ ಖಾತರಿ ಇಲ್ಲ. ಆರೋಗ್ಯ ಮಾಹಿತಿ ವೈದ್ಯಕೀಯ ಸಲಹೆಯಲ್ಲ.",
       "footerCopyright": "HealthyMoney — ಸ್ವತಂತ್ರ ಶೈಕ್ಷಣಿಕ ಉಪಕ್ರಮ.",
-      "footerGithub": "GitHub ಪ್ರಾಜೆಕ್ಟ್"
+      "footerGithub": "GitHub ಪ್ರಾಜೆಕ್ಟ್",
+      "articleSummary": "ಈ ಲೇಖನದಲ್ಲಿ",
+      "keyPoints": "ಮುಖ್ಯ ಅಂಶಗಳು",
+      "takeaway": "ದೈನಂದಿನ ಜೀವನದಲ್ಲಿ ಇದರ ಅರ್ಥ",
+      "furtherLearning": "ಇನ್ನಷ್ಟು ಕಲಿಯಿರಿ",
+      "readOriginal": "ಮೂಲ ಲೇಖನ ಓದಿ",
+      "sourceContext": "ಇಲ್ಲಿ ಏನು ತಿಳಿಯಬಹುದು",
+      "householdUse": "ಇದು ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಏಕೆ ಮುಖ್ಯ",
+      "lessonPoints": "ನೆನಪಿಡಬೇಕಾದ ಪ್ರಾಯೋಗಿಕ ಅಂಶಗಳು"
     }
   },
   "articles": [
@@ -468,7 +492,39 @@
         "en": "Start by recording every expense. Separate needs from wants. Keep money for essential travel and study costs accessible. Learn how inflation reduces purchasing power. Compare fees before opening an account. Never share an OTP.",
         "hi": "हर खर्च लिखें। जरूरत और इच्छा अलग करें। पढ़ाई और यात्रा के लिए नकदी रखें। महंगाई और शुल्क समझें। ओटीपी साझा न करें।",
         "kn": "ಪ್ರತಿ ವೆಚ್ಚ ದಾಖಲಿಸಿ. ಅಗತ್ಯ ಮತ್ತು ಆಸೆ ಬೇರ್ಪಡಿಸಿ. ಓದು ಮತ್ತು ಪ್ರಯಾಣಕ್ಕೆ ಹಣ ಇರಿಸಿ. ಹಣದುಬ್ಬರ ಮತ್ತು ಶುಲ್ಕ ತಿಳಿಯಿರಿ. OTP ಹಂಚಬೇಡಿ."
-      }
+      },
+      "details": {
+        "en": "A small amount becomes easier to manage when you give every rupee a purpose. For one week, note purchases, travel, mobile data, snacks and study costs. At the end, separate essential spending from optional spending. This is not about feeling guilty; it is about noticing patterns and choosing what matters most. Keep money needed soon in an accessible account. Before opening a bank account or using a payment service, compare minimum-balance rules, fees and safety features. Never disclose an OTP, PIN or password to anyone claiming to help you.",
+        "hi": "छोटी रकम का प्रबंधन तब आसान होता है जब हर रुपये का उद्देश्य तय हो। एक सप्ताह तक खरीदारी, यात्रा, मोबाइल डेटा, नाश्ता और पढ़ाई का खर्च लिखें। फिर जरूरी और वैकल्पिक खर्च अलग करें। इसका उद्देश्य अपराधबोध नहीं, बल्कि आदतों को समझना है। जल्द चाहिए पैसा ऐसी जगह रखें जहाँ आसानी से मिल सके। बैंक खाता या भुगतान सेवा चुनने से पहले न्यूनतम बैलेंस, शुल्क और सुरक्षा नियम देखें। किसी को भी OTP, PIN या पासवर्ड न बताएं।",
+        "kn": "ಪ್ರತಿ ರೂಪಾಯಿಗೂ ಉದ್ದೇಶ ನೀಡಿದರೆ ಸಣ್ಣ ಮೊತ್ತವನ್ನೂ ಸುಲಭವಾಗಿ ನಿರ್ವಹಿಸಬಹುದು. ಒಂದು ವಾರ ಖರೀದಿ, ಪ್ರಯಾಣ, ಮೊಬೈಲ್ ಡೇಟಾ, ತಿಂಡಿ ಮತ್ತು ಓದಿನ ವೆಚ್ಚ ದಾಖಲಿಸಿ. ನಂತರ ಅಗತ್ಯ ಮತ್ತು ಐಚ್ಛಿಕ ವೆಚ್ಚ ಬೇರ್ಪಡಿಸಿ. ತಪ್ಪು ಹುಡುಕುವುದು ಉದ್ದೇಶವಲ್ಲ; ಅಭ್ಯಾಸಗಳನ್ನು ತಿಳಿದುಕೊಳ್ಳುವುದು ಮುಖ್ಯ. ಶೀಘ್ರದಲ್ಲೇ ಬೇಕಾಗುವ ಹಣವನ್ನು ಸುಲಭವಾಗಿ ಪಡೆಯಬಹುದಾದ ಖಾತೆಯಲ್ಲಿ ಇರಿಸಿ. ಬ್ಯಾಂಕ್ ಖಾತೆ ಅಥವಾ ಪಾವತಿ ಸೇವೆ ಆಯ್ಕೆಮಾಡುವ ಮೊದಲು ಕನಿಷ್ಠ ಬಾಕಿ, ಶುಲ್ಕ ಮತ್ತು ಸುರಕ್ಷತಾ ನಿಯಮ ಪರಿಶೀಲಿಸಿ. OTP, PIN ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ."
+      },
+      "points": {
+        "en": [
+          "Write down every expense for seven days, including small cash purchases.",
+          "Separate needs such as food, travel and study materials from optional purchases.",
+          "Compare account fees and minimum-balance conditions before choosing a service.",
+          "Protect OTPs, PINs and passwords; a genuine support person will not ask you to disclose them."
+        ],
+        "hi": [
+          "सात दिन तक छोटे नकद खर्च सहित हर खर्च लिखें।",
+          "भोजन, यात्रा और पढ़ाई जैसी जरूरतों को वैकल्पिक खरीदारी से अलग करें।",
+          "सेवा चुनने से पहले खाता शुल्क और न्यूनतम बैलेंस की शर्तें तुलना करें।",
+          "OTP, PIN और पासवर्ड सुरक्षित रखें; असली सहायता कर्मी इन्हें बताने को नहीं कहेगा।"
+        ],
+        "kn": [
+          "ಸಣ್ಣ ನಗದು ಖರೀದಿಗಳೂ ಸೇರಿದಂತೆ ಏಳು ದಿನಗಳ ಎಲ್ಲಾ ವೆಚ್ಚ ದಾಖಲಿಸಿ.",
+          "ಆಹಾರ, ಪ್ರಯಾಣ ಮತ್ತು ಓದು ಮುಂತಾದ ಅಗತ್ಯಗಳನ್ನು ಐಚ್ಛಿಕ ಖರೀದಿಯಿಂದ ಬೇರ್ಪಡಿಸಿ.",
+          "ಸೇವೆ ಆಯ್ಕೆಮಾಡುವ ಮೊದಲು ಖಾತೆ ಶುಲ್ಕ ಮತ್ತು ಕನಿಷ್ಠ ಬಾಕಿ ನಿಯಮ ಹೋಲಿಸಿ.",
+          "OTP, PIN ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಿಸಿ; ನಿಜವಾದ ಸಹಾಯ ಸಿಬ್ಬಂದಿ ಅವನ್ನು ಕೇಳುವುದಿಲ್ಲ."
+        ]
+      },
+      "takeaway": {
+        "en": "A simple written record can reveal one or two expenses you can adjust without cutting essentials. Start with awareness, not risky shortcuts.",
+        "hi": "लिखित हिसाब से ऐसे एक-दो खर्च दिख सकते हैं जिन्हें जरूरी चीजें घटाए बिना बदला जा सकता है। शुरुआत समझ से करें, जोखिम भरे तरीकों से नहीं।",
+        "kn": "ಸರಳ ಲೆಕ್ಕವು ಅಗತ್ಯಗಳನ್ನು ಕಡಿತಗೊಳಿಸದೆ ಬದಲಾಯಿಸಬಹುದಾದ ಒಂದು ಅಥವಾ ಎರಡು ವೆಚ್ಚಗಳನ್ನು ತೋರಿಸಬಹುದು. ಅಪಾಯಕಾರಿ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳಲ್ಲ, ಅರಿವಿನಿಂದ ಆರಂಭಿಸಿ."
+      },
+      "resourceTitle": "RBI Financial Education",
+      "resourceUrl": "https://www.rbi.org.in/FinancialEducation/"
     },
     {
       "id": "lesson-2",
@@ -483,7 +539,39 @@
         "en": "List essential monthly expenses before discretionary spending. An emergency reserve can reduce dependence on expensive debt. Compare interest rates and withdrawal rules. Market investments fluctuate and cannot replace guaranteed income.",
         "hi": "पहले जरूरी मासिक खर्च लिखें। आपात निधि महंगे कर्ज पर निर्भरता घटा सकती है। ब्याज और निकासी नियम समझें। बाजार निवेश में उतार चढ़ाव होता है।",
         "kn": "ಮೊದಲು ಅಗತ್ಯ ಮಾಸಿಕ ವೆಚ್ಚ ಬರೆಯಿರಿ. ತುರ್ತು ನಿಧಿ ದುಬಾರಿ ಸಾಲದ ಅವಲಂಬನೆ ಕಡಿಮೆ ಮಾಡಬಹುದು. ಬಡ್ಡಿ ಮತ್ತು ಹಿಂಪಡೆಯುವ ನಿಯಮ ತಿಳಿಯಿರಿ. ಮಾರುಕಟ್ಟೆ ಹೂಡಿಕೆ ಏರಿಳಿತ ಹೊಂದಿದೆ."
-      }
+      },
+      "details": {
+        "en": "A salary is easier to plan when fixed commitments are visible before the month begins. List rent, food, utilities, travel, school costs, loan payments and medicines. Set aside these essentials before deciding what is available for optional spending. If income varies, plan using a conservative estimate rather than assuming the best month will repeat. An emergency reserve can help meet an unexpected bill without immediately borrowing, but build it gradually according to your circumstances. When comparing loans or credit cards, look at the total cost, fees, repayment dates and consequences of missing a payment—not only the advertised rate. Investments can fluctuate and should not be treated as guaranteed monthly income.",
+        "hi": "महीने की शुरुआत से पहले तय खर्च स्पष्ट हों तो वेतन का प्रबंधन आसान होता है। किराया, भोजन, बिजली-पानी, यात्रा, स्कूल, EMI और दवाइयाँ लिखें। वैकल्पिक खर्च तय करने से पहले जरूरी रकम अलग रखें। आय बदलती हो तो अच्छे महीने की उम्मीद के बजाय सावधानीपूर्ण अनुमान से योजना बनाएं। आपात बचत अचानक बिल के समय तुरंत कर्ज लेने से बचा सकती है; इसे अपनी क्षमता के अनुसार धीरे-धीरे बनाएं। ऋण या क्रेडिट कार्ड तुलना करते समय केवल विज्ञापित ब्याज नहीं, कुल लागत, शुल्क, भुगतान तारीख और देर होने के परिणाम देखें। बाजार निवेश बदलते रहते हैं; इन्हें पक्की मासिक आय न मानें।",
+        "kn": "ತಿಂಗಳು ಆರಂಭವಾಗುವ ಮೊದಲು ನಿಗದಿತ ಬದ್ಧತೆಗಳನ್ನು ತಿಳಿದಿದ್ದರೆ ವೇತನ ನಿರ್ವಹಣೆ ಸುಲಭ. ಬಾಡಿಗೆ, ಆಹಾರ, ವಿದ್ಯುತ್, ಪ್ರಯಾಣ, ಶಾಲಾ ವೆಚ್ಚ, ಸಾಲದ ಕಂತು ಮತ್ತು ಔಷಧಿ ದಾಖಲಿಸಿ. ಐಚ್ಛಿಕ ವೆಚ್ಚ ನಿರ್ಧರಿಸುವ ಮೊದಲು ಅಗತ್ಯ ಹಣವನ್ನು ಮೀಸಲಿಡಿ. ಆದಾಯ ಬದಲಾಗುತ್ತಿದ್ದರೆ ಉತ್ತಮ ತಿಂಗಳನ್ನೇ ಆಧಾರವಾಗಿಸದೆ ಎಚ್ಚರಿಕೆಯ ಅಂದಾಜು ಬಳಸಿ. ತುರ್ತು ಉಳಿತಾಯವು ಅನಿರೀಕ್ಷಿತ ಬಿಲ್ ಬಂದಾಗ ತಕ್ಷಣ ಸಾಲ ಪಡೆಯುವುದನ್ನು ತಪ್ಪಿಸಬಹುದು; ನಿಮ್ಮ ಸಾಮರ್ಥ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ನಿಧಾನವಾಗಿ ನಿರ್ಮಿಸಿ. ಸಾಲ ಅಥವಾ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಹೋಲಿಸುವಾಗ ಜಾಹೀರಾತಿನ ಬಡ್ಡಿಯಷ್ಟೇ ಅಲ್ಲ, ಒಟ್ಟು ವೆಚ್ಚ, ಶುಲ್ಕ, ಪಾವತಿ ದಿನಾಂಕ ಮತ್ತು ವಿಳಂಬದ ಪರಿಣಾಮ ಗಮನಿಸಿ. ಮಾರುಕಟ್ಟೆ ಹೂಡಿಕೆ ಏರಿಳಿತ ಹೊಂದಿರುತ್ತದೆ; ಅದನ್ನು ಖಚಿತ ಮಾಸಿಕ ಆದಾಯವೆಂದು ಭಾವಿಸಬೇಡಿ."
+      },
+      "points": {
+        "en": [
+          "List fixed bills and due dates before planning discretionary spending.",
+          "Use a cautious income estimate if salary, overtime or business income varies.",
+          "Build emergency savings gradually; do not sacrifice essential bills to chase a target.",
+          "Compare the full borrowing cost and repayment terms, not just the headline interest rate."
+        ],
+        "hi": [
+          "वैकल्पिक खर्च से पहले तय बिल और उनकी तारीखें लिखें।",
+          "वेतन या कारोबार की आय बदलती हो तो सावधानीपूर्ण अनुमान लें।",
+          "आपात बचत धीरे-धीरे बनाएं; लक्ष्य पाने के लिए जरूरी बिल न छोड़ें।",
+          "केवल ब्याज दर नहीं, उधार की कुल लागत और भुगतान शर्तें तुलना करें।"
+        ],
+        "kn": [
+          "ಐಚ್ಛಿಕ ವೆಚ್ಚದ ಮೊದಲು ನಿಗದಿತ ಬಿಲ್ ಮತ್ತು ದಿನಾಂಕ ದಾಖಲಿಸಿ.",
+          "ವೇತನ ಅಥವಾ ವ್ಯಾಪಾರ ಆದಾಯ ಬದಲಾಗುತ್ತಿದ್ದರೆ ಎಚ್ಚರಿಕೆಯ ಅಂದಾಜು ಬಳಸಿ.",
+          "ತುರ್ತು ಉಳಿತಾಯವನ್ನು ನಿಧಾನವಾಗಿ ನಿರ್ಮಿಸಿ; ಗುರಿಗಾಗಿ ಅಗತ್ಯ ಬಿಲ್ ಬಿಡಬೇಡಿ.",
+          "ಬಡ್ಡಿದರ ಮಾತ್ರವಲ್ಲ, ಸಾಲದ ಒಟ್ಟು ವೆಚ್ಚ ಮತ್ತು ಮರುಪಾವತಿ ನಿಯಮ ಹೋಲಿಸಿ."
+        ]
+      },
+      "takeaway": {
+        "en": "A monthly plan is a visibility tool, not a promise that every month will go perfectly. Protect essentials first and review the plan when income or costs change.",
+        "hi": "मासिक योजना खर्च समझने का साधन है, हर महीने सब ठीक रहने की गारंटी नहीं। पहले जरूरी खर्च सुरक्षित रखें और आय या लागत बदलने पर योजना देखें।",
+        "kn": "ಮಾಸಿಕ ಯೋಜನೆ ವೆಚ್ಚ ತಿಳಿಯುವ ಸಾಧನ; ಪ್ರತಿ ತಿಂಗಳು ಎಲ್ಲವೂ ಸರಿಯಾಗಿರುತ್ತದೆ ಎಂಬ ಭರವಸೆ ಅಲ್ಲ. ಅಗತ್ಯಗಳನ್ನು ಮೊದಲು ಕಾಪಾಡಿ, ಆದಾಯ ಅಥವಾ ವೆಚ್ಚ ಬದಲಾದಾಗ ಯೋಜನೆ ಪರಿಶೀಲಿಸಿ."
+      },
+      "resourceTitle": "RBI Financial Education",
+      "resourceUrl": "https://www.rbi.org.in/FinancialEducation/"
     },
     {
       "id": "lesson-3",
@@ -498,7 +586,39 @@
         "en": "Separate household and shop accounts. Record inventory, rent, supplier dues and cash receipts. Profit is revenue minus costs, not the cash in your drawer. Keep working capital available and compare borrowing costs.",
         "hi": "घर और दुकान के खाते अलग रखें। माल, किराया, देनदारी और नकद लिखें। लाभ आय में से लागत घटाने पर मिलता है। कार्यशील पूंजी रखें।",
         "kn": "ಮನೆ ಮತ್ತು ಅಂಗಡಿ ಖಾತೆ ಬೇರ್ಪಡಿಸಿ. ಸರಕು, ಬಾಡಿಗೆ, ಬಾಕಿ ಮತ್ತು ನಗದು ದಾಖಲಿಸಿ. ಆದಾಯದಿಂದ ವೆಚ್ಚ ಕಳೆದರೆ ಲಾಭ. ಕಾರ್ಯನಿಧಿ ಇರಿಸಿ."
-      }
+      },
+      "details": {
+        "en": "A shop can show strong sales and still have too little cash to pay suppliers or household bills. Record the cost of stock, rent, transport, wages, electricity, delivery charges and loan interest. The amount left after these costs is closer to operating profit than the cash collected at the counter. Keep household withdrawals separate from shop money so you can see whether the business is supporting the family or using up working capital. Before borrowing to expand, estimate whether expected cash collections can cover instalments even in a slower month. Keep invoices and payment records, and check official government portals for current registration or scheme information rather than paying an agent who promises guaranteed approval.",
+        "hi": "दुकान की बिक्री अच्छी हो सकती है, फिर भी सप्लायर या घर के बिल चुकाने के लिए नकदी कम पड़ सकती है। माल, किराया, परिवहन, मजदूरी, बिजली, डिलीवरी और ऋण ब्याज का खर्च लिखें। इन लागतों के बाद बची रकम ही वास्तविक परिचालन लाभ के करीब है, काउंटर पर मिली पूरी नकदी नहीं। घर के लिए निकाली रकम और दुकान का पैसा अलग रखें ताकि पता चले कि कारोबार परिवार को सहारा दे रहा है या कार्यशील पूंजी घटा रहा है। विस्तार के लिए कर्ज लेने से पहले धीमे महीने में भी किस्त चुकाने की क्षमता देखें। बिल और भुगतान रिकॉर्ड रखें; पक्की मंजूरी का वादा करने वाले एजेंट को भुगतान करने के बजाय सरकारी पोर्टल पर जानकारी जांचें।",
+        "kn": "ಅಂಗಡಿಯಲ್ಲಿ ಮಾರಾಟ ಚೆನ್ನಾಗಿದ್ದರೂ ಪೂರೈಕೆದಾರರಿಗೆ ಅಥವಾ ಮನೆಯ ಬಿಲ್ ಪಾವತಿಸಲು ನಗದು ಕಡಿಮೆಯಾಗಿರಬಹುದು. ಸರಕು, ಬಾಡಿಗೆ, ಸಾರಿಗೆ, ವೇತನ, ವಿದ್ಯುತ್, ವಿತರಣಾ ಶುಲ್ಕ ಮತ್ತು ಸಾಲದ ಬಡ್ಡಿ ದಾಖಲಿಸಿ. ಈ ವೆಚ್ಚಗಳ ನಂತರ ಉಳಿಯುವುದೇ ಕಾರ್ಯಾಚರಣೆಯ ಲಾಭಕ್ಕೆ ಹತ್ತಿರ; ಕೌಂಟರ್‌ನಲ್ಲಿ ಬಂದ ಸಂಪೂರ್ಣ ಹಣವಲ್ಲ. ಮನೆಯ ಖರ್ಚಿಗೆ ತೆಗೆದ ಹಣವನ್ನು ಅಂಗಡಿಯ ಹಣದಿಂದ ಬೇರ್ಪಡಿಸಿ. ವಿಸ್ತರಣೆಗೆ ಸಾಲ ಪಡೆಯುವ ಮೊದಲು ನಿಧಾನವಾದ ತಿಂಗಳಲ್ಲಿಯೂ ಕಂತು ಪಾವತಿಸಬಹುದೇ ಎಂದು ಲೆಕ್ಕಿಸಿ. ಬಿಲ್ ಮತ್ತು ಪಾವತಿ ದಾಖಲೆ ಉಳಿಸಿ; ಖಚಿತ ಅನುಮೋದನೆ ಭರವಸೆ ನೀಡುವ ಏಜೆಂಟ್‌ಗೆ ಹಣ ಕೊಡುವ ಬದಲು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ತಾಣ ಪರಿಶೀಲಿಸಿ."
+      },
+      "points": {
+        "en": [
+          "Track stock purchases, rent, utilities, wages, delivery and interest as separate costs.",
+          "Keep household withdrawals separate from business cash and supplier payments.",
+          "Check cash flow across a slow month before taking a new loan.",
+          "Use official government portals for registration and scheme details; avoid agents promising guaranteed approvals."
+        ],
+        "hi": [
+          "माल, किराया, बिजली, मजदूरी, डिलीवरी और ब्याज अलग-अलग लिखें।",
+          "घर के लिए निकाली रकम को दुकान की नकदी और सप्लायर भुगतान से अलग रखें।",
+          "नया ऋण लेने से पहले धीमे महीने का नकदी प्रवाह देखें।",
+          "पंजीकरण और योजनाओं के लिए सरकारी पोर्टल देखें; पक्की मंजूरी का वादा करने वाले एजेंट से बचें।"
+        ],
+        "kn": [
+          "ಸರಕು, ಬಾಡಿಗೆ, ವಿದ್ಯುತ್, ವೇತನ, ವಿತರಣೆ ಮತ್ತು ಬಡ್ಡಿಯನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಿ.",
+          "ಮನೆಯ ಖರ್ಚಿನ ಹಣವನ್ನು ಅಂಗಡಿ ನಗದು ಮತ್ತು ಪೂರೈಕೆದಾರರ ಪಾವತಿಯಿಂದ ಬೇರ್ಪಡಿಸಿ.",
+          "ಹೊಸ ಸಾಲದ ಮೊದಲು ನಿಧಾನ ತಿಂಗಳ ನಗದು ಹರಿವು ಪರಿಶೀಲಿಸಿ.",
+          "ನೋಂದಣಿ ಮತ್ತು ಯೋಜನೆಗೆ ಅಧಿಕೃತ ಸರ್ಕಾರಿ ತಾಣ ಬಳಸಿ; ಖಚಿತ ಅನುಮೋದನೆ ಹೇಳುವ ಏಜೆಂಟ್ ತಪ್ಪಿಸಿ."
+        ]
+      },
+      "takeaway": {
+        "en": "Sales are only one part of the picture. Knowing costs, cash due and money withdrawn for home helps protect both the shop and the family budget.",
+        "hi": "बिक्री पूरी तस्वीर नहीं है। लागत, बकाया नकदी और घर के लिए निकाली रकम समझने से दुकान और परिवार का बजट सुरक्षित रखने में मदद मिलती है।",
+        "kn": "ಮಾರಾಟ ಮಾತ್ರ ಸಂಪೂರ್ಣ ಚಿತ್ರವಲ್ಲ. ವೆಚ್ಚ, ಬರಬೇಕಾದ ಹಣ ಮತ್ತು ಮನೆಗೆ ತೆಗೆದ ಮೊತ್ತ ತಿಳಿದರೆ ಅಂಗಡಿ ಹಾಗೂ ಕುಟುಂಬದ ಬಜೆಟ್ ಕಾಪಾಡಬಹುದು."
+      },
+      "resourceTitle": "Udyam Registration — Government of India",
+      "resourceUrl": "https://udyamregistration.gov.in/"
     }
   ],
   "assets": [
@@ -749,7 +869,17 @@
       "topics": [
         "banking",
         "loans"
-      ]
+      ],
+      "description": {
+        "en": "Useful for personal-finance explainers on deposits, loans, credit cards and household money decisions.",
+        "hi": "बचत, ऋण, क्रेडिट कार्ड और घरेलू वित्त पर उपयोगी जानकारी।",
+        "kn": "ಠೇವಣಿ, ಸಾಲ, ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಮತ್ತು ವೈಯಕ್ತಿಕ ಹಣಕಾಸಿನ ವಿವರಣೆಗಳಿಗೆ ಉಪಯುಕ್ತ."
+      },
+      "householdUse": {
+        "en": "Compare the full cost, fees, eligibility and repayment conditions; verify rates with the bank or regulator before acting.",
+        "hi": "कुल लागत, शुल्क, पात्रता और भुगतान शर्तें तुलना करें; कदम उठाने से पहले बैंक या नियामक से दरें जांचें।",
+        "kn": "ಒಟ್ಟು ವೆಚ್ಚ, ಶುಲ್ಕ, ಅರ್ಹತೆ ಮತ್ತು ಮರುಪಾವತಿ ನಿಯಮ ಹೋಲಿಸಿ; ಕ್ರಮಕ್ಕೆ ಮೊದಲು ಬ್ಯಾಂಕ್ ಅಥವಾ ನಿಯಂತ್ರಕದೊಂದಿಗೆ ದರ ಪರಿಶೀಲಿಸಿ."
+      }
     },
     {
       "name": "Business Standard",
@@ -758,14 +888,34 @@
         "living",
         "jobs",
         "banking"
-      ]
+      ],
+      "description": {
+        "en": "Business and policy reporting that may explain changes in prices, employment, taxes or the wider economy.",
+        "hi": "व्यापार और नीति की खबरें, जिनसे कीमतों, रोजगार, कर या अर्थव्यवस्था के बदलाव समझे जा सकते हैं।",
+        "kn": "ಬೆಲೆ, ಉದ್ಯೋಗ, ತೆರಿಗೆ ಅಥವಾ ಆರ್ಥಿಕ ಬದಲಾವಣೆಗಳನ್ನು ವಿವರಿಸಬಹುದಾದ ವ್ಯಾಪಾರ ಮತ್ತು ನೀತಿ ವರದಿಗಳು."
+      },
+      "householdUse": {
+        "en": "Look for a confirmed change that reaches household costs or income; company announcements alone may not affect your budget.",
+        "hi": "ऐसे पुष्ट बदलाव देखें जो घरेलू खर्च या आय तक पहुँचें; केवल कंपनी की घोषणा आपके बजट को प्रभावित नहीं करती।",
+        "kn": "ಮನೆಯ ವೆಚ್ಚ ಅಥವಾ ಆದಾಯಕ್ಕೆ ತಲುಪುವ ದೃಢ ಬದಲಾವಣೆ ಹುಡುಕಿ; ಕಂಪನಿಯ ಪ್ರಕಟಣೆ ಮಾತ್ರ ನಿಮ್ಮ ಬಜೆಟ್ ಬದಲಾಯಿಸುವುದಿಲ್ಲ."
+      }
     },
     {
       "name": "Yahoo Finance",
       "url": "https://finance.yahoo.com/",
       "topics": [
         "living"
-      ]
+      ],
+      "description": {
+        "en": "Market and economy coverage, including interest-rate and inflation developments.",
+        "hi": "बाजार और अर्थव्यवस्था की खबरें, जिनमें ब्याज दर और महंगाई के घटनाक्रम शामिल हैं।",
+        "kn": "ಬಡ್ಡಿದರ ಮತ್ತು ಹಣದುಬ್ಬರದ ಬೆಳವಣಿಗೆಗಳೂ ಸೇರಿದಂತೆ ಮಾರುಕಟ್ಟೆ ಮತ್ತು ಆರ್ಥಿಕ ವರದಿಗಳು."
+      },
+      "householdUse": {
+        "en": "Separate broad market movement from changes to your deposit rate, loan EMI, fuel bill or job prospects.",
+        "hi": "बाजार की हलचल को आपकी जमा दर, EMI, ईंधन बिल या नौकरी की संभावना में वास्तविक बदलाव से अलग रखें।",
+        "kn": "ಮಾರುಕಟ್ಟೆ ಚಲನವಲನವನ್ನು ನಿಮ್ಮ ಠೇವಣಿ ದರ, EMI, ಇಂಧನ ಬಿಲ್ ಅಥವಾ ಉದ್ಯೋಗದ ನೈಜ ಬದಲಾವಣೆಯಿಂದ ಬೇರ್ಪಡಿಸಿ."
+      }
     },
     {
       "name": "Economic Times",
@@ -774,7 +924,17 @@
         "jobs",
         "banking",
         "loans"
-      ]
+      ],
+      "description": {
+        "en": "Coverage of jobs, banking, borrowing costs, public policy and household-facing economic changes.",
+        "hi": "नौकरी, बैंकिंग, उधार लागत, सार्वजनिक नीति और परिवारों को प्रभावित करने वाले आर्थिक बदलाव।",
+        "kn": "ಉದ್ಯೋಗ, ಬ್ಯಾಂಕಿಂಗ್, ಸಾಲದ ವೆಚ್ಚ, ಸಾರ್ವಜನಿಕ ನೀತಿ ಮತ್ತು ಕುಟುಂಬಗಳ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ಆರ್ಥಿಕ ಬದಲಾವಣೆಗಳು."
+      },
+      "householdUse": {
+        "en": "Check whether the report changes eligibility, rates, repayment rules or income opportunities for ordinary families.",
+        "hi": "जाँचें कि खबर आम परिवारों की पात्रता, दर, भुगतान नियम या आय के अवसर बदलती है या नहीं।",
+        "kn": "ಸುದ್ದಿಯು ಸಾಮಾನ್ಯ ಕುಟುಂಬಗಳ ಅರ್ಹತೆ, ದರ, ಮರುಪಾವತಿ ನಿಯಮ ಅಥವಾ ಆದಾಯ ಅವಕಾಶ ಬದಲಾಯಿಸುತ್ತದೆಯೇ ಪರಿಶೀಲಿಸಿ."
+      }
     },
     {
       "name": "Reserve Bank of India",
@@ -782,7 +942,17 @@
       "topics": [
         "banking",
         "loans"
-      ]
+      ],
+      "description": {
+        "en": "The central bank's official announcements, rules and consumer education on banking and payments.",
+        "hi": "बैंकिंग और भुगतान पर केंद्रीय बैंक की आधिकारिक घोषणाएँ, नियम और उपभोक्ता शिक्षा।",
+        "kn": "ಬ್ಯಾಂಕಿಂಗ್ ಮತ್ತು ಪಾವತಿಗಳ ಕುರಿತು ಕೇಂದ್ರ ಬ್ಯಾಂಕಿನ ಅಧಿಕೃತ ಪ್ರಕಟಣೆ, ನಿಯಮ ಮತ್ತು ಗ್ರಾಹಕ ಶಿಕ್ಷಣ."
+      },
+      "householdUse": {
+        "en": "Use RBI material to verify policy decisions, deposit and lending rules, payment safety and customer rights.",
+        "hi": "नीति निर्णय, जमा और ऋण नियम, भुगतान सुरक्षा और ग्राहक अधिकारों की पुष्टि RBI से करें।",
+        "kn": "ನೀತಿ ನಿರ್ಧಾರ, ಠೇವಣಿ ಮತ್ತು ಸಾಲ ನಿಯಮ, ಪಾವತಿ ಸುರಕ್ಷತೆ ಹಾಗೂ ಗ್ರಾಹಕರ ಹಕ್ಕುಗಳನ್ನು RBI ಮೂಲಕ ಪರಿಶೀಲಿಸಿ."
+      }
     },
     {
       "name": "Press Information Bureau",
@@ -791,21 +961,51 @@
         "living",
         "schemes",
         "jobs"
-      ]
+      ],
+      "description": {
+        "en": "Official government releases about schemes, subsidies, public services, employment and policy.",
+        "hi": "योजनाओं, सब्सिडी, सार्वजनिक सेवाओं, रोजगार और नीति पर सरकारी आधिकारिक विज्ञप्तियाँ।",
+        "kn": "ಯೋಜನೆ, ಸಬ್ಸಿಡಿ, ಸಾರ್ವಜನಿಕ ಸೇವೆ, ಉದ್ಯೋಗ ಮತ್ತು ನೀತಿಯ ಕುರಿತು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಪ್ರಕಟಣೆಗಳು."
+      },
+      "householdUse": {
+        "en": "Read the original release and check the department, date, eligibility and application process before assuming a benefit applies.",
+        "hi": "लाभ मानने से पहले मूल विज्ञप्ति, विभाग, तारीख, पात्रता और आवेदन प्रक्रिया देखें।",
+        "kn": "ಸೌಲಭ್ಯ ಅನ್ವಯಿಸುತ್ತದೆ ಎಂದು ಊಹಿಸುವ ಮೊದಲು ಮೂಲ ಪ್ರಕಟಣೆ, ಇಲಾಖೆ, ದಿನಾಂಕ, ಅರ್ಹತೆ ಮತ್ತು ಅರ್ಜಿ ವಿಧಾನ ಪರಿಶೀಲಿಸಿ."
+      }
     },
     {
       "name": "MyScheme",
       "url": "https://www.myscheme.gov.in/",
       "topics": [
         "schemes"
-      ]
+      ],
+      "description": {
+        "en": "A government directory to explore schemes by eligibility and personal circumstances.",
+        "hi": "पात्रता और व्यक्तिगत परिस्थितियों के आधार पर सरकारी योजनाएँ खोजने का पोर्टल।",
+        "kn": "ಅರ್ಹತೆ ಮತ್ತು ವೈಯಕ್ತಿಕ ಪರಿಸ್ಥಿತಿಗೆ ತಕ್ಕ ಸರ್ಕಾರಿ ಯೋಜನೆ ಹುಡುಕುವ ಪೋರ್ಟಲ್."
+      },
+      "householdUse": {
+        "en": "Treat the scheme page as a starting point; confirm final rules and applications with the responsible department.",
+        "hi": "योजना पृष्ठ को शुरुआत मानें; अंतिम नियम और आवेदन संबंधित विभाग से पुष्टि करें।",
+        "kn": "ಯೋಜನೆ ಪುಟವನ್ನು ಆರಂಭಿಕ ಮಾಹಿತಿಯಾಗಿ ಬಳಸಿ; ಅಂತಿಮ ನಿಯಮ ಮತ್ತು ಅರ್ಜಿಯನ್ನು ಸಂಬಂಧಿತ ಇಲಾಖೆಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿ."
+      }
     },
     {
       "name": "National Career Service",
       "url": "https://www.ncs.gov.in/",
       "topics": [
         "jobs"
-      ]
+      ],
+      "description": {
+        "en": "Official employment and career information, including job search and career services.",
+        "hi": "नौकरी खोज और करियर सेवाओं सहित आधिकारिक रोजगार जानकारी।",
+        "kn": "ಉದ್ಯೋಗ ಹುಡುಕಾಟ ಮತ್ತು ವೃತ್ತಿ ಸೇವೆಗಳೂ ಸೇರಿದಂತೆ ಅಧಿಕೃತ ಉದ್ಯೋಗ ಮಾಹಿತಿ."
+      },
+      "householdUse": {
+        "en": "Verify employer identity, job terms and any fee request. Be cautious of anyone demanding payment for a guaranteed job.",
+        "hi": "नियोक्ता, नौकरी की शर्तें और किसी शुल्क की मांग जांचें। पक्की नौकरी के नाम पर पैसे मांगने वालों से सावधान रहें।",
+        "kn": "ಉದ್ಯೋಗದಾತ, ಕೆಲಸದ ಷರತ್ತು ಮತ್ತು ಶುಲ್ಕದ ಬೇಡಿಕೆ ಪರಿಶೀಲಿಸಿ. ಖಚಿತ ಉದ್ಯೋಗಕ್ಕಾಗಿ ಹಣ ಕೇಳುವವರ ಬಗ್ಗೆ ಎಚ್ಚರಿಕೆ ಇರಲಿ."
+      }
     }
   ],
   "newsEdition": {

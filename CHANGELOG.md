@@ -39,3 +39,9 @@
 - Reel to Real homepage: vision, community values, health and financial education, knowledge sharing.
 - Natural bottom footer and localized About, Contact, Privacy, Community Values, Editorial Standards and Financial & Health Disclaimer pages.
 - Public GitHub feedback link with privacy warning; no fabricated contact information or private messaging.
+
+## v0.2.3 — Reader-first summaries
+- Expanded the three multilingual Read + Radio lessons with structured explanations, practical key points, everyday takeaways and further-learning resources.
+- News stories now show their fuller editorial summary alongside the household wallet impact and action checklist before the original-source link.
+- News-source directory cards explain what each publisher or official portal covers and why it may matter to a household before linking out.
+- Added regression tests for content depth, localization and source links.
