@@ -26,9 +26,9 @@ test('three complete language dictionaries and localized content',()=>{
   assert.deepEqual([...new Set(data.articles.map(a=>a.category))].sort(),[0,1,2]);
 });
 test('event filters handle aliases and partial PINs',()=>{
-  assert.equal(data.events.filter(e=>call('matchesEvent',e,'Bangalore','')).length,5);
-  assert.equal(data.events.filter(e=>call('matchesEvent',e,'','560066')).length,1);
-  assert.equal(data.events.filter(e=>call('matchesEvent',e,'','560064')).length,0);
+  assert.equal(data.events.filter(e=>call('matchesEvent',e,'','')).length,0);
+  assert.equal(data.events.filter(e=>call('matchesEvent',e,'Whitefield','560066')).length,1);
+  assert.equal(data.events.filter(e=>call('matchesEvent',e,'Yelahanka','560064')).length,0);
   assert.equal(call('normalizePin','५६००६४'),'560064');
   assert.equal(call('normalizePin','೫೬೦೦೬೪'),'560064');
 });
@@ -40,7 +40,7 @@ test('postal response parser handles success, missing and malformed responses',(
 });
 
 test('budget calculation accounts for commitments and reserves',()=>{for(const [n,e,s,remain,short] of [[100,0,0,100,0],[10000,3000,2000,5000,0],[100,200,50,0,150],[100,60,40,0,0]]){const b=call('budgetBalance',n,e,s);assert.equal(b.remaining,remain);assert.equal(b.shortfall,short)}assert.equal(call('budgetBalance',99,0,0),null);assert.equal(call('budgetBalance',100,-1,0),null);assert.equal(call('budgetBalance',100,Infinity,0),null)});
-test('PIN-only location and local reference',()=>{assert.doesNotMatch(read('app.js'),/navigator\.geolocation/);assert.equal(data.postalReference['560064'].offices[0],'Yelahanka');assert.equal(data.events.filter(e=>call('matchesEvent',e,'Basavanagudi','')).length,1)});
+test('PIN-only location and local reference',()=>{assert.doesNotMatch(read('app.js'),/navigator\.geolocation/);assert.equal(data.postalReference['560064'].offices[0],'Yelahanka');assert.equal(data.events.filter(e=>call('matchesEvent',e,'Basavanagudi','560004')).length,1)});
 
 test('responsive navigation and curated news directory',()=>{assert.match(read('index.html'),/aria-controls="headerMenu"/);assert.doesNotMatch(read('app.js'),/<aside class="editorial-nav"/);assert.match(read('app.js'),/ResizeObserver/);assert.equal(call('filterNewsSources',data.newsSources,'allTopics').length,8);assert.ok(call('filterNewsSources',data.newsSources,'schemes').every(s=>s.topics.includes('schemes')));for(const s of data.newsSources)assert.match(s.url,/^https:\/\//);for(const l of langs)assert.ok(data.ui[l].newsNote)});
 
@@ -54,3 +54,5 @@ test('scenario preserves existing budget deficit',()=>assert.equal(call('scenari
 test('mission, footer and information routes are localized',()=>{for(const id of ['about','contact','values','privacy','disclaimer','editorial'])assert.equal(call('pageFromHash','#'+id),id);for(const l of langs){for(const k of ['missionTitle','visionText','joinText','financialRisk','healthRisk','contactPrivate','privacyText','valuesText'])assert.ok(data.ui[l][k]);}assert.match(read('index.html'),/id="siteFooter"/);assert.match(read('styles.css'),/min-height:100dvh/);assert.match(read('styles.css'),/margin-top:auto/)});
 
 test('reader-first summaries, source context and original resource links',()=>{for(const a of data.articles){for(const l of langs){assert.ok(a.details[l].length>250);assert.ok(a.takeaway[l]);assert.ok(a.points[l].length>=3)}assert.match(a.resourceUrl,/^https:\/\//);assert.ok(a.resourceTitle)}for(const s of data.newsEdition.stories){assert.ok(s.body.en.length>100);assert.match(s.url,/^https:\/\//)}for(const s of data.newsSources){for(const l of langs){assert.ok(s.description[l]);assert.ok(s.householdUse[l])}}for(const l of langs){for(const k of ['articleSummary','keyPoints','takeaway','furtherLearning','readOriginal','sourceContext','householdUse','lessonPoints'])assert.ok(data.ui[l][k])}const app=read('app.js');assert.match(app,/tr\(s\.body\)/);assert.match(app,/tr\(a\.details\)/);assert.match(app,/t\('readOriginal'\)/)});
+
+test('Dil Se circles require a selected PIN area and blogs are dated resources',()=>{assert.match(read('app.js'),/selectedArea\?data\.events\.filter/);assert.match(read('app.js'),/\['blogs','blogs'\]/);assert.equal(data.blogs.length,5);for(const b of data.blogs){assert.match(b.date,/^\d{1,2} [A-Za-z]+ 2026$/);assert.ok(b.name&&b.url.startsWith('https://'));for(const l of langs)assert.ok(b.description[l]&&b.whyFollow[l]);}for(const l of langs)for(const k of ['areaLabel','chooseArea','blogs','blogsIntro','whyFollow','visitResource'])assert.ok(data.ui[l][k]);});
