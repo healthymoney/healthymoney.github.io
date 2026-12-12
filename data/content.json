@@ -1,0 +1,390 @@
+{
+  "ui": {
+    "en": {
+      "tag": "Understand money. Connect in real life.",
+      "intro": "Practical money lessons for everyday India.",
+      "edition": "Financial literacy",
+      "location": "Use my location",
+      "locFail": "Location unavailable or outside Bengaluru; choose your language.",
+      "locOk": "Bengaluru detected approximately.",
+      "feed": "Read + Radio",
+      "sample": "Illustrative lessons, not live market news.",
+      "sampleLabel": "Sample edition",
+      "analyzer": "3-Factor Opportunity Analyzer",
+      "amount": "Amount (₹)",
+      "audience": "Your category",
+      "analyze": "Explore factors",
+      "disclaimer": "Education only, not investment advice or SEBI registration. Returns are not guaranteed. Consult a SEBI-registered adviser for personal advice.",
+      "community": "Dil Se",
+      "communityIntro": "Weekend walks, habit tracking and community circles.",
+      "city": "City",
+      "pin": "PIN code",
+      "rsvp": "RSVP",
+      "pending": "Registration not open yet",
+      "noEvents": "No matching circles",
+      "listen": "Listen / Read aloud",
+      "stop": "Stop",
+      "fallback": "MP3 unavailable; use read aloud.",
+      "noVoice": "A matching speech voice is unavailable.",
+      "invalid": "Enter a finite amount of at least ₹100.",
+      "listenAnalysis": "Listen to analysis",
+      "categories": [
+        "Students",
+        "Salaried Workers",
+        "Shopkeepers & Families"
+      ],
+      "factors": [
+        "Factor 1: Fundamental",
+        "Factor 2: Technical",
+        "Factor 3: News & Macro Impact"
+      ],
+      "contexts": [
+        "Consider learning costs and liquidity",
+        "Consider recurring expenses and emergency reserves",
+        "Consider household and business cash flow"
+      ],
+      "clearFilters": "Clear filters",
+      "filterHint": "Enter any six-digit PIN to find its postal area; circles are examples.",
+      "matchCount": "matching circles",
+      "lookupPin": "Find location",
+      "postalFound": "Postal location",
+      "postalSeparate": "Postal results are separate from community availability.",
+      "postalInvalid": "Enter a valid six-digit Indian PIN code.",
+      "postalLoading": "Finding postal location…",
+      "postalMissing": "No postal location found.",
+      "postalError": "Postal service unavailable. Check internet and retry."
+    },
+    "hi": {
+      "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
+      "intro": "भारत के लिए व्यावहारिक वित्तीय शिक्षा।",
+      "edition": "वित्तीय साक्षरता",
+      "location": "मेरा स्थान उपयोग करें",
+      "locFail": "स्थान उपलब्ध नहीं या बेंगलुरु से बाहर; भाषा चुनें।",
+      "locOk": "लगभग बेंगलुरु क्षेत्र मिला।",
+      "feed": "पढ़ें और सुनें",
+      "sample": "उदाहरण पाठ, लाइव बाजार समाचार नहीं।",
+      "sampleLabel": "नमूना संस्करण",
+      "analyzer": "तीन कारक विश्लेषक",
+      "amount": "राशि (₹)",
+      "audience": "आपकी श्रेणी",
+      "analyze": "कारक देखें",
+      "disclaimer": "केवल शिक्षा, निवेश सलाह या सेबी पंजीकरण नहीं। रिटर्न की गारंटी नहीं। व्यक्तिगत सलाह के लिए सेबी पंजीकृत सलाहकार से मिलें।",
+      "community": "दिल से",
+      "communityIntro": "सप्ताहांत सैर, आदतों का लेखा और सामुदायिक बैठकें।",
+      "city": "शहर",
+      "pin": "पिन कोड",
+      "rsvp": "पंजीकरण",
+      "pending": "पंजीकरण अभी खुला नहीं है",
+      "noEvents": "कोई समूह नहीं मिला",
+      "listen": "सुनें",
+      "stop": "रोकें",
+      "fallback": "MP3 नहीं मिला; पढ़कर सुनें।",
+      "noVoice": "इस भाषा की आवाज उपलब्ध नहीं है।",
+      "invalid": "कम से कम ₹100 की वैध राशि डालें।",
+      "listenAnalysis": "विश्लेषण सुनें",
+      "categories": [
+        "विद्यार्थी",
+        "वेतनभोगी",
+        "दुकानदार और परिवार"
+      ],
+      "factors": [
+        "कारक 1: बुनियादी",
+        "कारक 2: तकनीकी",
+        "कारक 3: समाचार और अर्थव्यवस्था"
+      ],
+      "contexts": [
+        "शिक्षा खर्च और नकदी पर विचार करें",
+        "मासिक खर्च और आपात निधि पर विचार करें",
+        "घर और व्यापार की नकदी पर विचार करें"
+      ],
+      "clearFilters": "फ़िल्टर हटाएँ",
+      "filterHint": "डाक क्षेत्र खोजने के लिए छह अंकों का पिन डालें। समूह उदाहरण हैं।",
+      "matchCount": "मिलते समूह",
+      "lookupPin": "स्थान खोजें",
+      "postalFound": "डाक क्षेत्र",
+      "postalSeparate": "डाक क्षेत्र और समुदाय की उपलब्धता अलग हैं।",
+      "postalInvalid": "सही छह अंकों का पिन दर्ज करें।",
+      "postalLoading": "डाक क्षेत्र खोज रहे हैं…",
+      "postalMissing": "डाक क्षेत्र नहीं मिला।",
+      "postalError": "डाक सेवा उपलब्ध नहीं है। इंटरनेट जाँचकर फिर कोशिश करें।"
+    },
+    "kn": {
+      "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
+      "intro": "ಭಾರತಕ್ಕಾಗಿ ಪ್ರಾಯೋಗಿಕ ಹಣಕಾಸು ಶಿಕ್ಷಣ.",
+      "edition": "ಹಣಕಾಸು ಸಾಕ್ಷರತೆ",
+      "location": "ನನ್ನ ಸ್ಥಳ ಬಳಸಿ",
+      "locFail": "ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ ಅಥವಾ ಬೆಂಗಳೂರಿನ ಹೊರಗೆ; ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ.",
+      "locOk": "ಬೆಂಗಳೂರು ಪ್ರದೇಶ ಅಂದಾಜಿಸಲಾಗಿದೆ.",
+      "feed": "ಓದಿ ಮತ್ತು ಕೇಳಿ",
+      "sample": "ಉದಾಹರಣೆ ಪಾಠಗಳು, ನೇರ ಮಾರುಕಟ್ಟೆ ಸುದ್ದಿ ಅಲ್ಲ.",
+      "sampleLabel": "ಮಾದರಿ ಆವೃತ್ತಿ",
+      "analyzer": "ಮೂರು ಅಂಶಗಳ ವಿಶ್ಲೇಷಕ",
+      "amount": "ಮೊತ್ತ (₹)",
+      "audience": "ನಿಮ್ಮ ವರ್ಗ",
+      "analyze": "ಅಂಶಗಳನ್ನು ನೋಡಿ",
+      "disclaimer": "ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಮಾತ್ರ, ಹೂಡಿಕೆ ಸಲಹೆ ಅಥವಾ ಸೆಬಿ ನೋಂದಣಿ ಅಲ್ಲ. ಆದಾಯಕ್ಕೆ ಖಾತರಿ ಇಲ್ಲ. ವೈಯಕ್ತಿಕ ಸಲಹೆಗೆ ಸೆಬಿ ನೋಂದಾಯಿತ ಸಲಹೆಗಾರರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+      "community": "ದಿಲ್ ಸೇ",
+      "communityIntro": "ವಾರಾಂತ್ಯ ನಡಿಗೆ, ಅಭ್ಯಾಸಗಳ ದಾಖಲೆ ಮತ್ತು ಸಮುದಾಯ ಸಭೆಗಳು.",
+      "city": "ನಗರ",
+      "pin": "ಪಿನ್ ಕೋಡ್",
+      "rsvp": "ನೋಂದಣಿ",
+      "pending": "ನೋಂದಣಿ ಇನ್ನೂ ತೆರೆದಿಲ್ಲ",
+      "noEvents": "ಹೊಂದುವ ಗುಂಪುಗಳಿಲ್ಲ",
+      "listen": "ಕೇಳಿ",
+      "stop": "ನಿಲ್ಲಿಸಿ",
+      "fallback": "MP3 ಲಭ್ಯವಿಲ್ಲ; ಓದುವ ಧ್ವನಿ ಬಳಸಿ.",
+      "noVoice": "ಈ ಭಾಷೆಯ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ.",
+      "invalid": "ಕನಿಷ್ಠ ₹100 ಮಾನ್ಯ ಮೊತ್ತ ನಮೂದಿಸಿ.",
+      "listenAnalysis": "ವಿಶ್ಲೇಷಣೆ ಕೇಳಿ",
+      "categories": [
+        "ವಿದ್ಯಾರ್ಥಿಗಳು",
+        "ವೇತನದಾರರು",
+        "ಅಂಗಡಿಯವರು ಮತ್ತು ಕುಟುಂಬಗಳು"
+      ],
+      "factors": [
+        "ಅಂಶ 1: ಮೂಲಭೂತ",
+        "ಅಂಶ 2: ತಾಂತ್ರಿಕ",
+        "ಅಂಶ 3: ಸುದ್ದಿ ಮತ್ತು ಆರ್ಥಿಕತೆ"
+      ],
+      "contexts": [
+        "ಶಿಕ್ಷಣ ವೆಚ್ಚ ಮತ್ತು ನಗದು ಪರಿಗಣಿಸಿ",
+        "ಮಾಸಿಕ ವೆಚ್ಚ ಮತ್ತು ತುರ್ತು ನಿಧಿ ಪರಿಗಣಿಸಿ",
+        "ಮನೆ ಮತ್ತು ವ್ಯಾಪಾರದ ನಗದು ಹರಿವು ಪರಿಗಣಿಸಿ"
+      ],
+      "clearFilters": "ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ",
+      "filterHint": "ಅಂಚೆ ಪ್ರದೇಶ ಹುಡುಕಲು ಆರು ಅಂಕಿಯ ಪಿನ್ ನಮೂದಿಸಿ. ಗುಂಪುಗಳು ಉದಾಹರಣೆಗಳು.",
+      "matchCount": "ಹೊಂದುವ ಗುಂಪುಗಳು",
+      "lookupPin": "ಸ್ಥಳ ಹುಡುಕಿ",
+      "postalFound": "ಅಂಚೆ ಪ್ರದೇಶ",
+      "postalSeparate": "ಅಂಚೆ ಪ್ರದೇಶ ಮತ್ತು ಸಮುದಾಯದ ಲಭ್ಯತೆ ಬೇರೆ.",
+      "postalInvalid": "ಮಾನ್ಯ ಆರು ಅಂಕಿಯ ಪಿನ್ ನಮೂದಿಸಿ.",
+      "postalLoading": "ಅಂಚೆ ಪ್ರದೇಶ ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
+      "postalMissing": "ಅಂಚೆ ಪ್ರದೇಶ ಸಿಗಲಿಲ್ಲ.",
+      "postalError": "ಅಂಚೆ ಸೇವೆ ಲಭ್ಯವಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    }
+  },
+  "articles": [
+    {
+      "id": "lesson-1",
+      "category": 0,
+      "date": "2026-12-12",
+      "title": {
+        "en": "Your first ₹100",
+        "hi": "आपके पहले ₹100",
+        "kn": "ನಿಮ್ಮ ಮೊದಲ ₹100"
+      },
+      "body": {
+        "en": "Start by recording every expense. Separate needs from wants. Keep money for essential travel and study costs accessible. Learn how inflation reduces purchasing power. Compare fees before opening an account. Never share an OTP.",
+        "hi": "हर खर्च लिखें। जरूरत और इच्छा अलग करें। पढ़ाई और यात्रा के लिए नकदी रखें। महंगाई और शुल्क समझें। ओटीपी साझा न करें।",
+        "kn": "ಪ್ರತಿ ವೆಚ್ಚ ದಾಖಲಿಸಿ. ಅಗತ್ಯ ಮತ್ತು ಆಸೆ ಬೇರ್ಪಡಿಸಿ. ಓದು ಮತ್ತು ಪ್ರಯಾಣಕ್ಕೆ ಹಣ ಇರಿಸಿ. ಹಣದುಬ್ಬರ ಮತ್ತು ಶುಲ್ಕ ತಿಳಿಯಿರಿ. OTP ಹಂಚಬೇಡಿ."
+      }
+    },
+    {
+      "id": "lesson-2",
+      "category": 1,
+      "date": "2026-12-12",
+      "title": {
+        "en": "Make salary last",
+        "hi": "वेतन का प्रबंधन",
+        "kn": "ವೇತನ ನಿರ್ವಹಣೆ"
+      },
+      "body": {
+        "en": "List essential monthly expenses before discretionary spending. An emergency reserve can reduce dependence on expensive debt. Compare interest rates and withdrawal rules. Market investments fluctuate and cannot replace guaranteed income.",
+        "hi": "पहले जरूरी मासिक खर्च लिखें। आपात निधि महंगे कर्ज पर निर्भरता घटा सकती है। ब्याज और निकासी नियम समझें। बाजार निवेश में उतार चढ़ाव होता है।",
+        "kn": "ಮೊದಲು ಅಗತ್ಯ ಮಾಸಿಕ ವೆಚ್ಚ ಬರೆಯಿರಿ. ತುರ್ತು ನಿಧಿ ದುಬಾರಿ ಸಾಲದ ಅವಲಂಬನೆ ಕಡಿಮೆ ಮಾಡಬಹುದು. ಬಡ್ಡಿ ಮತ್ತು ಹಿಂಪಡೆಯುವ ನಿಯಮ ತಿಳಿಯಿರಿ. ಮಾರುಕಟ್ಟೆ ಹೂಡಿಕೆ ಏರಿಳಿತ ಹೊಂದಿದೆ."
+      }
+    },
+    {
+      "id": "lesson-3",
+      "category": 2,
+      "date": "2026-12-12",
+      "title": {
+        "en": "Sales are not profit",
+        "hi": "बिक्री लाभ नहीं है",
+        "kn": "ಮಾರಾಟವೇ ಲಾಭವಲ್ಲ"
+      },
+      "body": {
+        "en": "Separate household and shop accounts. Record inventory, rent, supplier dues and cash receipts. Profit is revenue minus costs, not the cash in your drawer. Keep working capital available and compare borrowing costs.",
+        "hi": "घर और दुकान के खाते अलग रखें। माल, किराया, देनदारी और नकद लिखें। लाभ आय में से लागत घटाने पर मिलता है। कार्यशील पूंजी रखें।",
+        "kn": "ಮನೆ ಮತ್ತು ಅಂಗಡಿ ಖಾತೆ ಬೇರ್ಪಡಿಸಿ. ಸರಕು, ಬಾಡಿಗೆ, ಬಾಕಿ ಮತ್ತು ನಗದು ದಾಖಲಿಸಿ. ಆದಾಯದಿಂದ ವೆಚ್ಚ ಕಳೆದರೆ ಲಾಭ. ಕಾರ್ಯನಿಧಿ ಇರಿಸಿ."
+      }
+    }
+  ],
+  "assets": [
+    {
+      "name": {
+        "en": "Bank deposits",
+        "hi": "बैंक जमा",
+        "kn": "ಬ್ಯಾಂಕ್ ಠೇವಣಿ"
+      },
+      "factors": {
+        "en": [
+          "Compare interest, bank eligibility and withdrawal terms.",
+          "Price charts are not applicable; compare maturity and rates.",
+          "Policy rates and inflation affect real returns."
+        ],
+        "hi": [
+          "ब्याज और निकासी शर्तें देखें।",
+          "चार्ट लागू नहीं; अवधि और दर देखें।",
+          "नीति दर और महंगाई वास्तविक लाभ बदलते हैं।"
+        ],
+        "kn": [
+          "ಬಡ್ಡಿ ಮತ್ತು ಹಿಂಪಡೆಯುವ ನಿಯಮ ನೋಡಿ.",
+          "ಚಾರ್ಟ್ ಅನ್ವಯಿಸುವುದಿಲ್ಲ; ಅವಧಿ ಮತ್ತು ದರ ನೋಡಿ.",
+          "ನೀತಿ ದರ ಮತ್ತು ಹಣದುಬ್ಬರ ನೈಜ ಆದಾಯ ಬದಲಿಸುತ್ತವೆ."
+        ]
+      }
+    },
+    {
+      "name": {
+        "en": "Equity index funds",
+        "hi": "इक्विटी इंडेक्स फंड",
+        "kn": "ಇಕ್ವಿಟಿ ಸೂಚ್ಯಂಕ ನಿಧಿ"
+      },
+      "factors": {
+        "en": [
+          "Study diversification, fees and tracking error. Minimum purchase varies.",
+          "Study trend and drawdown; no current signal is supplied.",
+          "Earnings, inflation and global events affect prices."
+        ],
+        "hi": [
+          "विविधता, शुल्क और ट्रैकिंग त्रुटि समझें। न्यूनतम राशि अलग होती है।",
+          "रुझान और गिरावट देखें; वर्तमान संकेत नहीं है।",
+          "आय, महंगाई और वैश्विक घटनाएं कीमत बदलती हैं।"
+        ],
+        "kn": [
+          "ವೈವಿಧ್ಯ, ಶುಲ್ಕ ಮತ್ತು ಟ್ರ್ಯಾಕಿಂಗ್ ದೋಷ ತಿಳಿಯಿರಿ. ಕನಿಷ್ಠ ಮೊತ್ತ ಬದಲಾಗುತ್ತದೆ.",
+          "ಪ್ರವೃತ್ತಿ ಮತ್ತು ಕುಸಿತ ನೋಡಿ; ಪ್ರಸ್ತುತ ಸಂಕೇತ ಇಲ್ಲ.",
+          "ಗಳಿಕೆ, ಹಣದುಬ್ಬರ ಮತ್ತು ಜಾಗತಿಕ ಘಟನೆ ಬೆಲೆ ಬದಲಿಸುತ್ತವೆ."
+        ]
+      }
+    }
+  ],
+  "asOf": "2026-12-12",
+  "events": [
+    {
+      "city": "Bengaluru",
+      "pin": "560004",
+      "title": {
+        "en": "Proposed park walk",
+        "hi": "प्रस्तावित पार्क सैर",
+        "kn": "ಪ್ರಸ್ತಾವಿತ ಉದ್ಯಾನ ನಡಿಗೆ"
+      },
+      "details": {
+        "en": "Example only; venue and date not confirmed.",
+        "hi": "केवल उदाहरण; स्थान और तारीख तय नहीं।",
+        "kn": "ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ."
+      },
+      "rsvp": "",
+      "aliases": [
+        "Bangalore",
+        "ಬೆಂಗಳೂರು",
+        "बेंगलुरु",
+        "बैंगलोर",
+        "Basavanagudi",
+        "ಬಸವನಗುಡಿ"
+      ],
+      "area": "Basavanagudi"
+    },
+    {
+      "city": "Bengaluru",
+      "pin": "560041",
+      "title": {
+        "en": "Proposed park walk",
+        "hi": "प्रस्तावित पार्क सैर",
+        "kn": "ಪ್ರಸ್ತಾವಿತ ಉದ್ಯಾನ ನಡಿಗೆ"
+      },
+      "details": {
+        "en": "Example only; venue and date not confirmed.",
+        "hi": "केवल उदाहरण; स्थान और तारीख तय नहीं।",
+        "kn": "ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ."
+      },
+      "rsvp": "",
+      "aliases": [
+        "Bangalore",
+        "ಬೆಂಗಳೂರು",
+        "बेंगलुरु",
+        "बैंगलोर",
+        "Basavanagudi",
+        "ಜಯನಗರ",
+        "जयनगर"
+      ],
+      "area": "Jayanagar"
+    },
+    {
+      "city": "Bengaluru",
+      "pin": "560078",
+      "title": {
+        "en": "Proposed park walk",
+        "hi": "प्रस्तावित पार्क सैर",
+        "kn": "ಪ್ರಸ್ತಾವಿತ ಉದ್ಯಾನ ನಡಿಗೆ"
+      },
+      "details": {
+        "en": "Example only; venue and date not confirmed.",
+        "hi": "केवल उदाहरण; स्थान और तारीख तय नहीं।",
+        "kn": "ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ."
+      },
+      "rsvp": "",
+      "aliases": [
+        "Bangalore",
+        "ಬೆಂಗಳೂರು",
+        "बेंगलुरु",
+        "बैंगलोर",
+        "Basavanagudi",
+        "ಜೆಪಿ ನಗರ",
+        "जेपी नगर"
+      ],
+      "area": "JP Nagar"
+    },
+    {
+      "city": "Bengaluru",
+      "pin": "560066",
+      "title": {
+        "en": "Proposed park walk",
+        "hi": "प्रस्तावित पार्क सैर",
+        "kn": "ಪ್ರಸ್ತಾವಿತ ಉದ್ಯಾನ ನಡಿಗೆ"
+      },
+      "details": {
+        "en": "Example only; venue and date not confirmed.",
+        "hi": "केवल उदाहरण; स्थान और तारीख तय नहीं।",
+        "kn": "ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ."
+      },
+      "rsvp": "",
+      "aliases": [
+        "Bangalore",
+        "ಬೆಂಗಳೂರು",
+        "बेंगलुरु",
+        "बैंगलोर",
+        "Basavanagudi",
+        "ವೈಟ್‌ಫೀಲ್ಡ್",
+        "व्हाइटफील्ड"
+      ],
+      "area": "Whitefield"
+    },
+    {
+      "city": "Bengaluru",
+      "pin": "560100",
+      "title": {
+        "en": "Proposed park walk",
+        "hi": "प्रस्तावित पार्क सैर",
+        "kn": "ಪ್ರಸ್ತಾವಿತ ಉದ್ಯಾನ ನಡಿಗೆ"
+      },
+      "details": {
+        "en": "Example only; venue and date not confirmed.",
+        "hi": "केवल उदाहरण; स्थान और तारीख तय नहीं।",
+        "kn": "ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ."
+      },
+      "rsvp": "",
+      "aliases": [
+        "Bangalore",
+        "ಬೆಂಗಳೂರು",
+        "बेंगलुरु",
+        "बैंगलोर",
+        "Basavanagudi",
+        "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",
+        "इलेक्ट्रॉनिक सिटी"
+      ],
+      "area": "Electronic City"
+    }
+  ]
+}
