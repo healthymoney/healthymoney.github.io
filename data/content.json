@@ -174,7 +174,8 @@
       "sharePrivacy": "Your message is prepared in Gmail. Review it and press Send there. Your email address is not displayed on this page.",
       "ideaRequired": "Please write your idea before sending.",
       "ideaSubject": "HealthyMoney — Community idea",
-      "gmailOpened": "Gmail compose opened. Review your message and press Send."
+      "gmailOpened": "Gmail compose opened. Review your message and press Send.",
+      "continueAreas": "Continue to local circles"
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -350,7 +351,8 @@
       "sharePrivacy": "आपका संदेश Gmail में तैयार होगा। उसे जाँचकर वहाँ Send दबाएँ। आपका ईमेल पता इस पेज पर नहीं दिखाया जाता।",
       "ideaRequired": "भेजने से पहले अपना विचार लिखें।",
       "ideaSubject": "HealthyMoney — सामुदायिक विचार",
-      "gmailOpened": "Gmail का संदेश-लेखन खुल गया है। संदेश जाँचकर Send दबाएँ।"
+      "gmailOpened": "Gmail का संदेश-लेखन खुल गया है। संदेश जाँचकर Send दबाएँ।",
+      "continueAreas": "स्थानीय समूह देखने के लिए आगे बढ़ें"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -526,7 +528,8 @@
       "sharePrivacy": "ನಿಮ್ಮ ಸಂದೇಶ Gmail ನಲ್ಲಿ ಸಿದ್ಧವಾಗುತ್ತದೆ. ಪರಿಶೀಲಿಸಿ ಅಲ್ಲಿ Send ಒತ್ತಿರಿ. ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ಈ ಪುಟದಲ್ಲಿ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ.",
       "ideaRequired": "ಕಳುಹಿಸುವ ಮೊದಲು ನಿಮ್ಮ ಆಲೋಚನೆಯನ್ನು ಬರೆಯಿರಿ.",
       "ideaSubject": "HealthyMoney — ಸಮುದಾಯದ ಆಲೋಚನೆ",
-      "gmailOpened": "Gmail ಸಂದೇಶ ರಚನೆ ತೆರೆದಿದೆ. ಪರಿಶೀಲಿಸಿ Send ಒತ್ತಿರಿ."
+      "gmailOpened": "Gmail ಸಂದೇಶ ರಚನೆ ತೆರೆದಿದೆ. ಪರಿಶೀಲಿಸಿ Send ಒತ್ತಿರಿ.",
+      "continueAreas": "ಸ್ಥಳೀಯ ವಲಯಗಳನ್ನು ನೋಡಲು ಮುಂದುವರಿಯಿರಿ"
     }
   },
   "articles": [
