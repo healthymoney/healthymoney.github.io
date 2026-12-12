@@ -98,7 +98,18 @@
       "sourceDate": "Published",
       "sourceDirectory": "More news sources",
       "noRadio": "No reviewed stories to play.",
-      "sourceLabel": "Source"
+      "sourceLabel": "Source",
+      "bottomLine": "The Bottom Line",
+      "walletImpact": "Wallet Impact",
+      "actionChecklist": "Action Checklist",
+      "walletLiving": "Groceries, Fuel & Bills",
+      "walletLoans": "Loans & EMIs",
+      "walletSavings": "Savings & Safe Investments",
+      "walletSchemes": "Taxes, Subsidies & Schemes",
+      "walletJobs": "Jobs & Income",
+      "welcome": "Everyday money, made simpler.",
+      "browse": "Explore HealthyMoney",
+      "pageTitle": "HealthyMoney"
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -198,7 +209,18 @@
       "sourceDate": "प्रकाशित",
       "sourceDirectory": "अधिक समाचार स्रोत",
       "noRadio": "सुनने के लिए समीक्षित समाचार नहीं हैं।",
-      "sourceLabel": "स्रोत"
+      "sourceLabel": "स्रोत",
+      "bottomLine": "मुख्य बात",
+      "walletImpact": "जेब पर असर",
+      "actionChecklist": "क्या करें",
+      "walletLiving": "किराना, ईंधन और बिल",
+      "walletLoans": "ऋण और ईएमआई",
+      "walletSavings": "बचत और सुरक्षित निवेश",
+      "walletSchemes": "कर, सब्सिडी और योजनाएँ",
+      "walletJobs": "रोजगार और आय",
+      "welcome": "रोज़मर्रा के पैसे को समझें।",
+      "browse": "HealthyMoney देखें",
+      "pageTitle": "HealthyMoney"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -298,7 +320,18 @@
       "sourceDate": "ಪ್ರಕಟಣೆ",
       "sourceDirectory": "ಇನ್ನಷ್ಟು ಸುದ್ದಿ ಮೂಲಗಳು",
       "noRadio": "ಕೇಳಲು ಪರಿಶೀಲಿಸಿದ ಸುದ್ದಿಗಳಿಲ್ಲ.",
-      "sourceLabel": "ಮೂಲ"
+      "sourceLabel": "ಮೂಲ",
+      "bottomLine": "ಮುಖ್ಯ ವಿಷಯ",
+      "walletImpact": "ಹಣದ ಮೇಲೆ ಪರಿಣಾಮ",
+      "actionChecklist": "ಕೈಗೊಳ್ಳಬೇಕಾದ ಕ್ರಮಗಳು",
+      "walletLiving": "ದಿನಸಿ, ಇಂಧನ ಮತ್ತು ಬಿಲ್‌ಗಳು",
+      "walletLoans": "ಸಾಲ ಮತ್ತು EMI",
+      "walletSavings": "ಉಳಿತಾಯ ಮತ್ತು ಸುರಕ್ಷಿತ ಹೂಡಿಕೆ",
+      "walletSchemes": "ತೆರಿಗೆ, ಸಹಾಯಧನ ಮತ್ತು ಯೋಜನೆಗಳು",
+      "walletJobs": "ಉದ್ಯೋಗ ಮತ್ತು ಆದಾಯ",
+      "welcome": "ದೈನಂದಿನ ಹಣಕಾಸು ಸುಲಭವಾಗಲಿ.",
+      "browse": "HealthyMoney ಅನ್ವೇಷಿಸಿ",
+      "pageTitle": "HealthyMoney"
     }
   },
   "articles": [
@@ -677,7 +710,42 @@
           "en": "A government discussion highlighted how food assistance can ease household spending. For families, the useful question is whether they qualify for existing food support, not whether a national poverty statistic changes their own entitlement. Check current eligibility and ration information through official channels. No new benefit is promised by this report.",
           "hi": "सरकारी चर्चा में बताया गया कि खाद्य सहायता परिवार का खर्च कम कर सकती है। परिवार के लिए महत्वपूर्ण प्रश्न मौजूदा सहायता की पात्रता है, न कि राष्ट्रीय गरीबी आँकड़े से अपना अधिकार बदलना। आधिकारिक माध्यमों से राशन और पात्रता की जानकारी जाँचें। इस रिपोर्ट में नए लाभ का वादा नहीं है।",
           "kn": "ಆಹಾರ ನೆರವು ಕುಟುಂಬದ ವೆಚ್ಚವನ್ನು ಕಡಿಮೆ ಮಾಡಬಹುದು ಎಂದು ಸರ್ಕಾರಿ ಚರ್ಚೆ ತಿಳಿಸಿದೆ. ಕುಟುಂಬಕ್ಕೆ ಮುಖ್ಯವಾದುದು ಈಗಿರುವ ನೆರವಿನ ಅರ್ಹತೆ; ರಾಷ್ಟ್ರೀಯ ಬಡತನದ ಅಂಕಿಅಂಶದಿಂದ ತಮ್ಮ ಹಕ್ಕು ಬದಲಾಗುವುದಿಲ್ಲ. ಅಧಿಕೃತ ಮಾರ್ಗಗಳಿಂದ ಪಡಿತರ ಮತ್ತು ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ. ಈ ವರದಿಯಲ್ಲಿ ಹೊಸ ಸೌಲಭ್ಯದ ಭರವಸೆ ಇಲ್ಲ."
-        }
+        },
+        "bottomLine": {
+          "en": "The government discussion describes existing food support that can reduce household spending. It does not announce a new benefit for your family.",
+          "hi": "सरकारी चर्चा में मौजूदा खाद्य सहायता का वर्णन है, जिससे परिवार का खर्च कम हो सकता है। आपके परिवार के लिए नया लाभ घोषित नहीं हुआ है।",
+          "kn": "ಸರ್ಕಾರಿ ಚರ್ಚೆಯಲ್ಲಿ ಕುಟುಂಬದ ವೆಚ್ಚ ಕಡಿಮೆ ಮಾಡಬಹುದಾದ ಈಗಿನ ಆಹಾರ ನೆರವನ್ನು ವಿವರಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಹೊಸ ಸೌಲಭ್ಯ ಘೋಷಿಸಲಾಗಿಲ್ಲ."
+        },
+        "walletImpact": [
+          {
+            "category": "walletLiving",
+            "text": {
+              "en": "Eligible households may spend less on staple foods through existing ration support; no retail price change is established by this report.",
+              "hi": "पात्र परिवार मौजूदा राशन सहायता से अनाज पर कम खर्च कर सकते हैं। इस रिपोर्ट से बाजार की कीमत बदलने की पुष्टि नहीं होती।",
+              "kn": "ಅರ್ಹ ಕುಟುಂಬಗಳು ಈಗಿನ ಪಡಿತರ ನೆರವಿನಿಂದ ಧಾನ್ಯಗಳ ವೆಚ್ಚ ಕಡಿಮೆ ಮಾಡಬಹುದು. ಈ ವರದಿ ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಬದಲಾವಣೆಯನ್ನು ದೃಢಪಡಿಸುವುದಿಲ್ಲ."
+            }
+          },
+          {
+            "category": "walletSchemes",
+            "text": {
+              "en": "Eligibility depends on the existing scheme rules. The report does not establish a new subsidy or entitlement.",
+              "hi": "पात्रता मौजूदा योजना के नियमों पर निर्भर है। रिपोर्ट नई सब्सिडी या अधिकार की पुष्टि नहीं करती।",
+              "kn": "ಅರ್ಹತೆ ಈಗಿನ ಯೋಜನೆಯ ನಿಯಮಗಳ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿದೆ. ವರದಿ ಹೊಸ ಸಹಾಯಧನ ಅಥವಾ ಹಕ್ಕನ್ನು ದೃಢಪಡಿಸುವುದಿಲ್ಲ."
+            }
+          }
+        ],
+        "actions": [
+          {
+            "en": "Check ration-card eligibility through your official state food department.",
+            "hi": "अपने राज्य के आधिकारिक खाद्य विभाग से राशन कार्ड की पात्रता जाँचें।",
+            "kn": "ನಿಮ್ಮ ರಾಜ್ಯದ ಅಧಿಕೃತ ಆಹಾರ ಇಲಾಖೆಯಲ್ಲಿ ಪಡಿತರ ಚೀಟಿ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ."
+          },
+          {
+            "en": "Keep your grocery budget unchanged until a benefit is confirmed.",
+            "hi": "लाभ की पुष्टि तक किराने का बजट न बदलें।",
+            "kn": "ಸೌಲಭ್ಯ ದೃಢವಾಗುವವರೆಗೆ ದಿನಸಿ ಬಜೆಟ್ ಬದಲಾಯಿಸಬೇಡಿ."
+          }
+        ]
       },
       {
         "id": "inclusion-20261201",
@@ -699,7 +767,47 @@
           "en": "A PIB overview discusses employment and public assistance in India's poverty reduction. National progress does not establish that a particular household has qualified for a benefit or obtained a job. Check official employment listings and scheme eligibility; avoid agents demanding payment for guaranteed jobs or benefits.",
           "hi": "पीआईबी के विवरण में गरीबी घटाने में रोजगार और सरकारी सहायता की भूमिका बताई गई है। राष्ट्रीय प्रगति से किसी परिवार की पात्रता या नौकरी सुनिश्चित नहीं होती। आधिकारिक रोजगार सूची और योजना पात्रता जाँचें; पक्की नौकरी या लाभ के नाम पर पैसे माँगने वालों से बचें।",
           "kn": "ಭಾರತದಲ್ಲಿ ಬಡತನ ಕಡಿತಕ್ಕೆ ಉದ್ಯೋಗ ಮತ್ತು ಸಾರ್ವಜನಿಕ ನೆರವಿನ ಪಾತ್ರವನ್ನು PIB ವಿವರಿಸಿದೆ. ರಾಷ್ಟ್ರೀಯ ಪ್ರಗತಿಯಿಂದ ನಿರ್ದಿಷ್ಟ ಕುಟುಂಬಕ್ಕೆ ಉದ್ಯೋಗ ಅಥವಾ ಸೌಲಭ್ಯ ಖಚಿತವಾಗುವುದಿಲ್ಲ. ಅಧಿಕೃತ ಉದ್ಯೋಗ ಪಟ್ಟಿ ಮತ್ತು ಯೋಜನೆಯ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ; ಖಚಿತ ಉದ್ಯೋಗ ಅಥವಾ ಸೌಲಭ್ಯಕ್ಕಾಗಿ ಹಣ ಕೇಳುವವರಿಂದ ದೂರವಿರಿ."
-        }
+        },
+        "bottomLine": {
+          "en": "The PIB overview discusses employment and public assistance in poverty reduction. It does not confirm a new job or payment for any individual family.",
+          "hi": "पीआईबी का विवरण गरीबी कम करने में रोजगार और सरकारी सहायता की भूमिका बताता है। किसी परिवार के लिए नई नौकरी या भुगतान की पुष्टि नहीं है।",
+          "kn": "ಬಡತನ ಕಡಿತದಲ್ಲಿ ಉದ್ಯೋಗ ಮತ್ತು ಸಾರ್ವಜನಿಕ ನೆರವಿನ ಪಾತ್ರವನ್ನು PIB ವಿವರಿಸುತ್ತದೆ. ಯಾವುದೇ ಕುಟುಂಬಕ್ಕೆ ಹೊಸ ಉದ್ಯೋಗ ಅಥವಾ ಪಾವತಿ ದೃಢಪಟ್ಟಿಲ್ಲ."
+        },
+        "walletImpact": [
+          {
+            "category": "walletJobs",
+            "text": {
+              "en": "National employment progress does not guarantee a vacancy or wage rise for you.",
+              "hi": "राष्ट्रीय रोजगार प्रगति से आपकी नौकरी या वेतन वृद्धि की गारंटी नहीं है।",
+              "kn": "ರಾಷ್ಟ್ರೀಯ ಉದ್ಯೋಗ ಪ್ರಗತಿಯಿಂದ ನಿಮಗೆ ಕೆಲಸ ಅಥವಾ ವೇತನ ಏರಿಕೆ ಖಚಿತವಾಗುವುದಿಲ್ಲ."
+            }
+          },
+          {
+            "category": "walletSchemes",
+            "text": {
+              "en": "Check existing scheme eligibility; do not count unconfirmed benefits as income.",
+              "hi": "मौजूदा योजनाओं की पात्रता जाँचें; अपुष्ट लाभ को आय न मानें।",
+              "kn": "ಈಗಿನ ಯೋಜನೆಗಳ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ; ದೃಢಪಡಿಸದ ಸೌಲಭ್ಯವನ್ನು ಆದಾಯವೆಂದು ಲೆಕ್ಕಿಸಬೇಡಿ."
+            }
+          }
+        ],
+        "actions": [
+          {
+            "en": "Check official National Career Service job listings.",
+            "hi": "राष्ट्रीय करियर सेवा की आधिकारिक नौकरी सूची देखें।",
+            "kn": "ರಾಷ್ಟ್ರೀಯ ವೃತ್ತಿ ಸೇವೆಯ ಅಧಿಕೃತ ಉದ್ಯೋಗ ಪಟ್ಟಿಗಳನ್ನು ನೋಡಿ."
+          },
+          {
+            "en": "Check scheme eligibility on MyScheme or the relevant department website.",
+            "hi": "MyScheme या संबंधित विभाग की वेबसाइट पर पात्रता जाँचें।",
+            "kn": "MyScheme ಅಥವಾ ಸಂಬಂಧಿತ ಇಲಾಖೆಯ ಜಾಲತಾಣದಲ್ಲಿ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ."
+          },
+          {
+            "en": "Avoid paying anyone who promises a guaranteed job or benefit.",
+            "hi": "पक्की नौकरी या लाभ का वादा करने वाले को पैसे न दें।",
+            "kn": "ಖಚಿತ ಉದ್ಯೋಗ ಅಥವಾ ಸೌಲಭ್ಯ ಭರವಸೆ ನೀಡುವವರಿಗೆ ಹಣ ಕೊಡಬೇಡಿ."
+          }
+        ]
       }
     ]
   }

@@ -29,3 +29,8 @@
 - Official PIB RSS candidate collector with date filtering, deduplication and relevance ranking; candidates remain unpublished workflow artifacts.
 - Reviewed multilingual starter edition, source dates, radio playlist and hypothetical household cost calculator.
 - Commercial publishers remain links; human editorial review and browser acceptance required.
+
+## v0.2.1
+- Compact typography and single-view hash navigation, with active menu state and back/forward support.
+- Structured household wallet editorials and matching radio narration.
+- Correct signed household scenario balance for existing shortfalls.
