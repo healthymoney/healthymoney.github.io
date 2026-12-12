@@ -25,3 +25,6 @@ The analyzer subtracts user-entered commitments and cash reserve from available 
 
 ## News editorial workflow (v0.2.0)
 Run `python3 -m unittest discover -s scripts -p 'test_*.py'` and `python3 scripts/collect_news.py`. Scheduled candidate workflow stores artifacts only; never automatically edits public content. Review the original official source and dates, write original summaries in all three languages, and add reviewed stories to `data/content.json` via PR. Commercial feeds are not scraped. Radio uses available browser voices and needs a user gesture. Household impact scenarios are hypothetical and calculated locally. The collection schedule is approximate, not guaranteed. No AI service or paid API is required.
+
+## Editorial and navigation v0.2.1
+See `docs/news-editorial.md` for the mandatory news structure and exclusion rule. Navigation uses hash routes, one visible section at a time. Browser functional checks are separate from device acceptance and live external-service checks.
