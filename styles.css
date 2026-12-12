@@ -16,3 +16,7 @@ html{min-height:100%}body{min-height:100vh;min-height:100dvh;display:flex;flex-d
 
 /* Reader-first article summaries and source cards */
 .news-source h4,#feed article h4,#briefing article h4{font-size:.92rem;margin:14px 0 5px;color:var(--green)}#feed article ul,#briefing article ul{padding-left:22px;margin:8px 0 14px}#feed article li,#briefing article li{margin:5px 0;line-height:1.55}.news-source p,#feed article p,#briefing article p{max-width:82ch;line-height:1.65}.news-source a,#feed article a,#briefing article>a{display:inline-flex;margin-top:8px;font-weight:650;text-underline-offset:3px}.news-source{margin:12px 0;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+
+/* Keep the site header available while switching between the single-view tabs. */
+#siteHeader{position:sticky;top:0;z-index:100;}
+#areaSelect{max-width:420px} .blog-resource h3{margin:8px 0}.blog-resource small{display:block;color:#52665a}.blog-resource a{display:inline-flex;margin-top:8px;font-weight:650;text-underline-offset:3px}
