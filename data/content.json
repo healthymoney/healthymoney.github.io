@@ -165,7 +165,16 @@
       "blogsIntro": "A growing reading list of trusted institutions and learning resources. Follow these sources to build a steady financial philosophy: understand needs first, protect savings, use credit carefully, learn risk before investing and plan for long-term goals.",
       "resourceDate": "Reviewed",
       "whyFollow": "Why follow this resource",
-      "visitResource": "Visit official resource"
+      "visitResource": "Visit official resource",
+      "shareTitle": "Come share what you know",
+      "sharePrompt": "Have an idea, a useful lesson or a financial tip that could help another family? Write it below and send it through Gmail.",
+      "ideaLabel": "Your idea or experience",
+      "ideaPlaceholder": "Share your idea, lesson or suggestion…",
+      "sendIdea": "Share via Gmail",
+      "sharePrivacy": "Your message is prepared in Gmail. Review it and press Send there. Your email address is not displayed on this page.",
+      "ideaRequired": "Please write your idea before sending.",
+      "ideaSubject": "HealthyMoney — Community idea",
+      "gmailOpened": "Gmail compose opened. Review your message and press Send."
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -332,7 +341,16 @@
       "blogsIntro": "विश्वसनीय संस्थानों और सीखने के संसाधनों की बढ़ती सूची। मजबूत वित्तीय सोच के लिए इन स्रोतों को पढ़ें: पहले जरूरतें समझें, बचत सुरक्षित रखें, ऋण सोच-समझकर लें, निवेश से पहले जोखिम जानें और दीर्घकालिक लक्ष्य बनाएँ।",
       "resourceDate": "समीक्षा",
       "whyFollow": "यह स्रोत क्यों पढ़ें",
-      "visitResource": "आधिकारिक संसाधन देखें"
+      "visitResource": "आधिकारिक संसाधन देखें",
+      "shareTitle": "अपना अनुभव और विचार साझा करें",
+      "sharePrompt": "क्या आपके पास कोई ऐसा विचार, सीख या वित्तीय सुझाव है जो किसी परिवार की मदद कर सकता है? नीचे लिखें और Gmail से भेजें।",
+      "ideaLabel": "आपका विचार या अनुभव",
+      "ideaPlaceholder": "अपना विचार, सीख या सुझाव लिखें…",
+      "sendIdea": "Gmail से साझा करें",
+      "sharePrivacy": "आपका संदेश Gmail में तैयार होगा। उसे जाँचकर वहाँ Send दबाएँ। आपका ईमेल पता इस पेज पर नहीं दिखाया जाता।",
+      "ideaRequired": "भेजने से पहले अपना विचार लिखें।",
+      "ideaSubject": "HealthyMoney — सामुदायिक विचार",
+      "gmailOpened": "Gmail का संदेश-लेखन खुल गया है। संदेश जाँचकर Send दबाएँ।"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -499,7 +517,16 @@
       "blogsIntro": "ನಂಬಿಕಸ್ಥ ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಕಲಿಕಾ ಸಂಪನ್ಮೂಲಗಳ ಓದುಪಟ್ಟಿ. ದೃಢವಾದ ಹಣಕಾಸು ಚಿಂತನೆಗಾಗಿ ಈ ಮೂಲಗಳನ್ನು ಅನುಸರಿಸಿ: ಮೊದಲು ಅಗತ್ಯಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ, ಉಳಿತಾಯವನ್ನು ರಕ್ಷಿಸಿ, ಸಾಲವನ್ನು ಜಾಗರೂಕತೆಯಿಂದ ಬಳಸಿ, ಹೂಡಿಕೆಗೂ ಮೊದಲು ಅಪಾಯವನ್ನು ತಿಳಿದುಕೊಳ್ಳಿ ಮತ್ತು ದೀರ್ಘಕಾಲದ ಗುರಿಗಳನ್ನು ರೂಪಿಸಿ.",
       "resourceDate": "ಪರಿಶೀಲನೆ",
       "whyFollow": "ಈ ಸಂಪನ್ಮೂಲವನ್ನು ಏಕೆ ಅನುಸರಿಸಬೇಕು",
-      "visitResource": "ಅಧಿಕೃತ ಸಂಪನ್ಮೂಲಕ್ಕೆ ಭೇಟಿ ನೀಡಿ"
+      "visitResource": "ಅಧಿಕೃತ ಸಂಪನ್ಮೂಲಕ್ಕೆ ಭೇಟಿ ನೀಡಿ",
+      "shareTitle": "ನಿಮಗೆ ತಿಳಿದಿರುವುದನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",
+      "sharePrompt": "ಇನ್ನೊಂದು ಕುಟುಂಬಕ್ಕೆ ಸಹಾಯವಾಗುವ ಆಲೋಚನೆ, ಉಪಯುಕ್ತ ಪಾಠ ಅಥವಾ ಹಣಕಾಸಿನ ಸಲಹೆ ಇದೆಯೇ? ಕೆಳಗೆ ಬರೆದು Gmail ಮೂಲಕ ಕಳುಹಿಸಿ.",
+      "ideaLabel": "ನಿಮ್ಮ ಆಲೋಚನೆ ಅಥವಾ ಅನುಭವ",
+      "ideaPlaceholder": "ನಿಮ್ಮ ಆಲೋಚನೆ, ಪಾಠ ಅಥವಾ ಸಲಹೆಯನ್ನು ಬರೆಯಿರಿ…",
+      "sendIdea": "Gmail ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಿ",
+      "sharePrivacy": "ನಿಮ್ಮ ಸಂದೇಶ Gmail ನಲ್ಲಿ ಸಿದ್ಧವಾಗುತ್ತದೆ. ಪರಿಶೀಲಿಸಿ ಅಲ್ಲಿ Send ಒತ್ತಿರಿ. ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ಈ ಪುಟದಲ್ಲಿ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ.",
+      "ideaRequired": "ಕಳುಹಿಸುವ ಮೊದಲು ನಿಮ್ಮ ಆಲೋಚನೆಯನ್ನು ಬರೆಯಿರಿ.",
+      "ideaSubject": "HealthyMoney — ಸಮುದಾಯದ ಆಲೋಚನೆ",
+      "gmailOpened": "Gmail ಸಂದೇಶ ರಚನೆ ತೆರೆದಿದೆ. ಪರಿಶೀಲಿಸಿ Send ಒತ್ತಿರಿ."
     }
   },
   "articles": [
