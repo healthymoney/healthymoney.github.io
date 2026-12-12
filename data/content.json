@@ -13,7 +13,7 @@
       "analyze": "Explore factors",
       "disclaimer": "Education only, not investment advice or SEBI registration. Returns are not guaranteed. Consult a SEBI-registered adviser for personal advice.",
       "community": "Dil Se",
-      "communityIntro": "Weekend walks, habit tracking and community circles.",
+      "communityIntro": "Neighbourhood circles are shown only after you enter a PIN code and choose one of its available postal areas.",
       "city": "City",
       "pin": "PIN code",
       "rsvp": "RSVP",
@@ -41,7 +41,7 @@
         "Consider household and business cash flow"
       ],
       "clearFilters": "Clear filters",
-      "filterHint": "Enter any six-digit PIN to find its postal area; circles are examples.",
+      "filterHint": "Enter a six-digit Indian PIN code, then choose a postal area to see circles there.",
       "matchCount": "matching circles",
       "lookupPin": "Find location",
       "postalFound": "Postal location",
@@ -157,7 +157,15 @@
       "readOriginal": "Read the original source",
       "sourceContext": "What you can learn here",
       "householdUse": "Why it may matter to your household",
-      "lessonPoints": "Practical points to remember"
+      "lessonPoints": "Practical points to remember",
+      "areaLabel": "Available postal area",
+      "chooseArea": "Choose an area",
+      "areaPrompt": "Choose one of the available postal areas to check local circles.",
+      "blogs": "Blogs & financial resources",
+      "blogsIntro": "A growing reading list of trusted institutions and learning resources. Follow these sources to build a steady financial philosophy: understand needs first, protect savings, use credit carefully, learn risk before investing and plan for long-term goals.",
+      "resourceDate": "Reviewed",
+      "whyFollow": "Why follow this resource",
+      "visitResource": "Visit official resource"
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -172,7 +180,7 @@
       "analyze": "कारक देखें",
       "disclaimer": "केवल शिक्षा, निवेश सलाह या सेबी पंजीकरण नहीं। रिटर्न की गारंटी नहीं। व्यक्तिगत सलाह के लिए सेबी पंजीकृत सलाहकार से मिलें।",
       "community": "दिल से",
-      "communityIntro": "सप्ताहांत सैर, आदतों का लेखा और सामुदायिक बैठकें।",
+      "communityIntro": "पिन कोड दर्ज करके उपलब्ध डाक क्षेत्र चुनने के बाद ही स्थानीय समूह दिखेंगे।",
       "city": "शहर",
       "pin": "पिन कोड",
       "rsvp": "पंजीकरण",
@@ -200,7 +208,7 @@
         "घर और व्यापार की नकदी पर विचार करें"
       ],
       "clearFilters": "फ़िल्टर हटाएँ",
-      "filterHint": "डाक क्षेत्र खोजने के लिए छह अंकों का पिन डालें। समूह उदाहरण हैं।",
+      "filterHint": "छह अंकों का भारतीय पिन दर्ज करें, फिर वहाँ के समूह देखने के लिए डाक क्षेत्र चुनें।",
       "matchCount": "मिलते समूह",
       "lookupPin": "स्थान खोजें",
       "postalFound": "डाक क्षेत्र",
@@ -316,7 +324,15 @@
       "readOriginal": "मूल स्रोत पढ़ें",
       "sourceContext": "यहाँ क्या जान सकते हैं",
       "householdUse": "यह आपके परिवार के लिए क्यों उपयोगी है",
-      "lessonPoints": "याद रखने योग्य व्यावहारिक बातें"
+      "lessonPoints": "याद रखने योग्य व्यावहारिक बातें",
+      "areaLabel": "उपलब्ध डाक क्षेत्र",
+      "chooseArea": "क्षेत्र चुनें",
+      "areaPrompt": "स्थानीय समूह देखने के लिए उपलब्ध डाक क्षेत्रों में से एक चुनें।",
+      "blogs": "ब्लॉग और वित्तीय संसाधन",
+      "blogsIntro": "विश्वसनीय संस्थानों और सीखने के संसाधनों की बढ़ती सूची। मजबूत वित्तीय सोच के लिए इन स्रोतों को पढ़ें: पहले जरूरतें समझें, बचत सुरक्षित रखें, ऋण सोच-समझकर लें, निवेश से पहले जोखिम जानें और दीर्घकालिक लक्ष्य बनाएँ।",
+      "resourceDate": "समीक्षा",
+      "whyFollow": "यह स्रोत क्यों पढ़ें",
+      "visitResource": "आधिकारिक संसाधन देखें"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -331,7 +347,7 @@
       "analyze": "ಅಂಶಗಳನ್ನು ನೋಡಿ",
       "disclaimer": "ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಮಾತ್ರ, ಹೂಡಿಕೆ ಸಲಹೆ ಅಥವಾ ಸೆಬಿ ನೋಂದಣಿ ಅಲ್ಲ. ಆದಾಯಕ್ಕೆ ಖಾತರಿ ಇಲ್ಲ. ವೈಯಕ್ತಿಕ ಸಲಹೆಗೆ ಸೆಬಿ ನೋಂದಾಯಿತ ಸಲಹೆಗಾರರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
       "community": "ದಿಲ್ ಸೇ",
-      "communityIntro": "ವಾರಾಂತ್ಯ ನಡಿಗೆ, ಅಭ್ಯಾಸಗಳ ದಾಖಲೆ ಮತ್ತು ಸಮುದಾಯ ಸಭೆಗಳು.",
+      "communityIntro": "ಪಿನ್ ಕೋಡ್ ನಮೂದಿಸಿ ಲಭ್ಯವಿರುವ ಅಂಚೆ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆ ಮಾಡಿದ ನಂತರ ಮಾತ್ರ ಸ್ಥಳೀಯ ವಲಯಗಳು ಕಾಣಿಸುತ್ತವೆ.",
       "city": "ನಗರ",
       "pin": "ಪಿನ್ ಕೋಡ್",
       "rsvp": "ನೋಂದಣಿ",
@@ -359,7 +375,7 @@
         "ಮನೆ ಮತ್ತು ವ್ಯಾಪಾರದ ನಗದು ಹರಿವು ಪರಿಗಣಿಸಿ"
       ],
       "clearFilters": "ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ",
-      "filterHint": "ಅಂಚೆ ಪ್ರದೇಶ ಹುಡುಕಲು ಆರು ಅಂಕಿಯ ಪಿನ್ ನಮೂದಿಸಿ. ಗುಂಪುಗಳು ಉದಾಹರಣೆಗಳು.",
+      "filterHint": "ಆರು ಅಂಕಿಯ ಭಾರತೀಯ ಪಿನ್ ಕೋಡ್ ನಮೂದಿಸಿ; ನಂತರ ಅಲ್ಲಿನ ವಲಯಗಳನ್ನು ನೋಡಲು ಅಂಚೆ ಪ್ರದೇಶ ಆಯ್ಕೆಮಾಡಿ.",
       "matchCount": "ಹೊಂದುವ ಗುಂಪುಗಳು",
       "lookupPin": "ಸ್ಥಳ ಹುಡುಕಿ",
       "postalFound": "ಅಂಚೆ ಪ್ರದೇಶ",
@@ -475,7 +491,15 @@
       "readOriginal": "ಮೂಲ ಲೇಖನ ಓದಿ",
       "sourceContext": "ಇಲ್ಲಿ ಏನು ತಿಳಿಯಬಹುದು",
       "householdUse": "ಇದು ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಏಕೆ ಮುಖ್ಯ",
-      "lessonPoints": "ನೆನಪಿಡಬೇಕಾದ ಪ್ರಾಯೋಗಿಕ ಅಂಶಗಳು"
+      "lessonPoints": "ನೆನಪಿಡಬೇಕಾದ ಪ್ರಾಯೋಗಿಕ ಅಂಶಗಳು",
+      "areaLabel": "ಲಭ್ಯವಿರುವ ಅಂಚೆ ಪ್ರದೇಶ",
+      "chooseArea": "ಪ್ರದೇಶ ಆಯ್ಕೆಮಾಡಿ",
+      "areaPrompt": "ಸ್ಥಳೀಯ ವಲಯಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಲಭ್ಯವಿರುವ ಅಂಚೆ ಪ್ರದೇಶಗಳಲ್ಲಿ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+      "blogs": "ಬ್ಲಾಗ್‌ಗಳು ಮತ್ತು ಹಣಕಾಸು ಸಂಪನ್ಮೂಲಗಳು",
+      "blogsIntro": "ನಂಬಿಕಸ್ಥ ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಕಲಿಕಾ ಸಂಪನ್ಮೂಲಗಳ ಓದುಪಟ್ಟಿ. ದೃಢವಾದ ಹಣಕಾಸು ಚಿಂತನೆಗಾಗಿ ಈ ಮೂಲಗಳನ್ನು ಅನುಸರಿಸಿ: ಮೊದಲು ಅಗತ್ಯಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ, ಉಳಿತಾಯವನ್ನು ರಕ್ಷಿಸಿ, ಸಾಲವನ್ನು ಜಾಗರೂಕತೆಯಿಂದ ಬಳಸಿ, ಹೂಡಿಕೆಗೂ ಮೊದಲು ಅಪಾಯವನ್ನು ತಿಳಿದುಕೊಳ್ಳಿ ಮತ್ತು ದೀರ್ಘಕಾಲದ ಗುರಿಗಳನ್ನು ರೂಪಿಸಿ.",
+      "resourceDate": "ಪರಿಶೀಲನೆ",
+      "whyFollow": "ಈ ಸಂಪನ್ಮೂಲವನ್ನು ಏಕೆ ಅನುಸರಿಸಬೇಕು",
+      "visitResource": "ಅಧಿಕೃತ ಸಂಪನ್ಮೂಲಕ್ಕೆ ಭೇಟಿ ನೀಡಿ"
     }
   },
   "articles": [
@@ -1130,5 +1154,82 @@
         ]
       }
     ]
-  }
+  },
+  "blogs": [
+    {
+      "name": "RBI — Financial Education",
+      "date": "13 December 2026",
+      "url": "https://www.rbi.org.in/FinancialEducation/",
+      "description": {
+        "en": "The Reserve Bank of India's financial education material introduces banking, savings, digital payments, responsible borrowing and consumer protection.",
+        "hi": "भारतीय रिज़र्व बैंक की वित्तीय शिक्षा सामग्री बैंकिंग, बचत, डिजिटल भुगतान, जिम्मेदार उधार और ग्राहक सुरक्षा समझाती है।",
+        "kn": "ಭಾರತೀಯ ರಿಸರ್ವ್ ಬ್ಯಾಂಕಿನ ಹಣಕಾಸು ಶಿಕ್ಷಣವು ಬ್ಯಾಂಕಿಂಗ್, ಉಳಿತಾಯ, ಡಿಜಿಟಲ್ ಪಾವತಿ, ಜವಾಬ್ದಾರಿಯುತ ಸಾಲ ಮತ್ತು ಗ್ರಾಹಕ ರಕ್ಷಣೆಯನ್ನು ಪರಿಚಯಿಸುತ್ತದೆ।"
+      },
+      "whyFollow": {
+        "en": "A useful starting point for understanding how everyday financial systems work before choosing products.",
+        "hi": "वित्तीय उत्पाद चुनने से पहले रोज़मर्रा की वित्तीय व्यवस्था समझने का अच्छा शुरुआती स्रोत।",
+        "kn": "ಹಣಕಾಸು ಉತ್ಪನ್ನಗಳನ್ನು ಆಯ್ಕೆಮಾಡುವ ಮೊದಲು ದೈನಂದಿನ ಹಣಕಾಸು ವ್ಯವಸ್ಥೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಉತ್ತಮ ಆರಂಭಿಕ ಮೂಲ."
+      }
+    },
+    {
+      "name": "SEBI — Investor Education",
+      "date": "13 December 2026",
+      "url": "https://investor.sebi.gov.in/",
+      "description": {
+        "en": "Official investor education covering risk, fraud awareness, market basics, mutual funds and investor rights.",
+        "hi": "जोखिम, धोखाधड़ी से बचाव, बाजार की बुनियाद, म्यूचुअल फंड और निवेशक अधिकारों पर आधिकारिक शिक्षा।",
+        "kn": "ಅಪಾಯ, ವಂಚನೆ ಜಾಗೃತಿ, ಮಾರುಕಟ್ಟೆಯ ಮೂಲಭೂತ ಅಂಶಗಳು, ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ಗಳು ಮತ್ತು ಹೂಡಿಕೆದಾರರ ಹಕ್ಕುಗಳ ಅಧಿಕೃತ ಮಾಹಿತಿ."
+      },
+      "whyFollow": {
+        "en": "Learn risk, diversification, costs and fraud warning signs; do not treat education material as a buy signal.",
+        "hi": "जोखिम, विविधीकरण, लागत और धोखाधड़ी के संकेत समझें; शिक्षा सामग्री को खरीद संकेत न मानें।",
+        "kn": "ಅಪಾಯ, ವೈವಿಧ್ಯೀಕರಣ, ವೆಚ್ಚ ಮತ್ತು ವಂಚನೆಯ ಎಚ್ಚರಿಕೆಗಳನ್ನು ತಿಳಿಯಿರಿ; ಶಿಕ್ಷಣ ವಿಷಯವನ್ನು ಖರೀದಿ ಸೂಚನೆ ಎಂದು ಪರಿಗಣಿಸಬೇಡಿ."
+      }
+    },
+    {
+      "name": "NISM — Investor Education",
+      "date": "13 December 2026",
+      "url": "https://www.nism.ac.in/",
+      "description": {
+        "en": "National Institute of Securities Markets learning material and investor awareness resources for building foundational market knowledge.",
+        "hi": "नेशनल इंस्टीट्यूट ऑफ सिक्योरिटीज मार्केट्स की सामग्री बाजार की बुनियादी समझ और निवेशक जागरूकता विकसित करने में मदद करती है।",
+        "kn": "ನ್ಯಾಷನಲ್ ಇನ್‌ಸ್ಟಿಟ್ಯೂಟ್ ಆಫ್ ಸೆಕ್ಯುರಿಟೀಸ್ ಮಾರ್ಕೆಟ್ಸ್‌ನ ಕಲಿಕಾ ವಿಷಯವು ಮಾರುಕಟ್ಟೆಯ ಮೂಲಭೂತ ತಿಳುವಳಿಕೆ ಮತ್ತು ಹೂಡಿಕೆದಾರರ ಜಾಗೃತಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ."
+      },
+      "whyFollow": {
+        "en": "Use it to build concepts gradually and understand the difference between learning and taking investment risk.",
+        "hi": "अवधारणाएँ धीरे-धीरे सीखने और शिक्षा तथा निवेश जोखिम लेने के बीच अंतर समझने के लिए उपयोग करें।",
+        "kn": "ಪರಿಕಲ್ಪನೆಗಳನ್ನು ಹಂತ ಹಂತವಾಗಿ ಕಲಿಯಲು ಮತ್ತು ಶಿಕ್ಷಣ ಹಾಗೂ ಹೂಡಿಕೆ ಅಪಾಯ ಸ್ವೀಕರಿಸುವುದರ ನಡುವಿನ ವ್ಯತ್ಯಾಸ ತಿಳಿಯಲು ಬಳಸಿ."
+      }
+    },
+    {
+      "name": "NCFE — Financial Education",
+      "date": "13 December 2026",
+      "url": "https://www.ncfe.org.in/",
+      "description": {
+        "en": "National Centre for Financial Education resources supporting financial literacy for individuals, students and communities.",
+        "hi": "नेशनल सेंटर फॉर फाइनेंशियल एजुकेशन व्यक्तियों, विद्यार्थियों और समुदायों के लिए वित्तीय साक्षरता सामग्री देता है।",
+        "kn": "ನ್ಯಾಷನಲ್ ಸೆಂಟರ್ ಫಾರ್ ಫೈನಾನ್ಷಿಯಲ್ ಎಜುಕೇಶನ್ ವ್ಯಕ್ತಿಗಳು, ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಸಮುದಾಯಗಳಿಗೆ ಹಣಕಾಸು ಸಾಕ್ಷರತಾ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ."
+      },
+      "whyFollow": {
+        "en": "A broad foundation for budgeting, saving, borrowing and making informed household decisions.",
+        "hi": "बजट, बचत, उधार और परिवार के लिए सोच-समझकर निर्णय लेने की बुनियाद।",
+        "kn": "ಬಜೆಟ್, ಉಳಿತಾಯ, ಸಾಲ ಮತ್ತು ಕುಟುಂಬದ ನಿರ್ಧಾರಗಳನ್ನು ತಿಳುವಳಿಕೆಯಿಂದ ತೆಗೆದುಕೊಳ್ಳಲು ಮೂಲಭೂತ ನೆರವು."
+      }
+    },
+    {
+      "name": "PFRDA — Pension Awareness",
+      "date": "13 December 2026",
+      "url": "https://www.pfrda.org.in/",
+      "description": {
+        "en": "The pension regulator's official portal explains India's pension ecosystem and retirement-planning frameworks.",
+        "hi": "पेंशन नियामक का आधिकारिक पोर्टल भारत की पेंशन व्यवस्था और सेवानिवृत्ति योजना की जानकारी देता है।",
+        "kn": "ಪಿಂಚಣಿ ನಿಯಂತ್ರಕರ ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಭಾರತದ ಪಿಂಚಣಿ ವ್ಯವಸ್ಥೆ ಮತ್ತು ನಿವೃತ್ತಿ ಯೋಜನೆಯ ಚೌಕಟ್ಟನ್ನು ವಿವರಿಸುತ್ತದೆ."
+      },
+      "whyFollow": {
+        "en": "Understand long-term retirement planning and pension rules; check current eligibility and product terms directly.",
+        "hi": "दीर्घकालीन सेवानिवृत्ति योजना और पेंशन नियम समझें; मौजूदा पात्रता और शर्तें सीधे जाँचें।",
+        "kn": "ದೀರ್ಘಕಾಲದ ನಿವೃತ್ತಿ ಯೋಜನೆ ಮತ್ತು ಪಿಂಚಣಿ ನಿಯಮಗಳನ್ನು ತಿಳಿಯಿರಿ; ಪ್ರಸ್ತುತ ಅರ್ಹತೆ ಮತ್ತು ಷರತ್ತುಗಳನ್ನು ನೇರವಾಗಿ ಪರಿಶೀಲಿಸಿ."
+      }
+    }
+  ]
 }
