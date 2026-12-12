@@ -20,3 +20,7 @@
 - Removed GPS and manual city inputs; automatic PIN lookup with limited local reference on network failure.
 - Budget illustration with user-entered commitments and cash reserve; no investment recommendations.
 - Added budget and PIN regression tests.
+
+## v0.1.5
+- Adaptive top menu replaces permanent sidebar.
+- News source directory with household-relevance topic filters; no claim of live ingestion.
