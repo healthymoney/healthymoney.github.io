@@ -22,3 +22,6 @@ CI checks static files, translation structure, and isolated filtering/postal res
 
 ## v0.1.4
 The analyzer subtracts user-entered commitments and cash reserve from available money. It is an educational cash-flow illustration, not an asset allocation. PIN lookup sends the entered PIN to the external postal service; a small local reference covers selected Bengaluru PINs when the service fails. No GPS permission is used. Live postal service and browser acceptance testing remain pending.
+
+## News editorial workflow (v0.2.0)
+Run `python3 -m unittest discover -s scripts -p 'test_*.py'` and `python3 scripts/collect_news.py`. Scheduled candidate workflow stores artifacts only; never automatically edits public content. Review the original official source and dates, write original summaries in all three languages, and add reviewed stories to `data/content.json` via PR. Commercial feeds are not scraped. Radio uses available browser voices and needs a user gesture. Household impact scenarios are hypothetical and calculated locally. The collection schedule is approximate, not guaranteed. No AI service or paid API is required.
