@@ -19,3 +19,6 @@ node --test tests/*.test.cjs
 ```
 
 CI checks static files, translation structure, and isolated filtering/postal response functions. It does not call the live postal API or test real browser audio, geolocation or mobile layout. PIN 560064 lookup is a known unverified browser issue; mobile testing is deferred until final acceptance.
+
+## v0.1.4
+The analyzer subtracts user-entered commitments and cash reserve from available money. It is an educational cash-flow illustration, not an asset allocation. PIN lookup sends the entered PIN to the external postal service; a small local reference covers selected Bengaluru PINs when the service fails. No GPS permission is used. Live postal service and browser acceptance testing remain pending.
