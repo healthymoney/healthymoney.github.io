@@ -1,13 +1,21 @@
 # HealthyMoney
+Run `python3 -m http.server 8000` in this directory and open http://localhost:8000. Upload contents to a GitHub repository; Settings > Pages > Deploy from a branch > main / root. Alternatively upload to Cloudflare Pages static hosting. Free tiers subject to provider terms.
+Edit data/content.json to publish translations, dated articles, asset factors and confirmed events. Add MP3s as audio/lesson-1-en.mp3, audio/lesson-1-hi.mp3, audio/lesson-1-kn.mp3 (repeat for other IDs). No audio files are bundled. Speech depends on installed browser voices. Location is opt-in and approximate; timezone cannot identify Bengaluru. Events are examples; add a real HTTPS RSVP URL before publishing. No live news, accounts or RSVP storage. Sample articles are short starter copy, not 200-word editorial editions. Analyzer compares concepts, not actual investment availability or allocations. Review regulatory requirements before commercial launch.
 
-Healthy habits. Wealthy life.
+## v0.1.2
+Working brand: HealthyMoney (not trademark cleared). Six-digit PIN lookup uses https://api.postalpincode.in, a third-party service requiring internet and browser CORS support. Only PIN is sent; postal results are distinct from example events. Confirm provider terms before commercial launch.
 
-Repository initialized for the HealthyMoney v0.1.3 baseline. The full application source and CI configuration must be added through the initial baseline pull request before enabling public deployment.
+## v0.1.3
+Renamed to HealthyMoney. Brand chosen by project owner; domain and trademark clearance pending. Postal lookup unchanged.
 
 ## Development workflow
+The initial baseline is the only direct setup commit to `main`. For each subsequent update, create a `fix/`, `feature/`, `content/` or `docs/` branch from current `main`, commit changes, open a pull request, review changes and require passing CI before squash-merging. Never force-push `main`. Keep CHANGELOG.md current. Branch protection must be configured in GitHub Settings separately.
 
-- Start every update on a dedicated branch from `main`.
-- Open a pull request and review the changes and CI results before merging.
-- Do not commit directly to `main` after this bootstrap.
+Run checks locally with Node.js 22 (no npm dependencies):
 
-Known issue: live PIN-code lookup (including 560064) remains unverified. Mobile acceptance testing is deferred.
+```sh
+node --check app.js
+node --test tests/*.test.cjs
+```
+
+CI checks static files, translation structure, and isolated filtering/postal response functions. It does not call the live postal API or test real browser audio, geolocation or mobile layout. PIN 560064 lookup is a known unverified browser issue; mobile testing is deferred until final acceptance.

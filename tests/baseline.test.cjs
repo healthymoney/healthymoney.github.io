@@ -1,0 +1,40 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+const data = JSON.parse(read('data/content.json'));
+const langs = ['en', 'hi', 'kn'];
+const context = vm.createContext({document:{querySelector:()=>({})},fetch:()=>new Promise(()=>{}),navigator:{languages:['en'],language:'en'},localStorage:{getItem:()=>null}});
+vm.runInContext(read('app.js'), context);
+const call = (name,...args) => context[name](...args);
+test('static entry point loads relative assets',()=>{
+  const html=read('index.html');
+  assert.match(html,/href="styles.css"/); assert.match(html,/src="app.js"/);
+  assert.ok(read('styles.css').length>0); assert.match(read('app.js'),/fetch\('data\/content.json'\)/);
+});
+test('three complete language dictionaries and localized content',()=>{
+  for(const lang of langs){
+    assert.deepEqual(Object.keys(data.ui[lang]).sort(),Object.keys(data.ui.en).sort());
+    assert.equal(data.ui[lang].categories.length,3); assert.equal(data.ui[lang].factors.length,3);
+    for(const a of data.articles){assert.ok(a.title[lang]);assert.ok(a.body[lang]);}
+    for(const a of data.assets){assert.ok(a.name[lang]);assert.equal(a.factors[lang].length,3);}
+    for(const e of data.events){assert.ok(e.title[lang]);assert.ok(e.details[lang]);}
+  }
+  assert.deepEqual([...new Set(data.articles.map(a=>a.category))].sort(),[0,1,2]);
+});
+test('event filters handle aliases and partial PINs',()=>{
+  assert.equal(data.events.filter(e=>call('matchesEvent',e,'Bangalore','')).length,5);
+  assert.equal(data.events.filter(e=>call('matchesEvent',e,'','560066')).length,1);
+  assert.equal(data.events.filter(e=>call('matchesEvent',e,'','560064')).length,0);
+  assert.equal(call('normalizePin','५६००६४'),'560064');
+  assert.equal(call('normalizePin','೫೬೦೦೬೪'),'560064');
+});
+test('postal response parser handles success, missing and malformed responses',()=>{
+  const result=call('parsePostal',[{Status:'Success',PostOffice:[{Name:'Example',District:'Bengaluru',State:'Karnataka'}]}]);
+  assert.equal(result.offices[0],'Example'); assert.equal(result.states[0],'Karnataka');
+  assert.equal(call('parsePostal',[{Status:'Error',PostOffice:null}]),null);
+  assert.throws(()=>call('parsePostal',[]),/Malformed response/);
+});
