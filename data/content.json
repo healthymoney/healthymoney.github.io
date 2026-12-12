@@ -4,9 +4,6 @@
       "tag": "Understand money. Connect in real life.",
       "intro": "Practical money lessons for everyday India.",
       "edition": "Financial literacy",
-      "location": "Use my location",
-      "locFail": "Location unavailable or outside Bengaluru; choose your language.",
-      "locOk": "Bengaluru detected approximately.",
       "feed": "Read + Radio",
       "sample": "Illustrative lessons, not live market news.",
       "sampleLabel": "Sample edition",
@@ -52,15 +49,22 @@
       "postalInvalid": "Enter a valid six-digit Indian PIN code.",
       "postalLoading": "Finding postal location…",
       "postalMissing": "No postal location found.",
-      "postalError": "Postal service unavailable. Check internet and retry."
+      "postalError": "Postal service unavailable. Check internet and retry.",
+      "essential": "Essential commitments from this amount (₹)",
+      "reserve": "Cash reserve to keep from this amount (₹)",
+      "surplus": "Remaining after commitments and reserve",
+      "shortfall": "Uncovered commitments and reserve",
+      "budgetInvalid": "Enter non-negative finite amounts for commitments and reserve.",
+      "budgetNote": "This is a cash-flow illustration, not a recommended investment allocation. Compare product minimums and risks independently.",
+      "budgetNone": "No remaining money in this illustration. Asset information below is for learning only.",
+      "budgetSome": "The remainder is an educational budget for comparison, not a buy recommendation.",
+      "privacy": "Only the entered PIN is sent to the postal service; no GPS is requested.",
+      "localPostal": "Local postal reference (limited coverage)"
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
       "intro": "भारत के लिए व्यावहारिक वित्तीय शिक्षा।",
       "edition": "वित्तीय साक्षरता",
-      "location": "मेरा स्थान उपयोग करें",
-      "locFail": "स्थान उपलब्ध नहीं या बेंगलुरु से बाहर; भाषा चुनें।",
-      "locOk": "लगभग बेंगलुरु क्षेत्र मिला।",
       "feed": "पढ़ें और सुनें",
       "sample": "उदाहरण पाठ, लाइव बाजार समाचार नहीं।",
       "sampleLabel": "नमूना संस्करण",
@@ -106,15 +110,22 @@
       "postalInvalid": "सही छह अंकों का पिन दर्ज करें।",
       "postalLoading": "डाक क्षेत्र खोज रहे हैं…",
       "postalMissing": "डाक क्षेत्र नहीं मिला।",
-      "postalError": "डाक सेवा उपलब्ध नहीं है। इंटरनेट जाँचकर फिर कोशिश करें।"
+      "postalError": "डाक सेवा उपलब्ध नहीं है। इंटरनेट जाँचकर फिर कोशिश करें।",
+      "essential": "इस राशि से जरूरी भुगतान (₹)",
+      "reserve": "इस राशि से सुरक्षित रखी जाने वाली नकदी (₹)",
+      "surplus": "भुगतान और सुरक्षित नकदी के बाद शेष",
+      "shortfall": "भुगतान और सुरक्षित नकदी में कमी",
+      "budgetInvalid": "भुगतान और सुरक्षित नकदी के लिए शून्य या सकारात्मक वैध राशि दर्ज करें।",
+      "budgetNote": "यह नकदी प्रवाह का उदाहरण है, निवेश आवंटन की सलाह नहीं। न्यूनतम राशि और जोखिम स्वयं जाँचें।",
+      "budgetNone": "इस उदाहरण में कोई राशि शेष नहीं है। नीचे की जानकारी केवल शिक्षा के लिए है।",
+      "budgetSome": "शेष राशि तुलना के लिए है, खरीदने की सलाह नहीं।",
+      "privacy": "केवल दर्ज पिन डाक सेवा को भेजा जाता है; GPS का उपयोग नहीं होता।",
+      "localPostal": "स्थानीय डाक संदर्भ (सीमित क्षेत्र)"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
       "intro": "ಭಾರತಕ್ಕಾಗಿ ಪ್ರಾಯೋಗಿಕ ಹಣಕಾಸು ಶಿಕ್ಷಣ.",
       "edition": "ಹಣಕಾಸು ಸಾಕ್ಷರತೆ",
-      "location": "ನನ್ನ ಸ್ಥಳ ಬಳಸಿ",
-      "locFail": "ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ ಅಥವಾ ಬೆಂಗಳೂರಿನ ಹೊರಗೆ; ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ.",
-      "locOk": "ಬೆಂಗಳೂರು ಪ್ರದೇಶ ಅಂದಾಜಿಸಲಾಗಿದೆ.",
       "feed": "ಓದಿ ಮತ್ತು ಕೇಳಿ",
       "sample": "ಉದಾಹರಣೆ ಪಾಠಗಳು, ನೇರ ಮಾರುಕಟ್ಟೆ ಸುದ್ದಿ ಅಲ್ಲ.",
       "sampleLabel": "ಮಾದರಿ ಆವೃತ್ತಿ",
@@ -160,7 +171,17 @@
       "postalInvalid": "ಮಾನ್ಯ ಆರು ಅಂಕಿಯ ಪಿನ್ ನಮೂದಿಸಿ.",
       "postalLoading": "ಅಂಚೆ ಪ್ರದೇಶ ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
       "postalMissing": "ಅಂಚೆ ಪ್ರದೇಶ ಸಿಗಲಿಲ್ಲ.",
-      "postalError": "ಅಂಚೆ ಸೇವೆ ಲಭ್ಯವಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+      "postalError": "ಅಂಚೆ ಸೇವೆ ಲಭ್ಯವಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "essential": "ಈ ಮೊತ್ತದಿಂದ ಅಗತ್ಯ ಪಾವತಿಗಳು (₹)",
+      "reserve": "ಈ ಮೊತ್ತದಿಂದ ಉಳಿಸಬೇಕಾದ ನಗದು (₹)",
+      "surplus": "ಪಾವತಿ ಮತ್ತು ನಗದು ಮೀಸಲು ನಂತರ ಉಳಿದ ಮೊತ್ತ",
+      "shortfall": "ಪಾವತಿ ಮತ್ತು ಮೀಸಲಿನಲ್ಲಿ ಕೊರತೆ",
+      "budgetInvalid": "ಪಾವತಿ ಮತ್ತು ಮೀಸಲಿಗೆ ಶೂನ್ಯ ಅಥವಾ ಧನಾತ್ಮಕ ಮಾನ್ಯ ಮೊತ್ತ ನಮೂದಿಸಿ.",
+      "budgetNote": "ಇದು ನಗದು ಹರಿವಿನ ಉದಾಹರಣೆ, ಹೂಡಿಕೆ ಹಂಚಿಕೆ ಸಲಹೆಯಲ್ಲ. ಕನಿಷ್ಠ ಮೊತ್ತ ಮತ್ತು ಅಪಾಯಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+      "budgetNone": "ಈ ಉದಾಹರಣೆಯಲ್ಲಿ ಹಣ ಉಳಿದಿಲ್ಲ. ಕೆಳಗಿನ ಮಾಹಿತಿ ಕಲಿಕೆಗಾಗಿ ಮಾತ್ರ.",
+      "budgetSome": "ಉಳಿದ ಮೊತ್ತ ಹೋಲಿಕೆಗಾಗಿ ಮಾತ್ರ, ಖರೀದಿ ಸಲಹೆಯಲ್ಲ.",
+      "privacy": "ನಮೂದಿಸಿದ ಪಿನ್ ಮಾತ್ರ ಅಂಚೆ ಸೇವೆಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ; GPS ಬಳಸುವುದಿಲ್ಲ.",
+      "localPostal": "ಸ್ಥಳೀಯ ಅಂಚೆ ಉಲ್ಲೇಖ (ಸೀಮಿತ ವ್ಯಾಪ್ತಿ)"
     }
   },
   "articles": [
@@ -305,7 +326,6 @@
         "ಬೆಂಗಳೂರು",
         "बेंगलुरु",
         "बैंगलोर",
-        "Basavanagudi",
         "ಜಯನಗರ",
         "जयनगर"
       ],
@@ -330,7 +350,6 @@
         "ಬೆಂಗಳೂರು",
         "बेंगलुरु",
         "बैंगलोर",
-        "Basavanagudi",
         "ಜೆಪಿ ನಗರ",
         "जेपी नगर"
       ],
@@ -355,7 +374,6 @@
         "ಬೆಂಗಳೂರು",
         "बेंगलुरु",
         "बैंगलोर",
-        "Basavanagudi",
         "ವೈಟ್‌ಫೀಲ್ಡ್",
         "व्हाइटफील्ड"
       ],
@@ -380,11 +398,78 @@
         "ಬೆಂಗಳೂರು",
         "बेंगलुरु",
         "बैंगलोर",
-        "Basavanagudi",
         "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",
         "इलेक्ट्रॉनिक सिटी"
       ],
       "area": "Electronic City"
     }
-  ]
+  ],
+  "postalReference": {
+    "560004": {
+      "offices": [
+        "Basavanagudi"
+      ],
+      "districts": [
+        "Bengaluru"
+      ],
+      "states": [
+        "Karnataka"
+      ]
+    },
+    "560041": {
+      "offices": [
+        "Jayanagar"
+      ],
+      "districts": [
+        "Bengaluru"
+      ],
+      "states": [
+        "Karnataka"
+      ]
+    },
+    "560064": {
+      "offices": [
+        "Yelahanka"
+      ],
+      "districts": [
+        "Bengaluru"
+      ],
+      "states": [
+        "Karnataka"
+      ]
+    },
+    "560066": {
+      "offices": [
+        "Whitefield"
+      ],
+      "districts": [
+        "Bengaluru"
+      ],
+      "states": [
+        "Karnataka"
+      ]
+    },
+    "560078": {
+      "offices": [
+        "JP Nagar"
+      ],
+      "districts": [
+        "Bengaluru"
+      ],
+      "states": [
+        "Karnataka"
+      ]
+    },
+    "560100": {
+      "offices": [
+        "Electronic City"
+      ],
+      "districts": [
+        "Bengaluru"
+      ],
+      "states": [
+        "Karnataka"
+      ]
+    }
+  }
 }

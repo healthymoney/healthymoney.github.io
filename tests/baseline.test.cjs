@@ -38,3 +38,6 @@ test('postal response parser handles success, missing and malformed responses',(
   assert.equal(call('parsePostal',[{Status:'Error',PostOffice:null}]),null);
   assert.throws(()=>call('parsePostal',[]),/Malformed response/);
 });
+
+test('budget calculation accounts for commitments and reserves',()=>{for(const [n,e,s,remain,short] of [[100,0,0,100,0],[10000,3000,2000,5000,0],[100,200,50,0,150],[100,60,40,0,0]]){const b=call('budgetBalance',n,e,s);assert.equal(b.remaining,remain);assert.equal(b.shortfall,short)}assert.equal(call('budgetBalance',99,0,0),null);assert.equal(call('budgetBalance',100,-1,0),null);assert.equal(call('budgetBalance',100,Infinity,0),null)});
+test('PIN-only location and local reference',()=>{assert.doesNotMatch(read('app.js'),/navigator\.geolocation/);assert.equal(data.postalReference['560064'].offices[0],'Yelahanka');assert.equal(data.events.filter(e=>call('matchesEvent',e,'Basavanagudi','')).length,1)});

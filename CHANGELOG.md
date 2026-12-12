@@ -14,3 +14,9 @@
 
 ## 0.1.0
 - Initial static financial literacy, audio, analyzer and community MVP.
+
+## v0.1.4
+- Editorial layout with left navigation and right content; responsive stacking.
+- Removed GPS and manual city inputs; automatic PIN lookup with limited local reference on network failure.
+- Budget illustration with user-entered commitments and cash reserve; no investment recommendations.
+- Added budget and PIN regression tests.
