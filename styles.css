@@ -20,3 +20,5 @@ html{min-height:100%}body{min-height:100vh;min-height:100dvh;display:flex;flex-d
 /* Keep the site header available while switching between the single-view tabs. */
 #siteHeader{position:sticky;top:0;z-index:100;}
 #areaSelect{max-width:420px} .blog-resource h3{margin:8px 0}.blog-resource small{display:block;color:#52665a}.blog-resource a{display:inline-flex;margin-top:8px;font-weight:650;text-underline-offset:3px}
+
+.share-idea{margin:24px 0;padding:22px;border:1px solid var(--line,#d8e2da);border-radius:16px;background:var(--surface,#f7faf7)}.share-idea textarea{display:block;width:100%;min-height:130px;margin:8px 0 14px;padding:12px;border:1px solid #9aada0;border-radius:10px;font:inherit;resize:vertical}.share-idea label{display:block;font-weight:650}
