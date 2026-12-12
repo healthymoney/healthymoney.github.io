@@ -28,3 +28,6 @@ Run `python3 -m unittest discover -s scripts -p 'test_*.py'` and `python3 script
 
 ## Editorial and navigation v0.2.1
 See `docs/news-editorial.md` for the mandatory news structure and exclusion rule. Navigation uses hash routes, one visible section at a time. Browser functional checks are separate from device acceptance and live external-service checks.
+
+## Mission and community (v0.2.2)
+The homepage describes the aspirational Reel to Real mission. Information pages and disclaimers are localized. Feedback uses public GitHub Issues; do not submit sensitive information. No dedicated support email, private messaging or confidential counselling is offered. The footer stays at the bottom on short pages without covering content.

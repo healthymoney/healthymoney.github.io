@@ -34,3 +34,8 @@
 - Compact typography and single-view hash navigation, with active menu state and back/forward support.
 - Structured household wallet editorials and matching radio narration.
 - Correct signed household scenario balance for existing shortfalls.
+
+## v0.2.2
+- Reel to Real homepage: vision, community values, health and financial education, knowledge sharing.
+- Natural bottom footer and localized About, Contact, Privacy, Community Values, Editorial Standards and Financial & Health Disclaimer pages.
+- Public GitHub feedback link with privacy warning; no fabricated contact information or private messaging.
