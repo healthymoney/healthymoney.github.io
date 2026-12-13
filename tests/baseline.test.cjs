@@ -99,13 +99,17 @@ test('Health-to-Wealth habitCompound math, Dil Se Shorts/Live/Support subsection
   }
 });
 
-test('1st-idea sample replacement removes all sample entries and top subnav covers multi-section pages',()=>{
+test('public blog is read-only and top subnav covers multi-section pages',()=>{
   const app=read('app.js');
   assert.ok(app.includes('class="page-subnav"'));
   assert.ok(app.includes('function jumpToSection'));
-  assert.ok(app.includes('id="blogWriter"'));
+  assert.ok(!app.includes('id="blogWriter"'));
+  assert.ok(app.includes('id="blogList"'));
+  assert.ok(!app.includes('blogWriterTitle'));
+  assert.ok(!app.includes('blogs-process'));
   assert.ok(app.includes('id="quickFindInput"'));
   assert.ok(fs.existsSync(path.join(root,'docs','blog-publishing.md')));
+  assert.ok(read('docs/blog-publishing.md').includes('Owner-only publishing process'));
   assert.equal(call('hasActiveSample',data.articles,[]),true);
   const firstPost=call('buildArticleFromInput',{id:'my-first-idea',category:1,title:'Track monthly bills first',summary:'Record rent and utilities before optional spending.',details:'Full household checklist for monthly salary tracking and bill reserves.',pointsText:'List fixed bills\nKeep an emergency buffer\nReview monthly statements',takeaway:'Clarity prevents surprise shortfalls.',resourceTitle:'RBI Financial Education',resourceUrl:'https://www.rbi.org.in/FinancialEducation/'});
   const merged=call('mergeArticlesWithSampleReplacement',data.articles,[firstPost]);
