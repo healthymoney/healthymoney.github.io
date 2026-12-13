@@ -45,3 +45,9 @@
 - News stories now show their fuller editorial summary alongside the household wallet impact and action checklist before the original-source link.
 - News-source directory cards explain what each publisher or official portal covers and why it may matter to a household before linking out.
 - Added regression tests for content depth, localization and source links.
+
+## v0.2.4 — Kindle-inspired light-blue reader theme
+- Updated the visual palette to a soft ice-blue canvas with crisp paper reading cards and deep slate-navy navigation and footer surfaces.
+- Added classic book serif typography across English (`Lora`), Hindi (`Noto Serif Devanagari`), and Kannada (`Noto Serif Kannada`), paired with clean sans-serif UI controls.
+- Added persistent reader comfort controls for text size (`Small` to `XL`) and line spacing (`Compact`, `Book`, `Airy`) plus a scroll reading progress indicator, localized across all three languages.
+
