@@ -31,3 +31,5 @@ html{min-height:100%}body{min-height:100vh;min-height:100dvh;display:flex;flex-d
 .health-panel{width:100%;max-width:none}
 .health-panel .bmi-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:640px){.health-panel .bmi-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.health-panel .bmi-fields input{padding:8px 6px;font-size:13px}}
+
+.book-card{border-left:3px solid var(--clay)}.book-card h4{font-size:17px;margin:0 0 5px}.book-card h5{font-size:13px;margin:12px 0 3px;color:var(--green)}.book-card small{display:block;color:#52665a}.book-source{font-size:13px}.book-source a{font-weight:650;text-underline-offset:3px}
