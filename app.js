@@ -2,6 +2,8 @@
 const $=s=>document.querySelector(s), app=$('#app');
 let data,lang='en',category=0,amount='100',city='',pin='',essential='0',reserve='0';
 let postal=null, postalState='', lookupId=0, postalLocal=false, selectedArea='', showCircles=false; const postalCache=new Map();
+const CUSTOM_ARTICLES_KEY='healthymoney-custom-articles';
+const CUSTOM_EVENTS_REPLACED_KEY='healthymoney-events-sample-replaced';
 const save=v=>{try{localStorage.setItem('healthymoney-lang',v)}catch{}};
 try{lang=localStorage.getItem('healthymoney-lang')|| (navigator.languages.some(x=>x.startsWith('kn'))?'kn':navigator.language.startsWith('hi')?'hi':'en')}catch{}
 const READER_SIZES={sm:'15px',md:'17px',lg:'19px',xl:'21px'};
@@ -14,6 +16,79 @@ function updateReadingProgress(){try{const doc=document.documentElement;if(!doc|
 applyReaderPrefs();
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=k=>data.ui[lang][k], tr=o=>o[lang], money=n=>new Intl.NumberFormat({en:'en-IN',hi:'hi-IN',kn:'kn-IN'}[lang],{style:'currency',currency:'INR'}).format(n);
+
+let customArticles=[];
+try{const savedCustom=JSON.parse(localStorage.getItem(CUSTOM_ARTICLES_KEY)||'[]');if(Array.isArray(savedCustom))customArticles=savedCustom.filter(a=>a&&a.id&&a.title)}catch{}
+function saveCustomArticles(list){
+  customArticles=Array.isArray(list)?list:[];
+  try{localStorage.setItem(CUSTOM_ARTICLES_KEY,JSON.stringify(customArticles))}catch{}
+}
+function normalizeBlogSlug(text,fallback='post'){
+  const slug=String(text||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48);
+  return slug||fallback+'-'+new Date().toISOString().slice(0,10);
+}
+function mergeArticlesWithSampleReplacement(baseArticles,authoredArticles){
+  const base=Array.isArray(baseArticles)?baseArticles:[];
+  const authored=Array.isArray(authoredArticles)?authoredArticles:[];
+  if(!authored.length)return base;
+  const nonSampleBase=base.filter(a=>!a.isSample);
+  const byId=new Map();
+  nonSampleBase.forEach(a=>byId.set(a.id,a));
+  authored.forEach(a=>byId.set(a.id,{...a,isSample:false}));
+  return [...byId.values()];
+}
+function hasActiveSample(baseArticles,authoredArticles){
+  return !(Array.isArray(authoredArticles)&&authoredArticles.length>0)&&(Array.isArray(baseArticles)&&baseArticles.some(a=>a.isSample));
+}
+function getActiveArticles(){return mergeArticlesWithSampleReplacement(data?.articles||[],customArticles)}
+function localizedTriplet(val,existingObj){
+  const clean=String(val||'').trim();
+  const base=existingObj&&typeof existingObj==='object'?{...existingObj}:{};
+  const fallback=clean||base[lang]||base.en||'';
+  return {en:lang==='en'?clean:(base.en||fallback),hi:lang==='hi'?clean:(base.hi||fallback),kn:lang==='kn'?clean:(base.kn||fallback)};
+}
+function buildArticleFromInput(input,existing){
+  const today=new Date().toISOString().slice(0,10);
+  const titleText=String(input.title||'').trim();
+  const summaryText=String(input.summary||'').trim();
+  const detailsText=String(input.details||'').trim()||summaryText;
+  const bodyText=summaryText||detailsText.slice(0,260);
+  const rawPoints=String(input.pointsText||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,5);
+  const pointsList=rawPoints.length?rawPoints:[bodyText,String(input.takeaway||'').trim()||bodyText,titleText];
+  const takeawayText=String(input.takeaway||'').trim()||pointsList[0]||bodyText;
+  const existingPoints=existing?.points&&typeof existing.points==='object'?existing.points:{};
+  const cat=Number.isInteger(Number(input.category))&&[0,1,2].includes(Number(input.category))?Number(input.category):0;
+  const rawUrl=String(input.resourceUrl||'').trim();
+  const safeUrl=/^https:\/\//.test(rawUrl)?rawUrl:'https://www.rbi.org.in/FinancialEducation/';
+  return {
+    id:normalizeBlogSlug(input.id||titleText,'blog'),
+    category:cat,
+    date:today,
+    title:localizedTriplet(titleText,existing?.title),
+    body:localizedTriplet(bodyText,existing?.body),
+    details:localizedTriplet(detailsText,existing?.details),
+    points:{
+      en:lang==='en'?pointsList:(existingPoints.en||pointsList),
+      hi:lang==='hi'?pointsList:(existingPoints.hi||pointsList),
+      kn:lang==='kn'?pointsList:(existingPoints.kn||pointsList)
+    },
+    takeaway:localizedTriplet(takeawayText,existing?.takeaway),
+    resourceTitle:String(input.resourceTitle||'').trim()||'RBI Financial Education',
+    resourceUrl:safeUrl
+  };
+}
+function buildCleanDatabase(baseData,authoredArticles,clearSampleEvents=true){
+  const mergedArticles=mergeArticlesWithSampleReplacement(baseData?.articles||[],authoredArticles).map(a=>{
+    const copy={...a};
+    delete copy.isSample;
+    return copy;
+  });
+  const cleanedEvents=clearSampleEvents&&authoredArticles.length>0
+    ?(baseData?.events||[]).filter(e=>!e.isSample)
+    :(baseData?.events||[]).map(e=>({...e}));
+  return {...baseData,articles:mergedArticles,events:cleanedEvents};
+}
+
 function stop(){radioCancel();if('speechSynthesis'in window)speechSynthesis.cancel();document.querySelectorAll('audio').forEach(a=>a.pause())}
 function speak(text){stop();if(!('speechSynthesis'in window)){alert(t('noVoice'));return}const locale={en:'en-IN',hi:'hi-IN',kn:'kn-IN'}[lang];const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang===locale)||voices.find(v=>v.lang.startsWith(lang));if(!voice){alert(t('noVoice'));return}const u=new SpeechSynthesisUtterance(text);u.lang=locale;u.voice=voice;u.onerror=()=>alert(t('noVoice'));speechSynthesis.speak(u)}
 let radioIndex=0,radioGeneration=0,radioRate=1,radioRunning=false;
@@ -69,7 +144,31 @@ function renderNews(){
   renderBookRecommendations();
   $('#newsList').innerHTML='<h3>'+esc(t('newsSources'))+'</h3>'+filterNewsSources(data.newsSources,newsTopic).map(s=>`<article class="news-source"><h3>${esc(s.name)}</h3><h4>${esc(t('sourceContext'))}</h4><p>${esc(tr(s.description))}</p><h4>${esc(t('householdUse'))}</h4><p>${esc(tr(s.householdUse))}</p><p><strong>${esc(t('lookFor'))}:</strong> ${s.topics.map(k=>esc(t(k))).join(' · ')}</p><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(t('readOriginal'))} →</a></article>`).join('');
 }
+
 const PAGE_IDS=['home','news','money','health','dil-se','blogs','about','contact','values','privacy','disclaimer','editorial'];
+const PAGE_SECTIONS={
+  home:[['home-find','subnavSearch'],['share-idea','subnavIdea'],['home-mission','subnavMission'],['home-pillars','subnavPillars'],['home-tools','subnavTools']],
+  news:[['newsReadSection','subnavNewsRead'],['bookRecommendations','subnavNewsBooks'],['newsSourceWrap','subnavNewsSources'],['newsRadioSection','subnavNewsRadio']],
+  money:[['money-analyzer','subnavMoneyAnalyzer'],['scenario','subnavMoneyScenario'],['money-watchlist','subnavMoneyWatch'],['money-resources','subnavMoneyResources']],
+  health:[['health-bmi','subnavHealthBmi'],['healthWealthBridge','subnavHealthBridge'],['healthChecklist','subnavHealthReady'],['health-checks','subnavHealthChecks'],['health-news','subnavHealthNews']],
+  'dil-se':[['dilse-circles','subnavDilsePin'],['dilse-shorts','subnavDilseShorts'],['dilse-live','subnavDilseLive'],['dilse-support','subnavDilseSupport']],
+  blogs:[['blogs-published','subnavBlogsList'],['blogWriter','subnavBlogsWrite'],['blogs-directory','subnavBlogsResources'],['blogs-process','subnavBlogsGuide']]
+};
+function pageSubnavHTML(pageId){
+  const items=PAGE_SECTIONS[pageId];
+  if(!items||!items.length)return '';
+  return `<nav class="page-subnav" aria-label="${esc(t('onThisPage'))}"><span class="page-subnav-label">${esc(t('onThisPage'))}:</span><div class="page-subnav-links">${items.map(([tid,key],idx)=>`<button type="button" data-jump-target="${tid}" data-page-id="${pageId}">${String(idx+1).padStart(2,'0')}. ${esc(t(key))}</button>`).join('')}</div></nav>`;
+}
+function jumpToSection(targetId,pageId){
+  const activePage=pageId||pageFromHash(window.location.hash);
+  if(activePage==='news'){
+    if(targetId==='newsRadioSection'&&newsMode==='read')setNewsMode('all');
+    if(['newsReadSection','bookRecommendations','newsSourceWrap','briefing'].includes(targetId)&&newsMode==='radio')setNewsMode('all');
+    if(targetId==='newsSourceWrap'){const det=document.getElementById('newsSourceWrap');if(det)det.open=true}
+  }
+  const el=document.getElementById(targetId);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function pageFromHash(hash){const id=String(hash||'').replace(/^#/,'');if(id==='news-read'||id==='news-radio')return 'news';if(id==='sessions'||id==='support')return 'dil-se';return PAGE_IDS.includes(id)?id:'home'}
 function showPage(hash,move=false){const rawId=String(hash||'').replace(/^#/,''),id=pageFromHash(hash);if(move)stop();if(rawId==='news-read')setNewsMode('read');else if(rawId==='news-radio')setNewsMode('radio');app.querySelectorAll('.editorial-content > section').forEach(s=>{s.hidden=s.id!==id});document.querySelectorAll('#sectionLinks a, #siteFooter a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderRightRail();if(move){window.scrollTo(0,0);const heading=document.querySelector('#'+id+' h1, #'+id+' h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}updateReadingProgress()}
 function renderNavigation(){
@@ -103,7 +202,138 @@ const infoRoutes=[['about','aboutTitle'],['contact','contactTitle'],['values','v
 const exploreRoutes=[['home','home'],['news','navNews'],['money','shortAnalyzer'],['health','health'],['dil-se','community'],['blogs','blogs']];
 const feedbackURL='https://github.com/healthymoney/healthymoney.github.io/issues';
 function routeLinks(routes){return routes.map(([id,key])=>`<a href="#${id}">${esc(t(key))}</a>`).join('')}
-function renderBlogs(){const items=[...(data.articles||[])].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));$('#blogList').innerHTML=items.map(a=>'<article class="blog-resource"><small>'+esc(a.date)+' · '+esc(t('sampleLabel'))+'</small><h3>'+esc(tr(a.title))+'</h3><p>'+esc(tr(a.details))+'</p><p><strong>'+esc(t('takeaway'))+':</strong> '+esc(tr(a.takeaway))+'</p><a href="'+esc(a.resourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(t('furtherLearning'))+' →</a></article>').join('')}
+
+function buildSearchIndex(){
+  const items=[];
+  getActiveArticles().forEach(a=>items.push({title:tr(a.title),snippet:tr(a.details)||tr(a.body),page:'blogs',targetId:'blogs-published',meta:t('blogs')}));
+  (data.newsEdition?.stories||[]).forEach(s=>items.push({title:tr(s.title),snippet:tr(s.bottomLine)+' '+tr(s.body),page:'news',targetId:'newsReadSection',meta:t('navNews')}));
+  (data.books||[]).forEach(b=>items.push({title:b.title+' — '+b.author,snippet:tr(b.description)+' '+tr(b.why),page:'news',targetId:'bookRecommendations',meta:t('subnavNewsBooks')}));
+  (data.blogs||[]).forEach(b=>items.push({title:b.name,snippet:tr(b.description)+' '+tr(b.whyFollow),page:'blogs',targetId:'blogs-directory',meta:t('subnavBlogsResources')}));
+  (data.shorts||[]).forEach(s=>items.push({title:tr(s.title),snippet:tr(s.hook)+' '+tr(s.takeaway),page:'dil-se',targetId:'dilse-shorts',meta:t('subnavDilseShorts')}));
+  (data.healthNews||[]).forEach(n=>items.push({title:n.title,snippet:t(n.summaryKey)+' '+n.source,page:'health',targetId:'health-news',meta:t('health')}));
+  items.push(
+    {title:t('analyzer'),snippet:t('budgetNote'),page:'money',targetId:'money-analyzer',meta:t('shortAnalyzer')},
+    {title:t('scenario'),snippet:t('scenarioNote'),page:'money',targetId:'scenario',meta:t('shortAnalyzer')},
+    {title:t('healthTitle'),snippet:t('bmiIntro'),page:'health',targetId:'health-bmi',meta:t('health')},
+    {title:t('hwTitle'),snippet:t('hwIntro'),page:'health',targetId:'healthWealthBridge',meta:t('health')},
+    {title:t('blogWriterTitle'),snippet:t('blogWriterIntro'),page:'blogs',targetId:'blogWriter',meta:t('blogs')}
+  );
+  return items;
+}
+function renderQuickFind(){
+  const input=$('#quickFindInput'),out=$('#quickFindResults');
+  if(!input||!out)return;
+  const q=normalizeText(input.value);
+  if(!q){out.innerHTML=`<p class="muted">${esc(t('quickFindEmpty'))}</p>`;return}
+  const tokens=q.split(' ').filter(Boolean);
+  const matches=buildSearchIndex().filter(item=>{
+    const hay=normalizeText(item.title+' '+item.snippet+' '+item.meta);
+    return tokens.every(tok=>hay.includes(tok));
+  }).slice(0,6);
+  if(!matches.length){out.innerHTML=`<p class="muted">${esc(t('quickFindNone'))}</p>`;return}
+  out.innerHTML=matches.map(m=>`<article class="quick-find-item"><div class="quick-find-body"><small>${esc(m.meta)}</small><h4>${esc(m.title)}</h4><p>${esc(String(m.snippet).slice(0,150))}${String(m.snippet).length>150?'…':''}</p></div><button type="button" class="cta secondary" data-search-page="${esc(m.page)}" data-search-target="${esc(m.targetId)}">${esc(t('quickFindGo'))} →</button></article>`).join('');
+  out.querySelectorAll('[data-search-page]').forEach(btn=>btn.onclick=()=>{
+    const pg=btn.dataset.searchPage,tid=btn.dataset.searchTarget;
+    location.hash='#'+pg;
+    showPage('#'+pg,true);
+    setTimeout(()=>jumpToSection(tid,pg),60);
+  });
+}
+
+let blogWriterMode='new',selectedEditBlogId='';
+function renderBlogWriter(){
+  const host=$('#blogWriter');
+  if(!host)return;
+  const allPosts=getActiveArticles();
+  if(!selectedEditBlogId||!allPosts.some(a=>a.id===selectedEditBlogId))selectedEditBlogId=allPosts[0]?.id||'';
+  const editing=blogWriterMode==='update'?allPosts.find(a=>a.id===selectedEditBlogId):null;
+  const sampleActive=hasActiveSample(data.articles,customArticles);
+  const statusBanner=sampleActive
+    ?`<p class="notice">${esc(t('starterSampleTag'))}</p>`
+    :`<p class="notice">${esc(t('sampleNoticeClean'))}</p>`;
+  const stageOptions=(t('categories')||[]).map((label,idx)=>`<option value="${idx}" ${(editing?editing.category:0)===idx?'selected':''}>${esc(label)}</option>`).join('');
+  const existingSelect=blogWriterMode==='update'
+    ?`<label for="blogEditSelect">${esc(t('blogSelectExisting'))}<select id="blogEditSelect">${allPosts.map(a=>`<option value="${esc(a.id)}" ${a.id===selectedEditBlogId?'selected':''}>${esc(tr(a.title))} (${esc(a.date)})</option>`).join('')}</select></label>`
+    :'';
+  const defaultPoints=editing?(editing.points[lang]||editing.points.en||[]).join('\n'):'';
+  host.innerHTML=`<h3>${esc(t('blogWriterTitle'))}</h3><p>${esc(t('blogWriterIntro'))}</p>${statusBanner}<div class="reader-segmented news-mode-switch" role="group" aria-label="${esc(t('blogWriterTitle'))}"><button type="button" data-blog-mode="new" aria-pressed="${blogWriterMode==='new'}">${esc(t('blogModeNew'))}</button><button type="button" data-blog-mode="update" aria-pressed="${blogWriterMode==='update'}">${esc(t('blogModeUpdate'))}</button></div>${existingSelect}<div class="blog-writer-grid"><label for="blogPostIdInput">${esc(t('blogPostId'))}<input id="blogPostIdInput" maxlength="48" value="${esc(editing?editing.id:'')}" placeholder="my-first-household-guide" ${blogWriterMode==='update'?'readonly':''}></label><label for="blogStageSelect">${esc(t('blogStageLabel'))}<select id="blogStageSelect">${stageOptions}</select></label></div><label for="blogTitleInput">${esc(t('blogTitleLabel'))}<input id="blogTitleInput" maxlength="140" value="${esc(editing?tr(editing.title):'')}"></label><label for="blogSummaryInput">${esc(t('blogSummaryLabel'))}<textarea id="blogSummaryInput" rows="2">${esc(editing?tr(editing.body):'')}</textarea></label><label for="blogDetailsInput">${esc(t('blogDetailsLabel'))}<textarea id="blogDetailsInput" rows="4">${esc(editing?tr(editing.details):'')}</textarea></label><label for="blogPointsInput">${esc(t('blogPointsLabel'))}<textarea id="blogPointsInput" rows="3">${esc(defaultPoints)}</textarea></label><label for="blogTakeawayInput">${esc(t('blogTakeawayLabel'))}<input id="blogTakeawayInput" maxlength="260" value="${esc(editing?tr(editing.takeaway):'')}"></label><div class="blog-writer-grid"><label for="blogSourceTitleInput">${esc(t('blogSourceTitleLabel'))}<input id="blogSourceTitleInput" maxlength="100" value="${esc(editing?editing.resourceTitle:'RBI Financial Education')}"></label><label for="blogSourceUrlInput">${esc(t('blogSourceUrlLabel'))}<input id="blogSourceUrlInput" type="url" value="${esc(editing?editing.resourceUrl:'https://www.rbi.org.in/FinancialEducation/')}"></label></div><div class="controls"><button type="button" class="primary" id="blogSaveBtn">${esc(t('blogApplyLocal'))}</button><button type="button" id="blogDownloadBtn">${esc(t('blogDownloadClean'))}</button><button type="button" id="blogCopyBtn">${esc(t('blogCopyJson'))}</button><a class="cta secondary" href="https://github.com/healthymoney/healthymoney.github.io/edit/main/data/content.json" target="_blank" rel="noopener noreferrer">${esc(t('blogEditGithub'))} →</a>${customArticles.length?`<button type="button" id="blogResetBtn">${esc(t('blogResetSample'))}</button>`:''}</div><p id="blogWriterStatus" class="muted" role="status"></p>`;
+  host.querySelectorAll('[data-blog-mode]').forEach(btn=>btn.onclick=()=>{blogWriterMode=btn.dataset.blogMode;renderBlogWriter()});
+  const sel=$('#blogEditSelect');
+  if(sel)sel.onchange=e=>{selectedEditBlogId=e.target.value;renderBlogWriter()};
+  const readForm=()=>({
+    id:$('#blogPostIdInput').value,
+    category:$('#blogStageSelect').value,
+    title:$('#blogTitleInput').value,
+    summary:$('#blogSummaryInput').value,
+    details:$('#blogDetailsInput').value,
+    pointsText:$('#blogPointsInput').value,
+    takeaway:$('#blogTakeawayInput').value,
+    resourceTitle:$('#blogSourceTitleInput').value,
+    resourceUrl:$('#blogSourceUrlInput').value
+  });
+  $('#blogSaveBtn').onclick=()=>{
+    const form=readForm();
+    if(!String(form.title).trim()||!(String(form.details).trim()||String(form.summary).trim())){
+      $('#blogWriterStatus').textContent=t('blogValidationMsg');
+      $('#blogTitleInput').focus();
+      return;
+    }
+    const existing=blogWriterMode==='update'?allPosts.find(a=>a.id===selectedEditBlogId):null;
+    const entry=buildArticleFromInput(form,existing);
+    const next=[entry,...customArticles.filter(x=>x.id!==entry.id)];
+    saveCustomArticles(next);
+    selectedEditBlogId=entry.id;
+    renderBlogs();
+    renderBlogWriter();
+    feed();
+    renderQuickFind();
+    renderRightRail();
+    $('#blogWriterStatus').textContent=t('blogSavedMsg');
+  };
+  $('#blogDownloadBtn').onclick=()=>{
+    const form=readForm();
+    let authored=[...customArticles];
+    if(String(form.title).trim()&&(String(form.details).trim()||String(form.summary).trim())){
+      const existing=blogWriterMode==='update'?allPosts.find(a=>a.id===selectedEditBlogId):null;
+      const draft=buildArticleFromInput(form,existing);
+      authored=[draft,...authored.filter(x=>x.id!==draft.id)];
+    }
+    const cleanDb=buildCleanDatabase(data,authored,true);
+    const blob=new Blob([JSON.stringify(cleanDb,null,2)+'\n'],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='content.json';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    $('#blogWriterStatus').textContent=t('blogDownloadedMsg');
+  };
+  $('#blogCopyBtn').onclick=()=>{
+    const form=readForm();
+    const existing=blogWriterMode==='update'?allPosts.find(a=>a.id===selectedEditBlogId):null;
+    const entry=String(form.title).trim()?buildArticleFromInput(form,existing):allPosts[0];
+    try{navigator.clipboard?.writeText(JSON.stringify(entry,null,2))}catch{}
+    $('#blogWriterStatus').textContent=t('blogCopiedMsg');
+  };
+  const resetBtn=$('#blogResetBtn');
+  if(resetBtn)resetBtn.onclick=()=>{
+    saveCustomArticles([]);
+    selectedEditBlogId='';
+    renderBlogs();
+    renderBlogWriter();
+    feed();
+    renderQuickFind();
+    renderRightRail();
+  };
+}
+
+function renderBlogs(){
+  const items=[...getActiveArticles()].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+  $('#blogList').innerHTML=items.map(a=>`<article class="blog-resource"><small>${esc(a.date)} · ${esc(a.isSample?t('starterSampleTag'):t('communityPostTag'))}</small><h3>${esc(tr(a.title))}</h3><p>${esc(tr(a.details))}</p><p><strong>${esc(t('takeaway'))}:</strong> ${esc(tr(a.takeaway))}</p><a href="${esc(a.resourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('furtherLearning'))} →</a></article>`).join('');
+  const dirHost=$('#blogsDirectoryList');
+  if(dirHost){
+    const refs=[...(data.blogs||[])].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+    dirHost.innerHTML=refs.map(b=>`<article class="blog-resource"><small>${esc(t('resourceDate'))}: ${esc(b.date)}</small><h4>${esc(b.name)}</h4><p>${esc(tr(b.description))}</p><p><strong>${esc(t('whyFollow'))}:</strong> ${esc(tr(b.whyFollow))}</p><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(t('visitResource'))} →</a></article>`).join('');
+  }
+}
 const watchlist=[];try{watchlist.push(...JSON.parse(localStorage.getItem('healthymoney-watchlist')||'[]'))}catch{}
 function renderMoneyResources(){const items=[...(data.blogs||[])].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));$('#moneyResourcesList').innerHTML=items.map(b=>'<article class="blog-resource"><small>'+esc(t('resourceDate'))+': '+esc(b.date)+'</small><h4>'+esc(b.name)+' — '+esc(b.date)+'</h4><p>'+esc(tr(b.description))+'</p><p><strong>'+esc(t('whyFollow'))+':</strong> '+esc(tr(b.whyFollow))+'</p><a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t('visitResource'))+' →</a></article>').join('')}
 function addTicker(){const el=$('#tickerInput'),symbol=String(el.value||'').trim().toUpperCase().replace(/[^A-Z0-9.-]/g,'').slice(0,20);if(!symbol)return;if(!watchlist.some(x=>x.symbol===symbol))watchlist.push({symbol,move:'',technical:'',fundamental:'',news:''});el.value='';localStorage.setItem('healthymoney-watchlist',JSON.stringify(watchlist));renderWatchlist()}
@@ -181,15 +411,27 @@ function renderReaderControls(){
   const spacingButtons=[['snug','spacingSnug'],['book','spacingBook'],['airy','spacingAiry']].map(([k,labelKey])=>`<button type="button" data-reader-spacing="${k}" aria-pressed="${readerPrefs.spacing===k}">${esc(t(labelKey))}</button>`).join('');
   return `<div class="reader-controls" role="region" aria-label="${esc(t('readerControls'))}"><div class="reader-controls-title">${esc(t('readerControls'))}</div><div class="reader-control-group"><span class="reader-control-label">${esc(t('readerFontSize'))}</span><div class="reader-segmented">${sizeButtons}</div></div><div class="reader-control-group"><span class="reader-control-label">${esc(t('readerSpacing'))}</span><div class="reader-segmented">${spacingButtons}</div></div></div>`;
 }
-function renderRightRail(){const active=pageFromHash(location.hash),section=document.getElementById(active),rail=$('#sectionRail');if(!rail)return;const heads=section?[...section.querySelectorAll('h2,h3')].filter(h=>!h.closest('[hidden]')):[];heads.forEach((h,i)=>{if(!h.id)h.id='rail-'+active+'-'+i});rail.innerHTML=renderReaderControls()+'<h2>'+esc(t('rightRail'))+'</h2><h3 class="rail-page-title">'+esc(heads[0]?.textContent||active)+'</h3><nav>'+heads.slice(1).map(h=>'<a href="#'+esc(h.id)+'">'+esc(h.textContent)+'</a>').join('')+'</nav>';rail.querySelectorAll('[data-reader-size]').forEach(btn=>btn.onclick=()=>{readerPrefs.size=btn.dataset.readerSize;applyReaderPrefs();saveReaderPrefs();rail.querySelectorAll('[data-reader-size]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.readerSize===readerPrefs.size)));updateReadingProgress()});rail.querySelectorAll('[data-reader-spacing]').forEach(btn=>btn.onclick=()=>{readerPrefs.spacing=btn.dataset.readerSpacing;applyReaderPrefs();saveReaderPrefs();rail.querySelectorAll('[data-reader-spacing]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.readerSpacing===readerPrefs.spacing)));updateReadingProgress()})}
+function renderRightRail(){const active=pageFromHash(location.hash),section=document.getElementById(active),rail=$('#sectionRail');if(!rail)return;const heads=section?[...section.querySelectorAll('h2,h3')].filter(h=>!h.closest('[hidden]')):[];heads.forEach((h,i)=>{if(!h.id)h.id='rail-'+active+'-'+i});rail.innerHTML=renderReaderControls()+'<h2>'+esc(t('rightRail'))+'</h2><h3 class="rail-page-title">'+esc(heads[0]?.textContent||active)+'</h3><nav>'+heads.slice(1).map(h=>'<a href="#'+esc(h.id)+'" data-rail-target="'+esc(h.id)+'">'+esc(h.textContent)+'</a>').join('')+'</nav>';rail.querySelectorAll('[data-rail-target]').forEach(a=>a.onclick=e=>{e.preventDefault();jumpToSection(a.dataset.railTarget,active)});rail.querySelectorAll('[data-reader-size]').forEach(btn=>btn.onclick=()=>{readerPrefs.size=btn.dataset.readerSize;applyReaderPrefs();saveReaderPrefs();rail.querySelectorAll('[data-reader-size]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.readerSize===readerPrefs.size)));updateReadingProgress()});rail.querySelectorAll('[data-reader-spacing]').forEach(btn=>btn.onclick=()=>{readerPrefs.spacing=btn.dataset.readerSpacing;applyReaderPrefs();saveReaderPrefs();rail.querySelectorAll('[data-reader-spacing]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.readerSpacing===readerPrefs.spacing)));updateReadingProgress()})}
 function renderFooter(){ $('#siteFooter').innerHTML=`<div class="footer-grid"><div><a class="footer-brand" href="#home">HealthyMoney.</a><p>${esc(t('footerTag'))}</p></div><nav aria-label="${esc(t('footerExplore'))}"><strong>${esc(t('footerExplore'))}</strong>${routeLinks(exploreRoutes)}</nav><nav aria-label="${esc(t('footerInformation'))}"><strong>${esc(t('footerInformation'))}</strong>${routeLinks(infoRoutes)}</nav></div><p class="footer-risk">${esc(t('footerRisk'))} <a href="#disclaimer">${esc(t('riskTitle'))}</a></p><div class="footer-bottom"><span>${esc(t('footerCopyright'))}</span><a href="https://github.com/healthymoney/healthymoney.github.io" rel="noopener noreferrer">${esc(t('footerGithub'))}</a></div>`;}
-function missionHTML(){return `<div class="mission-hero"><div class="eyebrow">${esc(t('missionEyebrow'))}</div><h1>${esc(t('missionTitle'))}</h1><p class="mission-lead">${esc(t('missionLead'))}</p><div class="mission-actions"><a class="cta" href="#dil-se">${esc(t('joinAction'))}</a><a class="cta secondary" href="#share-idea">${esc(t('shareAction'))}</a></div></div><div id="share-idea" class="share-idea"><h2>${esc(t('shareTitle'))}</h2><p>${esc(t('sharePrompt'))}</p><label for="ideaText">${esc(t('ideaLabel'))}</label><textarea id="ideaText" rows="5" maxlength="5000" placeholder="${esc(t('ideaPlaceholder'))}"></textarea><button class="primary" id="sendIdea" type="button">${esc(t('sendIdea'))}</button><p class="muted" id="ideaStatus" role="status">${esc(t('sharePrivacy'))}</p></div><div class="mission-copy"><h2>${esc(t('whyTitle'))}</h2><p>${esc(t('whyText'))}</p><h2>${esc(t('visionTitle'))}</h2><p>${esc(t('visionText'))}</p></div><h2>${esc(t('pillarsTitle'))}</h2><div class="mission-pillars">${[1,2,3].map(i=>`<article><span class="eyebrow">0${i}</span><h3>${esc(t('p'+i+'Title'))}</h3><p>${esc(t('p'+i+'Text'))}</p></article>`).join('')}</div><div class="mission-invite"><h2>${esc(t('joinTitle'))}</h2><p>${esc(t('joinText'))}</p><a href="#values">${esc(t('valuesTitle'))} →</a></div><h2>${esc(t('toolsTitle'))}</h2>`;}
+function missionHTML(){return `${pageSubnavHTML('home')}<div class="mission-hero"><div class="eyebrow">${esc(t('missionEyebrow'))}</div><h1>${esc(t('missionTitle'))}</h1><p class="mission-lead">${esc(t('missionLead'))}</p><div class="mission-actions"><a class="cta" href="#dil-se">${esc(t('joinAction'))}</a><a class="cta secondary" href="#share-idea">${esc(t('shareAction'))}</a></div></div><div id="home-find" class="quick-find-box panel"><h2>${esc(t('quickFindTitle'))}</h2><input id="quickFindInput" type="search" placeholder="${esc(t('quickFindPlaceholder'))}" aria-label="${esc(t('quickFindTitle'))}"><div id="quickFindResults" class="quick-find-results" role="region" aria-live="polite"></div></div><div id="share-idea" class="share-idea"><h2>${esc(t('shareTitle'))}</h2><p>${esc(t('sharePrompt'))}</p><label for="ideaText">${esc(t('ideaLabel'))}</label><textarea id="ideaText" rows="5" maxlength="5000" placeholder="${esc(t('ideaPlaceholder'))}"></textarea><div class="controls"><button class="primary" id="sendIdea" type="button">${esc(t('sendIdea'))}</button><button class="cta secondary" id="publishFirstIdea" type="button">${esc(t('firstIdeaBtn'))}</button></div><p class="muted" id="ideaStatus" role="status">${esc(t('sharePrivacy'))}</p></div><div id="home-mission" class="mission-copy"><h2>${esc(t('whyTitle'))}</h2><p>${esc(t('whyText'))}</p><h2>${esc(t('visionTitle'))}</h2><p>${esc(t('visionText'))}</p></div><h2 id="home-pillars">${esc(t('pillarsTitle'))}</h2><div class="mission-pillars">${[1,2,3].map(i=>`<article><span class="eyebrow">0${i}</span><h3>${esc(t('p'+i+'Title'))}</h3><p>${esc(t('p'+i+'Text'))}</p></article>`).join('')}</div><div class="mission-invite"><h2>${esc(t('joinTitle'))}</h2><p>${esc(t('joinText'))}</p><a href="#values">${esc(t('valuesTitle'))} →</a></div><h2 id="home-tools">${esc(t('toolsTitle'))}</h2>`;}
 function informationHTML(){return infoRoutes.map(([id,key])=>{const body=id==='contact'?`<p>${esc(t('contactText'))}</p><p class="notice">${esc(t('contactPrivate'))}</p><a class="cta" href="${feedbackURL}" rel="noopener noreferrer">${esc(t('contactAction'))}</a>`:id==='disclaimer'?`<p>${esc(t('financialRisk'))}</p><p>${esc(t('healthRisk'))}</p>`:`<p>${esc(t(id+'Text'))}</p>`;return `<section id="${id}" class="info-page"><h2>${esc(t(key))}</h2>${body}</section>`}).join('')}
-function render(){stop();renderNavigation();renderFooter();document.documentElement.lang=lang;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));app.innerHTML=`<div class="editorial-content"><section id="home" class="editorial-hero">${missionHTML()}<div class="home-links grid">${[['news','navNews'],['money','analyzer'],['health','health'],['dil-se','community'],['blogs','blogs']].map(([id,key])=>`<a href="#${id}">${esc(t(key))} →</a>`).join('')}</div></section><section id="news"><div class="news-toolbar"><div class="news-toolbar-title"><h2>${t('navNews')}</h2><small class="muted">${t('newsIntro')}</small></div><div id="newsInterestTabs" class="reader-segmented news-mode-switch" role="group" aria-label="${esc(t('newsPageTitle'))}"><button type="button" data-news-mode="all" aria-pressed="${newsMode==='all'}">${esc(t('newsModeBoth'))}</button><button type="button" data-news-mode="read" aria-pressed="${newsMode==='read'}">${esc(t('newsModeRead'))}</button><button type="button" data-news-mode="radio" aria-pressed="${newsMode==='radio'}">${esc(t('newsModeRadio'))}</button></div></div><div id="newsColumns" class="news-columns${newsMode!=='all'?' is-single':''}"><div id="newsReadSection" class="news-read-section"${newsMode==='radio'?' hidden':''}><div id="newsFilters" class="tabs news-topics"></div><div id="briefing"></div><div id="bookRecommendations"></div><details><summary>${t('sourceDirectory')}</summary><div id="newsList"></div></details></div><aside id="newsRadioSection" class="news-radio-section"${newsMode==='read'?' hidden':''}><h3 class="section-kicker">${t('newsRadioTitle')}</h3><div id="radioBriefingPlayer"></div><h4>${t('radioLessonsTitle')}</h4><p class="muted">${t('sample')}</p><div class="tabs news-topics">${t('categories').map((c,i)=>`<button data-cat="${i}" aria-pressed="${i===category}">${c}</button>`).join('')}</div><div id="feed"></div></aside></div></section><section id="money"><h2>${t('analyzer')}</h2><div class="panel"><label>${t('amount')}<input id="amount" type="number" min="100" step="any" value="${esc(amount)}"></label><label>${t('audience')}<select id="audience">${t('categories').map((c,i)=>`<option value="${i}" ${i===category?'selected':''}>${c}</option>`).join('')}</select></label><label>${t('essential')}<input id="essential" type="number" min="0" step="0.01" value="${esc(essential)}"></label><label>${t('reserve')}<input id="reserve" type="number" min="0" step="0.01" value="${esc(reserve)}"></label><button class="primary" id="analyze">${t('analyze')}</button><div id="result" aria-live="polite"></div><div id="scenario"></div><h3>${t('watchlist')}</h3><div class="watchlist-form"><label>${t('ticker')}<input id="tickerInput" maxlength="20"></label><button id="addTicker" type="button">${t('addTicker')}</button></div><div id="watchlistItems"></div><p class="notice">${t('watchDisclaimer')}</p><h3>${t('moneyResources')}</h3><p>${t('moneyResourcesIntro')}</p><div id="moneyResourcesList"></div><p class="notice">${t('disclaimer')}</p></div></section><section id="health"><h2>${t('healthTitle')}</h2><div class="panel health-panel"><p class="health-intro">${t('bmiIntro')}</p><div class="bmi-fields"><label for="healthAge">${t('age')}<input id="healthAge" type="number" inputmode="numeric" min="18" max="120" step="1" placeholder="e.g. 35" autocomplete="off"></label><label for="healthHeight">${t('height')}<input id="healthHeight" type="number" inputmode="decimal" min="50" max="250" step="0.1" placeholder="e.g. 170" autocomplete="off"></label><label for="healthWeight">${t('weight')}<input id="healthWeight" type="number" inputmode="decimal" min="2" max="350" step="0.1" placeholder="e.g. 72" autocomplete="off"></label></div><button id="calculateHealth" class="primary" type="button">${t('calculateHealth')}</button><div id="healthResult" class="bmi-result" role="status" aria-live="polite"></div><p class="notice">${t('adultOnly')} ${t('healthNotice')}</p></div><div id="healthWealthBridge" class="panel health-panel"></div><div id="healthChecklist" class="panel health-panel"></div><h3>${t('healthChecks')}</h3><p>${t('healthChecksText')}</p><h3>${t('urgentTitle')}</h3><p class="notice">${t('urgentText')}</p><h3>${t('healthNews')}</h3><p>${t('healthNewsIntro')}</p><div id="healthNewsList"></div></section><section id="dil-se"><h2>${t('community')}</h2><p>${t('communityIntro')}</p><p class="muted">${t('privacy')}</p><label>${t('pin')}<input id="pin" inputmode="numeric" maxlength="6" value="${esc(pin)}"></label><button id="lookupPin" type="button">${t('lookupPin')}</button><div id="postalResult" role="status" class="notice"></div><label>${t('areaLabel')}<select id="areaSelect" hidden><option value="">${t('chooseArea')}</option></select></label><button id="continueAreas" class="primary" type="button" hidden>${t('continueAreas')}</button><button id="clearFilters" type="button">${t('clearFilters')}</button><p class="muted">${t('filterHint')}</p><div id="events" aria-live="polite"></div><div class="dil-se-media"><h3>${t('shortsHeading')}</h3><p>${t('shortsIntro')}</p><div id="shortsFilters" class="tabs"></div><div id="shortsGrid" class="shorts-grid"></div><h3>${t('liveHeading')}</h3><p>${t('liveIntro')}</p><div id="liveSessionsGrid" class="grid"></div></div><div class="dil-se-support"><h3>${t('supportHeading')}</h3><p class="notice">${t('supportIntro')}</p><div id="supportBox" class="panel"></div></div></section><section id="blogs"><h2>${t('blogs')}</h2><p>${t('blogsIntro')}</p><div id="blogList"></div></section>${informationHTML()}</div>`;
-app.querySelectorAll('[data-news-mode]').forEach(b=>b.onclick=()=>setNewsMode(b.dataset.newsMode));app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{category=+b.dataset.cat;feed();app.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.cat===category)))});$('#amount').oninput=e=>amount=e.target.value;$('#essential').oninput=e=>essential=e.target.value;$('#reserve').oninput=e=>reserve=e.target.value;$('#audience').onchange=e=>{category=+e.target.value;render()};$('#analyze').onclick=()=>{analyze();renderScenario()};$('#addTicker').onclick=addTicker;$('#tickerInput').onkeydown=e=>{if(e.key==='Enter')addTicker()};$('#calculateHealth').onclick=calculateHealth;$('#pin').oninput=e=>{pin=normalizePin(e.target.value);e.target.value=pin;postal=null;postalState='';selectedArea='';showCircles=false;lookupId++;showPostal();events();if(pin.length===6)lookupPin()};$('#areaSelect').onchange=e=>{selectedArea=e.target.value;showCircles=false;showPostal();events()};$('#continueAreas').onclick=()=>{if(selectedArea){showCircles=true;events()}};$('#clearFilters').onclick=()=>{city=pin='';selectedArea='';showCircles=false;lookupId++;postal=null;postalState='';showPostal();$('#pin').value='';events()};$('#lookupPin').onclick=lookupPin;$('#sendIdea').onclick=()=>{const idea=$('#ideaText').value.trim();if(!idea){$('#ideaStatus').textContent=t('ideaRequired');$('#ideaText').focus();return}const subject=encodeURIComponent(t('ideaSubject'));const body=encodeURIComponent(idea);const gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('vivekscode@gmail.com')+'&su='+subject+'&body='+body;window.open(gmail,'_blank','noopener,noreferrer');$('#ideaStatus').textContent=t('gmailOpened')};feed();analyze();renderScenario();events();showPostal();renderNews();renderBlogs();renderMoneyResources();renderHealthNews();renderHealthWealth();renderHealthChecklist();renderDilSeMedia();renderSupport();renderWatchlist();showPage(window.location.hash)}
-function feed(){const f=$('#feed');f.innerHTML='';data.articles.filter(a=>a.category===category).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).forEach(a=>{const el=document.createElement('article');el.innerHTML=`<small>${esc(a.date)} · ${t('sampleLabel')}</small><h3>${esc(tr(a.title))}</h3><h4>${esc(t('articleSummary'))}</h4><p>${esc(tr(a.details))}</p><h4>${esc(t('lessonPoints'))}</h4><ul>${a.points[lang].map(p=>`<li>${esc(p)}</li>`).join('')}</ul><h4>${esc(t('takeaway'))}</h4><p>${esc(tr(a.takeaway))}</p><p><strong>${esc(t('furtherLearning'))}:</strong> <a href="${esc(a.resourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(a.resourceTitle)}</a></p><audio controls preload="none" aria-label="${esc(t('listen'))}"></audio><div class="controls"><button>${t('listen')}</button><button>${t('stop')}</button></div><small class="status"></small>`;f.append(el);const audio=el.querySelector('audio'),status=el.querySelector('.status');audio.src=`audio/${a.id}-${lang}.mp3`;audio.onerror=()=>{audio.hidden=true;status.textContent=t('fallback')};audio.onplay=()=>{radioCancel();document.querySelectorAll('audio').forEach(x=>{if(x!==audio)x.pause()})};el.querySelectorAll('button')[0].onclick=()=>{stop();if(audio.error)speak(tr(a.title)+'. '+tr(a.details)+'. '+a.points[lang].join('. ')+'. '+tr(a.takeaway));else audio.play().catch(()=>speak(tr(a.title)+'. '+tr(a.body)))};el.querySelectorAll('button')[1].onclick=stop})}
+function render(){stop();renderNavigation();renderFooter();document.documentElement.lang=lang;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));app.innerHTML=`<div class="editorial-content"><section id="home" class="editorial-hero">${missionHTML()}<div class="home-links grid">${[['news','navNews'],['money','analyzer'],['health','health'],['dil-se','community'],['blogs','blogs']].map(([id,key])=>`<a href="#${id}">${esc(t(key))} →</a>`).join('')}</div></section><section id="news">${pageSubnavHTML('news')}<div class="news-toolbar"><div class="news-toolbar-title"><h2>${t('navNews')}</h2><small class="muted">${t('newsIntro')}</small></div><div id="newsInterestTabs" class="reader-segmented news-mode-switch" role="group" aria-label="${esc(t('newsPageTitle'))}"><button type="button" data-news-mode="all" aria-pressed="${newsMode==='all'}">${esc(t('newsModeBoth'))}</button><button type="button" data-news-mode="read" aria-pressed="${newsMode==='read'}">${esc(t('newsModeRead'))}</button><button type="button" data-news-mode="radio" aria-pressed="${newsMode==='radio'}">${esc(t('newsModeRadio'))}</button></div></div><div id="newsColumns" class="news-columns${newsMode!=='all'?' is-single':''}"><div id="newsReadSection" class="news-read-section"${newsMode==='radio'?' hidden':''}><div id="newsFilters" class="tabs news-topics"></div><div id="briefing"></div><div id="bookRecommendations"></div><details id="newsSourceWrap"><summary>${t('sourceDirectory')}</summary><div id="newsList"></div></details></div><aside id="newsRadioSection" class="news-radio-section"${newsMode==='read'?' hidden':''}><h3 class="section-kicker">${t('newsRadioTitle')}</h3><div id="radioBriefingPlayer"></div><h4>${t('radioLessonsTitle')}</h4><p id="radioLessonNote" class="muted"></p><div class="tabs news-topics">${t('categories').map((c,i)=>`<button data-cat="${i}" aria-pressed="${i===category}">${c}</button>`).join('')}</div><div id="feed"></div></aside></div></section><section id="money">${pageSubnavHTML('money')}<h2 id="money-analyzer">${t('analyzer')}</h2><div class="panel"><label>${t('amount')}<input id="amount" type="number" min="100" step="any" value="${esc(amount)}"></label><label>${t('audience')}<select id="audience">${t('categories').map((c,i)=>`<option value="${i}" ${i===category?'selected':''}>${c}</option>`).join('')}</select></label><label>${t('essential')}<input id="essential" type="number" min="0" step="0.01" value="${esc(essential)}"></label><label>${t('reserve')}<input id="reserve" type="number" min="0" step="0.01" value="${esc(reserve)}"></label><button class="primary" id="analyze">${t('analyze')}</button><div id="result" aria-live="polite"></div><div id="scenario"></div><h3 id="money-watchlist">${t('watchlist')}</h3><div class="watchlist-form"><label>${t('ticker')}<input id="tickerInput" maxlength="20"></label><button id="addTicker" type="button">${t('addTicker')}</button></div><div id="watchlistItems"></div><p class="notice">${t('watchDisclaimer')}</p><h3 id="money-resources">${t('moneyResources')}</h3><p>${t('moneyResourcesIntro')}</p><div id="moneyResourcesList"></div><p class="notice">${t('disclaimer')}</p></div></section><section id="health">${pageSubnavHTML('health')}<h2 id="health-bmi">${t('healthTitle')}</h2><div class="panel health-panel"><p class="health-intro">${t('bmiIntro')}</p><div class="bmi-fields"><label for="healthAge">${t('age')}<input id="healthAge" type="number" inputmode="numeric" min="18" max="120" step="1" placeholder="e.g. 35" autocomplete="off"></label><label for="healthHeight">${t('height')}<input id="healthHeight" type="number" inputmode="decimal" min="50" max="250" step="0.1" placeholder="e.g. 170" autocomplete="off"></label><label for="healthWeight">${t('weight')}<input id="healthWeight" type="number" inputmode="decimal" min="2" max="350" step="0.1" placeholder="e.g. 72" autocomplete="off"></label></div><button id="calculateHealth" class="primary" type="button">${t('calculateHealth')}</button><div id="healthResult" class="bmi-result" role="status" aria-live="polite"></div><p class="notice">${t('adultOnly')} ${t('healthNotice')}</p></div><div id="healthWealthBridge" class="panel health-panel"></div><div id="healthChecklist" class="panel health-panel"></div><h3 id="health-checks">${t('healthChecks')}</h3><p>${t('healthChecksText')}</p><h3>${t('urgentTitle')}</h3><p class="notice">${t('urgentText')}</p><h3 id="health-news">${t('healthNews')}</h3><p>${t('healthNewsIntro')}</p><div id="healthNewsList"></div></section><section id="dil-se">${pageSubnavHTML('dil-se')}<h2 id="dilse-circles">${t('community')}</h2><p>${t('communityIntro')}</p><p class="muted">${t('privacy')}</p><label>${t('pin')}<input id="pin" inputmode="numeric" maxlength="6" value="${esc(pin)}"></label><button id="lookupPin" type="button">${t('lookupPin')}</button><div id="postalResult" role="status" class="notice"></div><label>${t('areaLabel')}<select id="areaSelect" hidden><option value="">${t('chooseArea')}</option></select></label><button id="continueAreas" class="primary" type="button" hidden>${t('continueAreas')}</button><button id="clearFilters" type="button">${t('clearFilters')}</button><p class="muted">${t('filterHint')}</p><div id="events" aria-live="polite"></div><div class="dil-se-media"><h3 id="dilse-shorts">${t('shortsHeading')}</h3><p>${t('shortsIntro')}</p><div id="shortsFilters" class="tabs"></div><div id="shortsGrid" class="shorts-grid"></div><h3 id="dilse-live">${t('liveHeading')}</h3><p>${t('liveIntro')}</p><div id="liveSessionsGrid" class="grid"></div></div><div class="dil-se-support"><h3 id="dilse-support">${t('supportHeading')}</h3><p class="notice">${t('supportIntro')}</p><div id="supportBox" class="panel"></div></div></section><section id="blogs">${pageSubnavHTML('blogs')}<h2 id="blogs-published">${t('blogs')}</h2><p>${t('blogsIntro')}</p><div id="blogList"></div><div id="blogWriter" class="panel blog-writer"></div><h3 id="blogs-directory">${t('subnavBlogsResources')}</h3><div id="blogsDirectoryList"></div><div id="blogs-process" class="panel blog-process"><h3>${esc(t('blogProcessTitle'))}</h3><ol class="blog-process-steps"><li>${esc(t('blogProcessStep1'))}</li><li>${esc(t('blogProcessStep2'))}</li><li>${esc(t('blogProcessStep3'))}</li><li>${esc(t('blogProcessStep4'))}</li></ol></div></section>${informationHTML()}</div>`;
+app.querySelectorAll('[data-jump-target]').forEach(btn=>btn.onclick=()=>jumpToSection(btn.dataset.jumpTarget,btn.dataset.pageId));
+const qf=$('#quickFindInput');if(qf)qf.oninput=renderQuickFind;
+app.querySelectorAll('a[href="#share-idea"]').forEach(a=>a.onclick=e=>{e.preventDefault();jumpToSection('share-idea','home')});
+app.querySelectorAll('[data-news-mode]').forEach(b=>b.onclick=()=>setNewsMode(b.dataset.newsMode));app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{category=+b.dataset.cat;feed();app.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.cat===category)))});$('#amount').oninput=e=>amount=e.target.value;$('#essential').oninput=e=>essential=e.target.value;$('#reserve').oninput=e=>reserve=e.target.value;$('#audience').onchange=e=>{category=+e.target.value;render()};$('#analyze').onclick=()=>{analyze();renderScenario()};$('#addTicker').onclick=addTicker;$('#tickerInput').onkeydown=e=>{if(e.key==='Enter')addTicker()};$('#calculateHealth').onclick=calculateHealth;$('#pin').oninput=e=>{pin=normalizePin(e.target.value);e.target.value=pin;postal=null;postalState='';selectedArea='';showCircles=false;lookupId++;showPostal();events();if(pin.length===6)lookupPin()};$('#areaSelect').onchange=e=>{selectedArea=e.target.value;showCircles=false;showPostal();events()};$('#continueAreas').onclick=()=>{if(selectedArea){showCircles=true;events()}};$('#clearFilters').onclick=()=>{city=pin='';selectedArea='';showCircles=false;lookupId++;postal=null;postalState='';showPostal();$('#pin').value='';events()};$('#lookupPin').onclick=lookupPin;$('#sendIdea').onclick=()=>{const idea=$('#ideaText').value.trim();if(!idea){$('#ideaStatus').textContent=t('ideaRequired');$('#ideaText').focus();return}const subject=encodeURIComponent(t('ideaSubject'));const body=encodeURIComponent(idea);const gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('vivekscode@gmail.com')+'&su='+subject+'&body='+body;window.open(gmail,'_blank','noopener,noreferrer');$('#ideaStatus').textContent=t('gmailOpened')};$('#publishFirstIdea').onclick=()=>{const idea=$('#ideaText').value.trim();if(!idea){$('#ideaStatus').textContent=t('ideaRequired');$('#ideaText').focus();return}const firstSentence=idea.split(/[.!?\n]/)[0].trim().slice(0,90)||t('communityPostTag');const entry=buildArticleFromInput({id:'first-idea-'+new Date().toISOString().slice(0,10),category:0,title:firstSentence,summary:idea.slice(0,220),details:idea,pointsText:idea,takeaway:firstSentence,resourceTitle:'HealthyMoney Community',resourceUrl:'https://healthymoney.github.io/'});saveCustomArticles([entry,...customArticles.filter(x=>x.id!==entry.id)]);selectedEditBlogId=entry.id;renderBlogs();renderBlogWriter();feed();renderQuickFind();renderRightRail();$('#ideaStatus').textContent=t('firstIdeaApplied')};renderQuickFind();feed();analyze();renderScenario();events();showPostal();renderNews();renderBlogs();renderBlogWriter();renderMoneyResources();renderHealthNews();renderHealthWealth();renderHealthChecklist();renderDilSeMedia();renderSupport();renderWatchlist();showPage(window.location.hash)}
+function feed(){
+  const f=$('#feed'),note=$('#radioLessonNote');
+  const active=getActiveArticles();
+  const sampleActive=hasActiveSample(data.articles,customArticles);
+  if(note)note.textContent=sampleActive?t('sample'):t('sampleNoticeClean');
+  f.innerHTML='';
+  const matches=active.filter(a=>a.category===category).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+  const list=matches.length?matches:active;
+  list.forEach(a=>{const el=document.createElement('article');el.innerHTML=`<small>${esc(a.date)} · ${esc(a.isSample?t('starterSampleTag'):t('communityPostTag'))}</small><h3>${esc(tr(a.title))}</h3><h4>${esc(t('articleSummary'))}</h4><p>${esc(tr(a.details))}</p><h4>${esc(t('lessonPoints'))}</h4><ul>${(a.points[lang]||a.points.en||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul><h4>${esc(t('takeaway'))}</h4><p>${esc(tr(a.takeaway))}</p><p><strong>${esc(t('furtherLearning'))}:</strong> <a href="${esc(a.resourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(a.resourceTitle)}</a></p><audio controls preload="none" aria-label="${esc(t('listen'))}"></audio><div class="controls"><button>${t('listen')}</button><button>${t('stop')}</button></div><small class="status"></small>`;f.append(el);const audio=el.querySelector('audio'),status=el.querySelector('.status');audio.src=`audio/${a.id}-${lang}.mp3`;audio.onerror=()=>{audio.hidden=true;status.textContent=t('fallback')};audio.onplay=()=>{radioCancel();document.querySelectorAll('audio').forEach(x=>{if(x!==audio)x.pause()})};el.querySelectorAll('button')[0].onclick=()=>{stop();if(audio.error)speak(tr(a.title)+'. '+tr(a.details)+'. '+(a.points[lang]||a.points.en||[]).join('. ')+'. '+tr(a.takeaway));else audio.play().catch(()=>speak(tr(a.title)+'. '+tr(a.body)))};el.querySelectorAll('button')[1].onclick=stop});
+}
 function budgetBalance(n,e,s){if(![n,e,s].every(Number.isFinite)||n<100||e<0||s<0||!Number.isFinite(e+s))return null;return {remaining:Math.max(0,n-e-s),shortfall:Math.max(0,e+s-n)}}
-function analyze(){const r=$('#result'),n=Number(amount);if(!Number.isFinite(n)||n<100){r.textContent=t('invalid');return}const balance=budgetBalance(n,Number(essential),Number(reserve));if(!balance){r.textContent=t('budgetInvalid');return}const items=data.assets;const context=t('contexts')[category];const budgetText=t('surplus')+': '+money(balance.remaining)+'. '+t('shortfall')+': '+money(balance.shortfall)+'. '+t(balance.remaining?'budgetSome':'budgetNone')+'. '+t('budgetNote');r.innerHTML=`<p><strong>${money(n)}</strong> · ${esc(context)}</p><div class="budget-summary"><strong>${t('surplus')}: ${money(balance.remaining)}</strong><p>${t('shortfall')}: ${money(balance.shortfall)}</p><p>${t(balance.remaining?'budgetSome':'budgetNone')}</p><small>${t('budgetNote')}</small></div><small>${t('sampleLabel')} · ${esc(data.asOf)}</small><div class="grid">${items.map(a=>`<article><h3>${esc(tr(a.name))}</h3>${tr(a.factors).map((v,i)=>`<p><strong>${t('factors')[i]}</strong><br>${esc(v)}</p>`).join('')}</article>`).join('')}</div><button id="listenAnalysis">${t('listenAnalysis')}</button> <button id="stopAnalysis">${t('stop')}</button>`;$('#listenAnalysis').onclick=()=>speak(context+'. '+budgetText+'. '+items.map(a=>tr(a.name)+'. '+tr(a.factors).map((v,i)=>t('factors')[i]+'. '+v).join('. ')).join('. ')+'. '+t('disclaimer'));$('#stopAnalysis').onclick=stop}
+function analyze(){const r=$('#result'),n=Number(amount);if(!Number.isFinite(n)||n<100){r.textContent=t('invalid');return}const balance=budgetBalance(n,Number(essential),Number(reserve));if(!balance){r.textContent=t('budgetInvalid');return}const items=data.assets;const context=t('contexts')[category];const budgetText=t('surplus')+': '+money(balance.remaining)+'. '+t('shortfall')+': '+money(balance.shortfall)+'. '+t(balance.remaining?'budgetSome':'budgetNone')+'. '+t('budgetNote');r.innerHTML=`<p><strong>${money(n)}</strong> · ${esc(context)}</p><div class="budget-summary"><strong>${t('surplus')}: ${money(balance.remaining)}</strong><p>${t('shortfall')}: ${money(balance.shortfall)}</p><p>${t(balance.remaining?'budgetSome':'budgetNone')}</p><small>${t('budgetNote')}</small></div><small>${esc(t('educationalAsOf'))} · ${esc(data.asOf)}</small><div class="grid">${items.map(a=>`<article><h3>${esc(tr(a.name))}</h3>${tr(a.factors).map((v,i)=>`<p><strong>${t('factors')[i]}</strong><br>${esc(v)}</p>`).join('')}</article>`).join('')}</div><button id="listenAnalysis">${t('listenAnalysis')}</button> <button id="stopAnalysis">${t('stop')}</button>`;$('#listenAnalysis').onclick=()=>speak(context+'. '+budgetText+'. '+items.map(a=>tr(a.name)+'. '+tr(a.factors).map((v,i)=>t('factors')[i]+'. '+v).join('. ')).join('. ')+'. '+t('disclaimer'));$('#stopAnalysis').onclick=stop}
 function normalizeText(s){return String(s??'').normalize('NFKC').toLowerCase().trim().replace(/[\s\u200c\u200d]+/g,' ')}
 function normalizePin(s){return String(s).replace(/[०-९೦-೯]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=0xCE6?0xCE6:0x966))).replace(/[^0-9]/g,'').slice(0,6)}
 function matchesEvent(e,area,pin){return Boolean(area&&pin&&normalizeText(e.area)===normalizeText(area)&&String(e.pin)===normalizePin(pin))}
