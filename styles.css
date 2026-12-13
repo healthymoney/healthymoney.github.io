@@ -1837,7 +1837,7 @@ audio {
 #money-debt .debt-top-fields label,
 #money-debt .debt-rate-fields label {
   display: grid;
-  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  grid-template-columns: minmax(80px, 40fr) minmax(0, 60fr);
   align-items: center;
   column-gap: 8px;
   box-sizing: border-box;
