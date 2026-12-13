@@ -100,3 +100,14 @@ test('Debt Analyzer labels stay left of full-width inputs across phone, tablet a
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
   }
 });
+
+test('Reader formatting controls are removed while section navigation remains available',async({page})=>{
+  await page.goto('http://127.0.0.1:8000/#home');
+  await expect(page.locator('#sectionRail')).toBeVisible();
+  await expect(page.locator('#sectionRail nav a').first()).toBeVisible();
+  await expect(page.locator('#sectionRail .reader-controls')).toHaveCount(0);
+  await expect(page.locator('#sectionRail [data-reader-size], #sectionRail [data-reader-spacing]')).toHaveCount(0);
+  const typography=await page.locator('main#app .mission-copy p').first().evaluate(el=>({fontSize:getComputedStyle(el).fontSize,lineHeight:getComputedStyle(el).lineHeight}));
+  expect(parseFloat(typography.fontSize)).toBeGreaterThan(0);
+  expect(parseFloat(typography.lineHeight)).toBeGreaterThan(parseFloat(typography.fontSize));
+});
