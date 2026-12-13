@@ -706,9 +706,27 @@ details summary {
   border: 1px solid var(--navy-deep);
 }
 
-.radio-panel h3 {
+.radio-panel h3,
+.radio-panel h4 {
   color: #FFFFFF;
   margin-top: 0;
+  font-size: 20px;
+}
+
+#newsInterestTabs {
+  margin: 12px 0 18px;
+}
+
+.news-radio-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.news-read-section[hidden] + .news-radio-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .radio-panel p {
@@ -1163,3 +1181,185 @@ audio {
     grid-column: auto;
   }
 }
+
+/* Health-to-Wealth Bridge & Readiness Checklist */
+.hw-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.hw-fields label {
+  margin: 0;
+}
+
+.hw-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.hw-metrics > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.hw-metrics span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.hw-metrics strong {
+  font-size: 1.15rem;
+  color: var(--navy);
+}
+
+.hw-outcome .controls {
+  margin-top: 12px;
+}
+
+.hw-checklist {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.hw-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.hw-check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+/* Shorts, Live Sessions & Ethical Support */
+.dil-se-media,
+.dil-se-support {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.shorts-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  margin: 14px 0 24px;
+}
+
+.short-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.short-poster {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #F4F8FC;
+}
+
+.short-poster small {
+  color: #DBE9F7;
+  font-weight: 600;
+}
+
+.session-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.session-card button {
+  align-self: flex-start;
+}
+
+.support-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+
+.tier-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px;
+  text-align: left;
+  white-space: normal;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.tier-card strong {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.tier-card small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tier-card[aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.tier-card[aria-pressed="true"] strong,
+.tier-card[aria-pressed="true"] small,
+.tier-card[aria-pressed="true"] .eyebrow {
+  color: var(--navy);
+}
+
+.share-site-box {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.share-site-box h4 {
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .hw-fields,
+  .hw-metrics,
+  .support-tiers {
+    grid-template-columns: 1fr;
+  }
+}
+

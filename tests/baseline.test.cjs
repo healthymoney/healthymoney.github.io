@@ -47,7 +47,7 @@ test('responsive navigation and curated news directory',()=>{assert.match(read('
 test('reviewed edition has dates, primary links and three languages',()=>{for(const s of data.newsEdition.stories){assert.match(s.date,/^\d{4}-\d{2}-\d{2}$/);assert.match(s.url,/^https:\/\/www\.pib\.gov\.in\//);for(const l of langs)assert.ok(s.title[l]&&s.body[l])}});
 test('household scenarios preserve signed cost changes and reject invalid inputs',()=>{let v=call('scenarioImpact',5000,5,1000);assert.equal(v.delta,250);assert.equal(v.after,750);v=call('scenarioImpact',5000,-10,1000);assert.equal(v.after,1500);assert.equal(call('scenarioImpact',1,101,1),null);assert.equal(call('scenarioImpact',-1,0,1),null)});
 
-test('page routing selects known views and defaults to home',()=>{for(const id of ['home','news-read','news-radio','money','health','dil-se','blogs'])assert.equal(call('pageFromHash','#'+id),id);assert.equal(call('pageFromHash','#unknown'),'home');assert.equal(call('pageFromHash',''),'home')});
+test('page routing selects known views and defaults to home',()=>{for(const id of ['home','news','money','health','dil-se','blogs'])assert.equal(call('pageFromHash','#'+id),id);for(const alias of ['news-read','news-radio'])assert.equal(call('pageFromHash','#'+alias),'news');assert.equal(call('pageFromHash','#unknown'),'home');assert.equal(call('pageFromHash',''),'home')});
 test('wallet editorial structure in all languages',()=>{for(const s of data.newsEdition.stories){assert.ok(s.walletImpact.length>0);assert.ok(s.actions.length>=2&&s.actions.length<=3);for(const l of langs){assert.ok(s.bottomLine[l]);for(const w of s.walletImpact){assert.ok(['walletLiving','walletLoans','walletSavings','walletSchemes','walletJobs'].includes(w.category));assert.ok(w.text[l])}for(const a of s.actions)assert.ok(a[l])}}});
 test('scenario preserves existing budget deficit',()=>assert.equal(call('scenarioImpact',5000,5,-1000).after,-1250));
 
@@ -59,12 +59,39 @@ test('reader-first summaries, source context and original resource links',()=>{f
 test('community idea form is embedded on home and prepares Gmail compose',()=>{const app=read('app.js');assert.match(app,/id="share-idea"/);assert.match(app,/mail\.google\.com\/mail/);assert.match(app,/encodeURIComponent\('vivekscode@gmail\.com'\)/);for(const l of langs)for(const k of ['shareTitle','sharePrompt','ideaLabel','sendIdea','ideaRequired'])assert.ok(data.ui[l][k]);});
 
 
-test('navigation has separate News Read and News Radio plus health and money analysis',()=>{const app=read('app.js');assert.match(app,/\['news-read','newsRead'\]/);assert.match(app,/\['news-radio','newsRadio'\]/);assert.match(app,/id="health"/);assert.match(app,/function calculateHealth/);assert.match(app,/function renderWatchlist/);assert.doesNotMatch(app,/id="daily"/);});
+test('navigation has merged News tab with Read and Radio plus health and money analysis',()=>{const app=read('app.js');assert.match(app,/\['news','navNews'\]/);assert.match(app,/id="news"/);assert.match(app,/id="newsReadSection"/);assert.match(app,/id="newsRadioSection"/);assert.match(app,/id="health"/);assert.match(app,/function calculateHealth/);assert.match(app,/function renderWatchlist/);assert.doesNotMatch(app,/id="daily"/);});
 test('health news is dated and BMI calculator is adult age gated',()=>{const app=read('app.js');assert.match(app,/age<18/);assert.ok(data.healthNews.length>=3);assert.deepEqual(data.healthNews.map(x=>x.date),[...data.healthNews].map(x=>x.date).sort((a,b)=>Date.parse(b)-Date.parse(a)));});
 test('financial resources are moved to money analyzer and title rail is present',()=>{const app=read('app.js');assert.match(app,/renderMoneyResources/);assert.match(app,/renderRightRail/);assert.match(read('index.html'),/id="sectionRail"/);});
 
 test('Dil Se circles require a selected PIN area and blogs are dated resources',()=>{const app=read('app.js');assert.ok(app.includes('!showCircles||!selectedArea'));assert.match(app,/\['blogs','blogs'\]/);assert.equal(data.blogs.length,5);for(const b of data.blogs){assert.match(b.date,/^\d{1,2} [A-Za-z]+ 2026$/);assert.ok(b.name&&b.url.startsWith('https://'));for(const l of langs)assert.ok(b.description[l]&&b.whyFollow[l]);}for(const l of langs)for(const k of ['areaLabel','chooseArea','blogs','blogsIntro','whyFollow','visitResource'])assert.ok(data.ui[l][k]);});
 test('Dil Se circles require explicit continuation after postal area selection',()=>{const app=read('app.js');assert.ok(app.includes('!showCircles||!selectedArea'));assert.match(app,/id=\"continueAreas\"/);for(const l of langs)assert.ok(data.ui[l].continueAreas)});
-test('News Read and News Radio are separate navigation pages',()=>{const app=read('app.js');assert.match(app,/\['news-read','newsRead'\]/);assert.match(app,/\['news-radio','newsRadio'\]/);assert.match(app,/id="news-read"/);assert.match(app,/id="news-radio"/);assert.match(app,/\['home','home'\],\['news-read','newsRead'\],\['news-radio','newsRadio'\]/);for(const l of langs){assert.ok(data.ui[l].newsRead);assert.ok(data.ui[l].newsRadio);}});
+test('News tab keeps Read focused on articles and moves Radio briefing player to Radio section',()=>{const app=read('app.js');assert.match(app,/\['news','navNews'\]/);assert.ok(!app.includes("['news-read'"));assert.ok(!app.includes("['news-radio'"));assert.match(app,/id="newsReadSection"/);assert.match(app,/id="newsRadioSection"/);assert.match(app,/id="radioBriefingPlayer"/);assert.match(app,/function setNewsMode/);for(const l of langs){assert.ok(data.ui[l].navNews);assert.ok(data.ui[l].newsModeRead);assert.ok(data.ui[l].newsModeRadio);assert.ok(data.ui[l].newsModeBoth);}});
 
 test('BMI calculator has clear age, height and weight inputs with responsive units and categories',()=>{const app=read('app.js'),css=read('styles.css');for(const id of ['healthAge','healthHeight','healthWeight'])assert.ok(app.includes('id="'+id+'"'));assert.ok(app.includes('bmiIntro'));assert.ok(app.includes('bmiHealthy'));assert.ok(app.includes('bmiUnder'));assert.ok(app.includes('bmiOver'));assert.ok(css.includes('.bmi-fields'));assert.ok(css.includes('@media(max-width:640px)'));});
+
+test('Health-to-Wealth habitCompound math, Dil Se Shorts/Live/Support subsections without extra tabs, and multilingual datasets are valid',()=>{
+  const app=read('app.js');
+  assert.equal(call('pageFromHash','#support'),'dil-se');
+  assert.equal(call('pageFromHash','#sessions'),'dil-se');
+  assert.ok(app.includes('class="dil-se-media"'));
+  assert.ok(app.includes('class="dil-se-support"'));
+  assert.ok(!app.includes("['support',"));
+  const zero=call('habitCompound',100,1,0);
+  assert.equal(zero.annual,36500);
+  assert.equal(zero.projected,36000);
+  const grown=call('habitCompound',100,10,6);
+  assert.ok(grown.projected>grown.contributed);
+  assert.equal(call('habitCompound',2,10,6),null);
+  assert.ok(data.habitSwaps.length>=4);
+  assert.ok(data.shorts.length>=3);
+  assert.ok(data.liveSessions.length>=2);
+  assert.ok(data.supportTiers.length>=2);
+  for(const l of langs){
+    assert.equal(data.ui[l].hwChecks.length,4);
+    for(const h of data.habitSwaps)assert.ok(h.title[l]&&h.healthBenefit[l]);
+    for(const s of data.shorts)assert.ok(s.title[l]&&s.hook[l]&&s.script[l]&&s.takeaway[l]);
+    for(const s of data.liveSessions)assert.ok(s.title[l]&&s.schedule[l]&&s.description[l]);
+    for(const t of data.supportTiers)assert.ok(t.title[l]&&t.description[l]);
+  }
+});
+
