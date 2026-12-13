@@ -1481,39 +1481,6 @@ audio {
   color: var(--muted);
 }
 
-/* Blog Write / Update Studio & Workflow */
-.blog-writer {
-  margin: 22px 0 26px;
-}
-
-.blog-writer-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.blog-writer-grid label {
-  margin: 0;
-}
-
-.blog-writer .controls {
-  margin-top: 14px;
-}
-
-.blog-process-steps {
-  margin: 10px 0 0;
-  padding-left: 20px;
-  font-family: var(--font-sans);
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--ink);
-}
-
-.blog-process-steps li {
-  margin: 8px 0;
-}
-
 /* Money Analyzer — Owned vs Debt Section */
 .debt-panel {
   margin-top: 22px;
