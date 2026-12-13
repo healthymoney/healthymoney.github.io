@@ -55,12 +55,13 @@ test('mission, footer and information routes are localized',()=>{for(const id of
 
 test('reader-first summaries, source context and original resource links',()=>{for(const a of data.articles){for(const l of langs){assert.ok(a.details[l].length>250);assert.ok(a.takeaway[l]);assert.ok(a.points[l].length>=3)}assert.match(a.resourceUrl,/^https:\/\//);assert.ok(a.resourceTitle)}for(const s of data.newsEdition.stories){assert.ok(s.body.en.length>100);assert.match(s.url,/^https:\/\//)}for(const s of data.newsSources){for(const l of langs){assert.ok(s.description[l]);assert.ok(s.householdUse[l])}}for(const l of langs){for(const k of ['articleSummary','keyPoints','takeaway','furtherLearning','readOriginal','sourceContext','householdUse','lessonPoints'])assert.ok(data.ui[l][k])}const app=read('app.js');assert.match(app,/tr\(s\.body\)/);assert.match(app,/tr\(a\.details\)/);assert.match(app,/t\('readOriginal'\)/)});
 
-assert.ok(read('app.js').includes('!showCircles||!selectedArea'));
 
 test('community idea form is embedded on home and prepares Gmail compose',()=>{const app=read('app.js');assert.match(app,/id="share-idea"/);assert.match(app,/mail\.google\.com\/mail/);assert.match(app,/encodeURIComponent\('vivekscode@gmail\.com'\)/);for(const l of langs)for(const k of ['shareTitle','sharePrompt','ideaLabel','sendIdea','ideaRequired'])assert.ok(data.ui[l][k]);});
 
-assert.ok(app.includes('!showCircles||!selectedArea'));
 
 test('navigation combines news and Read Radio and adds health and money analysis',()=>{const app=read('app.js');assert.match(app,/\['news','navNews'\]/);assert.match(app,/id="health"/);assert.match(app,/function calculateHealth/);assert.match(app,/function renderWatchlist/);assert.doesNotMatch(app,/id="daily"/);});
 test('health news is dated and BMI calculator is adult age gated',()=>{const app=read('app.js');assert.match(app,/age<18/);assert.ok(data.healthNews.length>=3);assert.deepEqual(data.healthNews.map(x=>x.date),[...data.healthNews].map(x=>x.date).sort((a,b)=>Date.parse(b)-Date.parse(a)));});
 test('financial resources are moved to money analyzer and title rail is present',()=>{const app=read('app.js');assert.match(app,/renderMoneyResources/);assert.match(app,/renderRightRail/);assert.match(read('index.html'),/id="sectionRail"/);});
+
+test('Dil Se circles require a selected PIN area and blogs are dated resources',()=>{const app=read('app.js');assert.ok(app.includes('!showCircles||!selectedArea'));assert.match(app,/\['blogs','blogs'\]/);assert.equal(data.blogs.length,5);for(const b of data.blogs){assert.match(b.date,/^\d{1,2} [A-Za-z]+ 2026$/);assert.ok(b.name&&b.url.startsWith('https://'));for(const l of langs)assert.ok(b.description[l]&&b.whyFollow[l]);}for(const l of langs)for(const k of ['areaLabel','chooseArea','blogs','blogsIntro','whyFollow','visitResource'])assert.ok(data.ui[l][k]);});
+test('Dil Se circles require explicit continuation after postal area selection',()=>{const app=read('app.js');assert.ok(app.includes('!showCircles||!selectedArea'));assert.match(app,/id=\"continueAreas\"/);for(const l of langs)assert.ok(data.ui[l].continueAreas)});
