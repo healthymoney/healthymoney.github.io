@@ -1825,3 +1825,54 @@ audio {
 .debt-top-fields { grid-template-columns: minmax(0, 520px); }
 .debt-rate-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 420px) { .debt-rate-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+/* Debt analyzer: consistent label-left / input-right rows at every viewport. */
+#money-debt .debt-top-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 680px;
+  gap: 10px;
+}
+#money-debt .debt-top-fields label,
+#money-debt .debt-rate-fields label {
+  display: grid;
+  grid-template-columns: minmax(112px, 42%) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+  line-height: 1.35;
+}
+#money-debt .debt-top-fields input,
+#money-debt .debt-rate-fields input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#money-debt .debt-rate-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+#money-debt .debt-rate-fields label {
+  grid-template-columns: minmax(112px, 44%) minmax(0, 1fr);
+  font-size: 13px;
+}
+@media (max-width: 420px) {
+  #money-debt .debt-option-card { padding: 12px; }
+  #money-debt .debt-top-fields label,
+  #money-debt .debt-rate-fields label {
+    grid-template-columns: minmax(104px, 43%) minmax(0, 1fr);
+    column-gap: 8px;
+  }
+  #money-debt .debt-rate-fields { gap: 9px; }
+}
