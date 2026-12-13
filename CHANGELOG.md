@@ -51,3 +51,9 @@
 - Added classic book serif typography across English (`Lora`), Hindi (`Noto Serif Devanagari`), and Kannada (`Noto Serif Kannada`), paired with clean sans-serif UI controls.
 - Added persistent reader comfort controls for text size (`Small` to `XL`) and line spacing (`Compact`, `Book`, `Airy`) plus a scroll reading progress indicator, localized across all three languages.
 
+## v0.2.5 — Merged News (Read & Radio), Health-to-Wealth bridge, and Dil Se Shorts/Live/Support
+- Merged **News Read** and **News Radio** into a single **News** (`#news`) tab with an interest switcher (**Both Read & Radio**, **Read focus**, **Radio focus**) persisted locally, keeping navigation compact across six top-level tabs without adding extra tabs.
+- Removed the Daily Briefing audio player from the **Read** section so reading stays focused on reviewed articles, books, and news sources, and moved the Daily Briefing player into the **Radio** section alongside stage-wise audio lessons.
+- Added the "Money that makes health" habit-swap compounding calculator and persistent medical readiness checklist as separate sections inside **Health Analyzer** (`#health`), with WhatsApp/clipboard sharing.
+- Merged 60-second multilingual Shorts (listen/read script now, ready for future video URLs), upcoming Live Community Sessions, and transparent SEBI-compliant Support & Partner + site-sharing sections inside **Dil Se** (`#dil-se`).
+- Added localized UI strings across English, Hindi, and Kannada plus updated unit and browser tests.

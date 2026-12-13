@@ -176,7 +176,7 @@
       "ideaSubject": "HealthyMoney — Community idea",
       "gmailOpened": "Gmail compose opened. Review your message and press Send.",
       "continueAreas": "Continue to local circles",
-      "navNews": "News Read",
+      "navNews": "News",
       "health": "Health analyzer",
       "moneyResources": "Financial learning resources",
       "moneyResourcesIntro": "Official financial education sources, ordered by their latest review date.",
@@ -241,7 +241,78 @@
       "bookIntermediate": "Some investing experience",
       "bookIndia": "India-focused",
       "bookGlobal": "Global principles; adapt locally",
-      "bookDisclaimer": "Educational only, not personal financial advice. Tax, retirement, insurance and investment examples may be country-specific. Indian readers should verify current rules with official sources or a SEBI-registered adviser. No book guarantees financial independence."
+      "bookDisclaimer": "Educational only, not personal financial advice. Tax, retirement, insurance and investment examples may be country-specific. Indian readers should verify current rules with official sources or a SEBI-registered adviser. No book guarantees financial independence.",
+      "readerControls": "Reader view",
+      "readerFontSize": "Text size",
+      "readerSpacing": "Line spacing",
+      "sizeSmall": "Small",
+      "sizeStandard": "Standard",
+      "sizeLarge": "Large",
+      "sizeExtraLarge": "XL",
+      "spacingSnug": "Compact",
+      "spacingBook": "Book",
+      "spacingAiry": "Airy",
+      "hwTitle": "Money that makes health",
+      "hwIntro": "Everyday health habits protect your body and prevent medical debt. Pick a realistic daily swap to see both the health upside and how the freed rupees could compound over time.",
+      "hwPresetLabel": "Choose a health-wealth habit swap",
+      "hwCustomDaily": "Daily amount freed (₹)",
+      "hwYearsLabel": "Time horizon (years)",
+      "hwReturnLabel": "Illustrative annual return",
+      "hwReturnZero": "0% (Cash / Zero-interest jar)",
+      "hwReturnSafe": "6% (Bank RD / Safe deposit)",
+      "hwReturnBalanced": "10% (Long-term balanced illustration)",
+      "hwHealthGain": "Health benefit",
+      "hwYearlySaved": "Freed per year",
+      "hwProjected": "Illustrative corpus",
+      "hwContributed": "Total principal saved",
+      "hwCopyGoal": "Copy my goal card",
+      "hwCopied": "Goal copied — share it with family or a friend.",
+      "hwShareWhatsApp": "Share on WhatsApp",
+      "hwInvalid": "Enter a daily amount between ₹5 and ₹50,000.",
+      "hwDisclaimer": "Educational compounding illustration only, not guaranteed returns or investment advice. Actual medical and investment outcomes vary.",
+      "hwChecklistTitle": "Medical & preventive readiness checklist",
+      "hwChecklistProgress": "Completed",
+      "hwChecks": [
+        "Keep a liquid medical buffer separate from daily spending",
+        "Verify family health cover (employer, Ayushman Bharat or personal mediclaim)",
+        "Schedule an annual preventive check (BP, blood sugar, dental and eye)",
+        "Protect 20 minutes daily for walking and 7 hours for sleep"
+      ],
+      "sessionsNav": "Shorts & Live",
+      "sessionsTitle": "Shorts, Live Sessions & Partner Support",
+      "sessionsIntro": "Bite-sized 60-second money and health explainers, upcoming live workshops, and transparent ways to support or partner with HealthyMoney.",
+      "shortsHeading": "60-second Shorts & scripts",
+      "shortsIntro": "Quick visual lessons designed for busy students, earners and families. Listen to the 60-second script now while recorded video embeds are rolled out.",
+      "shortsAll": "All topics",
+      "shortsMoney": "Money habits",
+      "shortsHealth": "Health & diet",
+      "shortsSafety": "Scam & debt safety",
+      "shortsListen": "Listen (60s)",
+      "shortsScript": "Read 60s script",
+      "shortsWatch": "Watch video",
+      "shortsPlanned": "Video recording upcoming — script and audio ready",
+      "liveHeading": "Live sessions & workshops",
+      "liveIntro": "Interactive Q&A sessions and neighbourhood clinics covering household budgets, preventive health and scam safety.",
+      "liveFree": "Free community session",
+      "livePaid": "Paid workshop seat",
+      "liveBookBtn": "Request / reserve seat",
+      "liveBookedNote": "Email draft opened to request your workshop seat.",
+      "supportHeading": "Support & partner with HealthyMoney",
+      "supportIntro": "HealthyMoney keeps core literacy free in English, Hindi and Kannada. Sustainable support comes from optional reader contributions, live workshops and transparent institutional sponsorships.",
+      "supportSelect": "Choose how you would like to support or partner",
+      "supportAction": "Send support / workshop inquiry",
+      "supportConfirmed": "Inquiry draft opened in Gmail. Review details and send.",
+      "partnerDisclosure": "Transparency & SEBI compliance: Sponsored workshops and curated affiliate book links are always labeled. HealthyMoney never accepts payment for stock tips or guaranteed-return claims.",
+      "shareSiteTitle": "Help HealthyMoney reach more households",
+      "shareSiteDesc": "Share this free multilingual money and health toolkit with family, students or your neighbourhood group.",
+      "shareSiteBtn": "Copy site link",
+      "shareSiteCopied": "Link copied to clipboard.",
+      "newsPageTitle": "News — Read & Radio",
+      "newsModeBoth": "Both Read & Radio",
+      "newsModeRead": "Read focus",
+      "newsModeRadio": "Radio focus",
+      "newsModeHint": "Choose Read for quiet articles and books, Radio for audio briefings and lessons, or view both.",
+      "radioLessonsTitle": "Audio lessons by stage"
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -419,7 +490,7 @@
       "ideaSubject": "HealthyMoney — सामुदायिक विचार",
       "gmailOpened": "Gmail का संदेश-लेखन खुल गया है। संदेश जाँचकर Send दबाएँ।",
       "continueAreas": "स्थानीय समूह देखने के लिए आगे बढ़ें",
-      "navNews": "समाचार पढ़ें",
+      "navNews": "समाचार",
       "health": "स्वास्थ्य विश्लेषक",
       "moneyResources": "वित्तीय सीखने के संसाधन",
       "moneyResourcesIntro": "नवीनतम समीक्षा तिथि के अनुसार आधिकारिक वित्तीय शिक्षा स्रोत।",
@@ -484,7 +555,78 @@
       "bookIntermediate": "निवेश का कुछ अनुभव",
       "bookIndia": "भारत-केंद्रित",
       "bookGlobal": "वैश्विक सिद्धांत; स्थानीय नियम देखें",
-      "bookDisclaimer": "केवल शिक्षा के लिए, व्यक्तिगत वित्तीय सलाह नहीं। कर, रिटायरमेंट, बीमा और निवेश के उदाहरण देश के अनुसार बदल सकते हैं। भारतीय पाठक आधिकारिक स्रोतों या SEBI-पंजीकृत सलाहकार से मौजूदा नियम जाँचें। कोई किताब वित्तीय स्वतंत्रता की गारंटी नहीं देती।"
+      "bookDisclaimer": "केवल शिक्षा के लिए, व्यक्तिगत वित्तीय सलाह नहीं। कर, रिटायरमेंट, बीमा और निवेश के उदाहरण देश के अनुसार बदल सकते हैं। भारतीय पाठक आधिकारिक स्रोतों या SEBI-पंजीकृत सलाहकार से मौजूदा नियम जाँचें। कोई किताब वित्तीय स्वतंत्रता की गारंटी नहीं देती।",
+      "readerControls": "पाठक दृश्य",
+      "readerFontSize": "अक्षर का आकार",
+      "readerSpacing": "पंक्ति दूरी",
+      "sizeSmall": "छोटा",
+      "sizeStandard": "मानक",
+      "sizeLarge": "बड़ा",
+      "sizeExtraLarge": "अति बड़ा",
+      "spacingSnug": "सघन",
+      "spacingBook": "पुस्तक",
+      "spacingAiry": "खुला",
+      "hwTitle": "सेहत बनाने वाला पैसा",
+      "hwIntro": "रोज़ की अच्छी सेहत की आदतें शरीर को बचाती हैं और मेडिकल कर्ज़ से सुरक्षा देती हैं। कोई व्यावहारिक बदलाव चुनें और सेहत तथा बचत दोनों का असर देखें।",
+      "hwPresetLabel": "सेहत और बचत की आदत चुनें",
+      "hwCustomDaily": "रोज़ की बचत राशि (₹)",
+      "hwYearsLabel": "अवधि (वर्ष)",
+      "hwReturnLabel": "अनुमानित वार्षिक दर",
+      "hwReturnZero": "0% (बिना ब्याज नकद बचत)",
+      "hwReturnSafe": "6% (बैंक आरडी / सुरक्षित जमा)",
+      "hwReturnBalanced": "10% (दीर्घकालिक संतुलित उदाहरण)",
+      "hwHealthGain": "सेहत का लाभ",
+      "hwYearlySaved": "सालाना बचत",
+      "hwProjected": "अनुमानित कुल राशि",
+      "hwContributed": "कुल जमा मूलधन",
+      "hwCopyGoal": "लक्ष्य कार्ड कॉपी करें",
+      "hwCopied": "लक्ष्य कॉपी हो गया — परिवार या मित्रों से साझा करें।",
+      "hwShareWhatsApp": "WhatsApp पर साझा करें",
+      "hwInvalid": "₹5 से ₹50,000 के बीच वैध दैनिक राशि दर्ज करें।",
+      "hwDisclaimer": "यह केवल शैक्षणिक चक्रवृद्धि उदाहरण है, निवेश सलाह या गारंटीकृत रिटर्न नहीं।",
+      "hwChecklistTitle": "चिकित्सा और रोकथाम तैयारी सूची",
+      "hwChecklistProgress": "पूर्ण",
+      "hwChecks": [
+        "रोज़मर्रा के खर्च से अलग एक तरल मेडिकल आपात निधि रखें",
+        "परिवार का स्वास्थ्य बीमा (नियोक्ता, आयुष्मान भारत या मेडिक्लेम) जांचें",
+        "सालाना जांच (बीपी, शुगर, दांत और आंख) तय करें",
+        "रोज़ 20 मिनट पैदल चलने और 7 घंटे नींद का समय रखें"
+      ],
+      "sessionsNav": "शॉर्ट्स व लाइव",
+      "sessionsTitle": "शॉर्ट्स, लाइव सत्र और सहयोग",
+      "sessionsIntro": "पैसों और सेहत पर 60 सेकंड के आसान पाठ, आगामी लाइव कार्यशालाएं और HealthyMoney के साथ जुड़ने के पारदर्शी तरीके।",
+      "shortsHeading": "60-सेकंड शॉर्ट्स और स्क्रिप्ट",
+      "shortsIntro": "विद्यार्थियों, नौकरीपेशा लोगों और परिवारों के लिए छोटे व्यावहारिक पाठ। वीडियो अपलोड होने तक 60-सेकंड ऑडियो स्क्रिप्ट सुनें।",
+      "shortsAll": "सभी विषय",
+      "shortsMoney": "पैसे की आदतें",
+      "shortsHealth": "सेहत और आहार",
+      "shortsSafety": "धोखाधड़ी व कर्ज़ सुरक्षा",
+      "shortsListen": "सुनें (60s)",
+      "shortsScript": "60s स्क्रिप्ट पढ़ें",
+      "shortsWatch": "वीडियो देखें",
+      "shortsPlanned": "वीडियो रिकॉर्डिंग शीघ्र — स्क्रिप्ट और ऑडियो तैयार",
+      "liveHeading": "लाइव सत्र और कार्यशालाएं",
+      "liveIntro": "घरेलू बजट, रोकथाम स्वास्थ्य और डिजिटल सुरक्षा पर प्रश्न-उत्तर सत्र और सामुदायिक क्लिनिक।",
+      "liveFree": "निःशुल्क सामुदायिक सत्र",
+      "livePaid": "सशुल्क कार्यशाला सीट",
+      "liveBookBtn": "सीट आरक्षित / अनुरोध करें",
+      "liveBookedNote": "सत्र सीट अनुरोध के लिए ईमेल ड्राफ्ट खुल गया है।",
+      "supportHeading": "HealthyMoney को सहयोग और साझेदारी",
+      "supportIntro": "HealthyMoney अंग्रेजी, हिंदी और कन्नड़ में बुनियादी शिक्षा निःशुल्क रखता है। स्वैच्छिक पाठक सहयोग, लाइव कार्यशालाओं और पारदर्शी संस्थागत साझेदारी से मंच चलता है।",
+      "supportSelect": "सहयोग या साझेदारी का विकल्प चुनें",
+      "supportAction": "सहयोग / कार्यशाला अनुरोध भेजें",
+      "supportConfirmed": "Gmail में अनुरोध ड्राफ्ट खुल गया है। विवरण जांचकर भेजें।",
+      "partnerDisclosure": "पारदर्शिता व SEBI अनुपालन: प्रायोजित कार्यशालाएं और पुस्तक लिंक स्पष्ट रूप से चिह्नित रहते हैं। शेयर टिप्स या पक्के रिटर्न का कोई प्रचार नहीं किया जाता।",
+      "shareSiteTitle": "HealthyMoney को अधिक परिवारों तक पहुंचाएं",
+      "shareSiteDesc": "यह निःशुल्क बहुभाषी वित्तीय और स्वास्थ्य टूलकिट परिवार, छात्रों या मोहल्ले के समूहों के साथ साझा करें।",
+      "shareSiteBtn": "साइट लिंक कॉपी करें",
+      "shareSiteCopied": "लिंक क्लिपबोर्ड पर कॉपी हो गया।",
+      "newsPageTitle": "समाचार — पढ़ें और रेडियो",
+      "newsModeBoth": "पढ़ें और रेडियो दोनों",
+      "newsModeRead": "केवल पढ़ें",
+      "newsModeRadio": "केवल रेडियो",
+      "newsModeHint": "शांत पढ़ने के लिए 'केवल पढ़ें', सुनने के लिए 'केवल रेडियो', या दोनों अनुभाग चुनें।",
+      "radioLessonsTitle": "आवश्यकतानुसार ऑडियो पाठ"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -662,7 +804,7 @@
       "ideaSubject": "HealthyMoney — ಸಮುದಾಯದ ಆಲೋಚನೆ",
       "gmailOpened": "Gmail ಸಂದೇಶ ರಚನೆ ತೆರೆದಿದೆ. ಪರಿಶೀಲಿಸಿ Send ಒತ್ತಿರಿ.",
       "continueAreas": "ಸ್ಥಳೀಯ ವಲಯಗಳನ್ನು ನೋಡಲು ಮುಂದುವರಿಯಿರಿ",
-      "navNews": "ಸುದ್ದಿ ಓದು",
+      "navNews": "ಸುದ್ದಿ",
       "health": "ಆರೋಗ್ಯ ವಿಶ್ಲೇಷಕ",
       "moneyResources": "ಹಣಕಾಸು ಕಲಿಕಾ ಸಂಪನ್ಮೂಲಗಳು",
       "moneyResourcesIntro": "ಇತ್ತೀಚಿನ ಪರಿಶೀಲನಾ ದಿನಾಂಕದಂತೆ ಕ್ರಮಗೊಳಿಸಿದ ಅಧಿಕೃತ ಹಣಕಾಸು ಶಿಕ್ಷಣ ಮೂಲಗಳು.",
@@ -727,7 +869,78 @@
       "bookIntermediate": "ಸ್ವಲ್ಪ ಹೂಡಿಕೆ ಅನುಭವ",
       "bookIndia": "ಭಾರತಕ್ಕೆ ಹೊಂದುವದು",
       "bookGlobal": "ಜಾಗತಿಕ ತತ್ವಗಳು; ಸ್ಥಳೀಯವಾಗಿ ಹೊಂದಿಸಿ",
-      "bookDisclaimer": "ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಮಾತ್ರ; ವೈಯಕ್ತಿಕ ಹಣಕಾಸು ಸಲಹೆಯಲ್ಲ. ತೆರಿಗೆ, ನಿವೃತ್ತಿ, ವಿಮೆ ಮತ್ತು ಹೂಡಿಕೆ ಉದಾಹರಣೆಗಳು ದೇಶದಿಂದ ದೇಶಕ್ಕೆ ಬದಲಾಗಬಹುದು. ಭಾರತದ ಓದುಗರು ಅಧಿಕೃತ ಮೂಲಗಳು ಅಥವಾ SEBI-ನೋಂದಾಯಿತ ಸಲಹೆಗಾರರಿಂದ ನಿಯಮಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು. ಯಾವುದೇ ಪುಸ್ತಕವೂ ಆರ್ಥಿಕ ಸ್ವಾತಂತ್ರ್ಯ ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ."
+      "bookDisclaimer": "ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಮಾತ್ರ; ವೈಯಕ್ತಿಕ ಹಣಕಾಸು ಸಲಹೆಯಲ್ಲ. ತೆರಿಗೆ, ನಿವೃತ್ತಿ, ವಿಮೆ ಮತ್ತು ಹೂಡಿಕೆ ಉದಾಹರಣೆಗಳು ದೇಶದಿಂದ ದೇಶಕ್ಕೆ ಬದಲಾಗಬಹುದು. ಭಾರತದ ಓದುಗರು ಅಧಿಕೃತ ಮೂಲಗಳು ಅಥವಾ SEBI-ನೋಂದಾಯಿತ ಸಲಹೆಗಾರರಿಂದ ನಿಯಮಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು. ಯಾವುದೇ ಪುಸ್ತಕವೂ ಆರ್ಥಿಕ ಸ್ವಾತಂತ್ರ್ಯ ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ.",
+      "readerControls": "ಓದುಗರ ನೋಟ",
+      "readerFontSize": "ಅಕ್ಷರದ ಗಾತ್ರ",
+      "readerSpacing": "ಸಾಲು ಅಂತರ",
+      "sizeSmall": "ಚಿಕ್ಕದು",
+      "sizeStandard": "ಸಾಮಾನ್ಯ",
+      "sizeLarge": "ದೊಡ್ಡದು",
+      "sizeExtraLarge": "ಅತಿ ದೊಡ್ಡ",
+      "spacingSnug": "ಹತ್ತಿರ",
+      "spacingBook": "ಪುಸ್ತಕ",
+      "spacingAiry": "ವಿಶಾಲ",
+      "hwTitle": "ಆರೋಗ್ಯವನ್ನು ಕಟ್ಟುವ ಹಣ",
+      "hwIntro": "ಪ್ರತಿದಿನದ ಉತ್ತಮ ಆರೋಗ್ಯ ಅಭ್ಯಾಸಗಳು ದೇಹವನ್ನು ಕಾಪಾಡಿ ಆಸ್ಪತ್ರೆ ಸಾಲದಿಂದ ರಕ್ಷಿಸುತ್ತವೆ. ಒಂದು ಬದಲಾವಣೆಯನ್ನು ಆರಿಸಿ ಆರೋಗ್ಯ ಮತ್ತು ಉಳಿತಾಯದ ಲಾಭವನ್ನು ನೋಡಿ.",
+      "hwPresetLabel": "ಆರೋಗ್ಯ-ಸಂಪತ್ತು ಅಭ್ಯಾಸವನ್ನು ಆರಿಸಿ",
+      "hwCustomDaily": "ದಿನಕ್ಕೆ ಉಳಿಯುವ ಮೊತ್ತ (₹)",
+      "hwYearsLabel": "ಅವಧಿ (ವರ್ಷಗಳು)",
+      "hwReturnLabel": "ಅಂದಾಜು ವಾರ್ಷಿಕ ದರ",
+      "hwReturnZero": "0% (ಬಡ್ಡಿರಹಿತ ನಗದು ಉಳಿತಾಯ)",
+      "hwReturnSafe": "6% (ಬ್ಯಾಂಕ್ ಆರ್‌ಡಿ / ಸುರಕ್ಷಿತ ಠೇವಣಿ)",
+      "hwReturnBalanced": "10% (ದೀರ್ಘಕಾಲೀನ ಸಮತೋಲಿತ ಉದಾಹರಣೆ)",
+      "hwHealthGain": "ಆರೋಗ್ಯ ಲಾಭ",
+      "hwYearlySaved": "ವಾರ್ಷಿಕ ಉಳಿತಾಯ",
+      "hwProjected": "ಅಂದಾಜು ಒಟ್ಟು ಮೊತ್ತ",
+      "hwContributed": "ಒಟ್ಟು ಉಳಿಸಿದ ಅಸಲು",
+      "hwCopyGoal": "ಗುರಿ ಕಾರ್ಡ್ ನಕಲಿಸಿ",
+      "hwCopied": "ಗುರಿ ನಕಲಿಸಲಾಗಿದೆ — ಕುಟುಂಬ ಅಥವಾ ಸ್ನೇಹಿತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.",
+      "hwShareWhatsApp": "WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ",
+      "hwInvalid": "₹5 ರಿಂದ ₹50,000 ಒಳಗಿನ ದೈನಂದಿನ ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.",
+      "hwDisclaimer": "ಇದು ಕೇವಲ ಶೈಕ್ಷಣಿಕ ಚಕ್ರಬಡ್ಡಿ ಉದಾಹರಣೆ, ಖಚಿತ ಲಾಭ ಅಥವಾ ಹೂಡಿಕೆ ಸಲಹೆಯಲ್ಲ.",
+      "hwChecklistTitle": "ವೈದ್ಯಕೀಯ ಮತ್ತು ತಡೆಗಟ್ಟುವ ಸಿದ್ಧತಾ ಪಟ್ಟಿ",
+      "hwChecklistProgress": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+      "hwChecks": [
+        "ದೈನಂದಿನ ಖರ್ಚಿನಿಂದ ಪ್ರತ್ಯೇಕವಾದ ತುರ್ತು ವೈದ್ಯಕೀಯ ನಿಧಿ ಇರಿಸಿ",
+        "ಕುಟುಂಬ ಆರೋಗ್ಯ ವಿಮೆ (ಉದ್ಯೋಗದಾತ, ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಅಥವಾ ಮೆಡಿಕ್ಲೇಮ್) ಪರಿಶೀಲಿಸಿ",
+        "ವಾರ್ಷಿಕ ಆರೋಗ್ಯ ತಪಾಸಣೆ (ಬಿಪಿ, ಸಕ್ಕರೆ, ದಂತ ಮತ್ತು ಕಣ್ಣು) ನಿಗದಿಪಡಿಸಿ",
+        "ದಿನಕ್ಕೆ 20 ನಿಮಿಷ ನಡಿಗೆ ಮತ್ತು 7 ಗಂಟೆ ನಿದ್ರೆಗೆ ಸಮಯ ಮೀಸಲಿಡಿ"
+      ],
+      "sessionsNav": "ಶಾರ್ಟ್ಸ್ ಮತ್ತು ಲೈವ್",
+      "sessionsTitle": "ಶಾರ್ಟ್ಸ್, ಲೈವ್ ಸೆಷನ್‌ಗಳು ಮತ್ತು ಬೆಂಬಲ",
+      "sessionsIntro": "ಹಣ ಮತ್ತು ಆರೋಗ್ಯದ ಕುರಿತು 60 ಸೆಕೆಂಡ್ ಪಾಠಗಳು, ಮುಂಬರುವ ಲೈವ್ ಕಾರ್ಯಾಗಾರಗಳು ಮತ್ತು HealthyMoney ಬೆಂಬಲಿಸುವ ಪಾರದರ್ಶಕ ಮಾರ್ಗಗಳು.",
+      "shortsHeading": "60-ಸೆಕೆಂಡ್ ಶಾರ್ಟ್ಸ್ ಮತ್ತು ಸ್ಕ್ರಿಪ್ಟ್",
+      "shortsIntro": "ವಿದ್ಯಾರ್ಥಿಗಳು, ಉದ್ಯೋಗಿಗಳು ಮತ್ತು ಕುಟುಂಬಗಳಿಗೆ ಸಣ್ಣ ಪ್ರಾಯೋಗಿಕ ಪಾಠಗಳು. ವೀಡಿಯೊ ಸೇರುವವರೆಗೆ 60-ಸೆಕೆಂಡ್ ಆಡಿಯೊ ಸ್ಕ್ರಿಪ್ಟ್ ಆಲಿಸಿ.",
+      "shortsAll": "ಎಲ್ಲಾ ವಿಷಯಗಳು",
+      "shortsMoney": "ಹಣದ ಅಭ್ಯಾಸಗಳು",
+      "shortsHealth": "ಆರೋಗ್ಯ ಮತ್ತು ಆಹಾರ",
+      "shortsSafety": "ವಂಚನೆ ಮತ್ತು ಸಾಲ ರಕ್ಷಣೆ",
+      "shortsListen": "ಕೇಳಿ (60s)",
+      "shortsScript": "60s ಸ್ಕ್ರಿಪ್ಟ್ ಓದಿ",
+      "shortsWatch": "ವೀಡಿಯೊ ನೋಡಿ",
+      "shortsPlanned": "ವೀಡಿಯೊ ಶೀಘ್ರದಲ್ಲೇ — ಸ್ಕ್ರಿಪ್ಟ್ ಮತ್ತು ಆಡಿಯೊ ಸಿದ್ಧ",
+      "liveHeading": "ಲೈವ್ ಸೆಷನ್‌ಗಳು ಮತ್ತು ಕಾರ್ಯಾಗಾರಗಳು",
+      "liveIntro": "ಕುಟುಂಬ ಬಜೆಟ್, ತಡೆಗಟ್ಟುವ ಆರೋಗ್ಯ ಮತ್ತು ಡಿಜಿಟಲ್ ಸುರಕ್ಷತೆ ಕುರಿತು ಪ್ರಶ್ನೋತ್ತರ ಸೆಷನ್‌ಗಳು.",
+      "liveFree": "ಉಚಿತ ಸಮುದಾಯ ಸೆಷನ್",
+      "livePaid": "ಪಾವತಿಸಿದ ಕಾರ್ಯಾಗಾರ ಸೀಟ್",
+      "liveBookBtn": "ಸೀಟ್ ಕಾಯ್ದಿರಿಸಿ / ವಿನಂತಿಸಿ",
+      "liveBookedNote": "ಕಾರ್ಯಾಗಾರ ಸೀಟ್ ವಿನಂತಿಗಾಗಿ ಇಮೇಲ್ ಡ್ರಾಫ್ಟ್ ತೆರೆಯಲಾಗಿದೆ.",
+      "supportHeading": "HealthyMoney ಬೆಂಬಲ ಮತ್ತು ಪಾಲುದಾರಿಕೆ",
+      "supportIntro": "HealthyMoney ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ಮೂಲ ಶಿಕ್ಷಣವನ್ನು ಉಚಿತವಾಗಿಡುತ್ತದೆ. ಐಚ್ಛಿಕ ಓದುಗರ ಬೆಂಬಲ, ಲೈವ್ ಕಾರ್ಯಾಗಾರಗಳು ಮತ್ತು ಪಾರದರ್ಶಕ ಸಂಸ್ಥೆಗಳ ಸಹಯೋಗದಿಂದ ನಡೆಯುತ್ತದೆ.",
+      "supportSelect": "ಬೆಂಬಲ ಅಥವಾ ಪಾಲುದಾರಿಕೆಯ ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ",
+      "supportAction": "ಬೆಂಬಲ / ಕಾರ್ಯಾಗಾರ ವಿನಂತಿ ಕಳುಹಿಸಿ",
+      "supportConfirmed": "Gmail ನಲ್ಲಿ ವಿನಂತಿ ಡ್ರಾಫ್ಟ್ ತೆರೆಯಲಾಗಿದೆ. ಪರಿಶೀಲಿಸಿ ಕಳುಹಿಸಿ.",
+      "partnerDisclosure": "ಪಾರದರ್ಶಕತೆ ಮತ್ತು SEBI ನಿಯಮ: ಪ್ರಾಯೋಜಿತ ಕಾರ್ಯಾಗಾರಗಳು ಮತ್ತು ಪುಸ್ತಕ ಕೊಂಡಿಗಳು ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಲ್ಪಡುತ್ತವೆ. ಷೇರು ಸಲಹೆ ಅಥವಾ ಖಚಿತ ಆದಾಯದ ಪ್ರಚಾರವಿಲ್ಲ.",
+      "shareSiteTitle": "HealthyMoney ಅನ್ನು ಹೆಚ್ಚು ಕುಟುಂಬಗಳಿಗೆ ತಲುಪಿಸಿ",
+      "shareSiteDesc": "ಈ ಉಚಿತ ಬಹುಭಾಷಾ ಹಣ ಮತ್ತು ಆರೋಗ್ಯ ಟೂಲ್‌ಕಿಟ್ ಅನ್ನು ಕುಟುಂಬ, ವಿದ್ಯಾರ್ಥಿಗಳು ಅಥವಾ ನೆರೆಹೊರೆಯವರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.",
+      "shareSiteBtn": "ಸೈಟ್ ಲಿಂಕ್ ನಕಲಿಸಿ",
+      "shareSiteCopied": "ಲಿಂಕ್ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ.",
+      "newsPageTitle": "ಸುದ್ದಿ — ಓದಿ ಮತ್ತು ರೇಡಿಯೋ",
+      "newsModeBoth": "ಓದು ಮತ್ತು ರೇಡಿಯೋ ಎರಡೂ",
+      "newsModeRead": "ಓದು ಮಾತ್ರ",
+      "newsModeRadio": "ರೇಡಿಯೋ ಮಾತ್ರ",
+      "newsModeHint": "ಶಾಂತವಾಗಿ ಓದಲು 'ಓದು ಮಾತ್ರ', ಕೇಳಲು 'ರೇಡಿಯೋ ಮಾತ್ರ', ಅಥವಾ ಎರಡನ್ನೂ ಆಯ್ಕೆಮಾಡಿ.",
+      "radioLessonsTitle": "ಹಂತವಾರು ಆಡಿಯೋ ಪಾಠಗಳು"
     }
   },
   "articles": [
@@ -1573,6 +1786,317 @@
       },
       "sourceName": "Wrenne Financial Planning — CFP® planner",
       "sourceUrl": "https://info.wrennefinancial.com/wfp-blog/tis-the-season-for-some-wfp-book-and-podcast-recommendations"
+    }
+  ],
+  "habitSwaps": [
+    {
+      "id": "home_tiffin",
+      "dailyRupees": 120,
+      "title": {
+        "en": "Home-cooked tiffin instead of frequent delivery meals",
+        "hi": "बार-बार बाहर से मंगाने के बजाय घर का टिफ़िन",
+        "kn": "ಪದೇ ಪದೇ ಆನ್‌ಲೈನ್ ಆಹಾರದ ಬದಲು ಮನೆಯ ಟಿಫಿನ್"
+      },
+      "healthBenefit": {
+        "en": "Less excess sodium, cooking oil and refined sugar; steadier afternoon energy.",
+        "hi": "कम नमक, तेल और रिफाइंड शुगर; दिन भर बेहतर ऊर्जा।",
+        "kn": "ಕಡಿಮೆ ಉಪ್ಪು, ಎಣ್ಣೆ ಮತ್ತು ಸಕ್ಕರೆ; ದಿನವಿಡೀ ಉತ್ತಮ ಶಕ್ತಿ."
+      }
+    },
+    {
+      "id": "walk_commute",
+      "dailyRupees": 50,
+      "title": {
+        "en": "20-minute brisk walk instead of short auto/cab rides",
+        "hi": "छोटी ऑटो/कैब सवारी के बजाय 20 मिनट तेज़ चलना",
+        "kn": "ಸಣ್ಣ ಆಟೋ/ಕ್ಯಾಬ್ ಪ್ರಯಾಣದ ಬದಲು 20 ನಿಮಿಷ ವೇಗದ ನಡಿಗೆ"
+      },
+      "healthBenefit": {
+        "en": "Adds ~2,500 daily steps for heart health, blood-sugar control and stress relief.",
+        "hi": "दिल की सेहत, ब्लड शुगर नियंत्रण और तनाव कम करने के लिए रोज़ ~2,500 कदम।",
+        "kn": "ಹೃದಯ ಆರೋಗ್ಯ, ರಕ್ತದ ಸಕ್ಕರೆ ನಿಯಂತ್ರಣ ಮತ್ತು ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡಲು ದಿನಕ್ಕೆ ~2,500 ಹೆಜ್ಜೆ."
+      }
+    },
+    {
+      "id": "skip_sugary",
+      "dailyRupees": 40,
+      "title": {
+        "en": "Water or plain buttermilk instead of packaged sweet drinks",
+        "hi": "मीठे पैकेज्ड पेय के बजाय पानी या सादा छाछ",
+        "kn": "ಸಿಹಿ ಪ್ಯಾಕೇಜ್ ಪಾನೀಯದ ಬದಲು ನೀರು ಅಥವಾ ಮಜ್ಜಿಗೆ"
+      },
+      "healthBenefit": {
+        "en": "Cuts empty liquid calories and lowers long-term diabetes and dental risk.",
+        "hi": "अतिरिक्त कैलोरी घटती है और डायबिटीज व दांतों की समस्या का जोखिम कम होता है।",
+        "kn": "ಹೆಚ್ಚುವರಿ ಕ್ಯಾಲೋರಿ ಕಡಿಮೆಯಾಗಿ ಮಧುಮೇಹ ಮತ್ತು ಹಲ್ಲಿನ ಸಮಸ್ಯೆ ಅಪಾಯ ತಗ್ಗುತ್ತದೆ."
+      }
+    },
+    {
+      "id": "quit_tobacco",
+      "dailyRupees": 80,
+      "title": {
+        "en": "Tobacco-free day (skipping cigarettes, paan masala or gutkha)",
+        "hi": "तंबाकू-मुक्त दिन (सिगरेट, पान मसाला या गुटखा छोड़ना)",
+        "kn": "ತಂಬಾಕು-ಮುಕ್ತ ದಿನ (ಸಿಗರೇಟ್, ಪಾನ್ ಮಸಾಲಾ ಅಥವಾ ಗುಟ್ಕಾ ಬಿಡುವುದು)"
+      },
+      "healthBenefit": {
+        "en": "Dramatically lowers oral cancer, lung and heart risk and future hospital bills.",
+        "hi": "कैंसर, फेफड़ों और दिल के रोग तथा भविष्य के बड़े अस्पताल खर्च का जोखिम घटाता है।",
+        "kn": "ಕ್ಯಾನ್ಸರ್, ಶ್ವಾಸಕೋಶ, ಹೃದಯ ರೋಗ ಮತ್ತು ಭವಿಷ್ಯದ ಆಸ್ಪತ್ರೆ ವೆಚ್ಚವನ್ನು ಭಾರೀ ಪ್ರಮಾಣದಲ್ಲಿ ಕಡಿಮೆ ಮಾಡುತ್ತದೆ."
+      }
+    },
+    {
+      "id": "preventive_check",
+      "dailyRupees": 25,
+      "title": {
+        "en": "Daily ₹25 preventive health jar (annual checkup & dental care)",
+        "hi": "रोज़ ₹25 रोकथाम स्वास्थ्य गुल्लक (सालाना जांच व देखभाल)",
+        "kn": "ದಿನಕ್ಕೆ ₹25 ತಡೆಗಟ್ಟುವ ಆರೋಗ್ಯ ನಿಧಿ (ವಾರ್ಷಿಕ ತಪಾಸಣೆಗೆ)"
+      },
+      "healthBenefit": {
+        "en": "Funds annual BP, glucose and dental checks early before emergencies strike.",
+        "hi": "आपात स्थिति आने से पहले बीपी, शुगर और दांतों की नियमित जांच का खर्च पूरा करता है।",
+        "kn": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ ಬರುವ ಮೊದಲೇ ವಾರ್ಷಿಕ ಬಿಪಿ, ಸಕ್ಕರೆ ಮತ್ತು ದಂತ ತಪಾಸಣೆಗೆ ನೆರವಾಗುತ್ತದೆ."
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short-1",
+      "topic": "money",
+      "duration": "60s",
+      "videoUrl": "",
+      "title": {
+        "en": "The 10-Second UPI Pause Rule",
+        "hi": "10-सेकंड UPI पॉज़ नियम",
+        "kn": "10-ಸೆಕೆಂಡ್ UPI ವಿರಾಮ ನಿಯಮ"
+      },
+      "hook": {
+        "en": "Before scanning any QR for an impulse snack or deal, pause 10 seconds and divide the price by your hourly wage.",
+        "hi": "किसी भी बिना सोचे खर्च पर QR स्कैन करने से पहले 10 सेकंड रुकें और कीमत की तुलना अपनी एक घंटे की कमाई से करें।",
+        "kn": "ಆತುರದ ಖರೀದಿಗೆ QR ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಮೊದಲು 10 ಸೆಕೆಂಡ್ ನಿಂತು, ಬೆಲೆಯನ್ನು ನಿಮ್ಮ ಗಂಟೆಯ ಆದಾಯದೊಂದಿಗೆ ಹೋಲಿಸಿ."
+      },
+      "script": {
+        "en": "Digital payments remove the friction of counting cash. Next time you open a payment app for an unplanned buy, wait ten seconds. Ask: Would I work two hours for this item, or put it toward my emergency buffer? Saving just ₹100 twice a week adds ₹10,400 a year.",
+        "hi": "डिजिटल भुगतान में नकद गिनने का अहसास नहीं होता। अगली बार बिना योजना के खरीदारी से पहले 10 सेकंड रुकें। पूछें: क्या मैं इसके लिए दो घंटे मेहनत करूँगा, या इसे आपात निधि में रखूँ? हफ्ते में दो बार ₹100 बचाने से साल में ₹10,400 जुड़ते हैं।",
+        "kn": "ಡಿಜಿಟಲ್ ಪಾವತಿಯಲ್ಲಿ ನಗದು ಎಣಿಸುವ ಅನುಭವವಿರುವುದಿಲ್ಲ. ಮುಂದಿನ ಬಾರಿ ಅನಗತ್ಯ ಖರೀದಿ ಮಾಡುವ ಮೊದಲು ಹತ್ತು ಸೆಕೆಂಡ್ ನಿಲ್ಲಿ. ಇದಕ್ಕೆ ನಾನು ಎರಡು ಗಂಟೆ ದುಡಿಯಬೇಕೇ ಎಂದು ಕೇಳಿಕೊಳ್ಳಿ. ವಾರಕ್ಕೆ ಎರಡು ಬಾರಿ ₹100 ಉಳಿಸಿದರೆ ವರ್ಷಕ್ಕೆ ₹10,400 ಉಳಿಯುತ್ತದೆ."
+      },
+      "takeaway": {
+        "en": "Wait 10 seconds before tapping Pay on non-essential orders.",
+        "hi": "गैर-जरूरी ऑर्डर पर पेमेंट दबाने से पहले 10 सेकंड रुकें।",
+        "kn": "ಅನಗತ್ಯ ಆರ್ಡರ್‌ಗಳಿಗೆ ಪಾವತಿಸುವ ಮೊದಲು 10 ಸೆಕೆಂಡ್ ಯೋಚಿಸಿ."
+      }
+    },
+    {
+      "id": "short-2",
+      "topic": "health",
+      "duration": "60s",
+      "videoUrl": "",
+      "title": {
+        "en": "Why Walking Saves More Than Gym Fees",
+        "hi": "पैदल चलना जिम फीस से ज़्यादा क्यों बचाता है",
+        "kn": "ಜಿಮ್ ಶುಲ್ಕಕ್ಕಿಂತ ನಡಿಗೆ ಏಕೆ ಹೆಚ್ಚು ಉಳಿಸುತ್ತದೆ"
+      },
+      "hook": {
+        "en": "A ₹0 daily 25-minute walk protects insulin sensitivity, blood pressure and your household budget.",
+        "hi": "₹0 खर्च में रोज़ 25 मिनट की सैर ब्लड शुगर, बीपी और घर के बजट तीनों की रक्षा करती है।",
+        "kn": "₹0 ವೆಚ್ಚದಲ್ಲಿ ದಿನಕ್ಕೆ 25 ನಿಮಿಷ ನಡಿಗೆ ರಕ್ತದ ಸಕ್ಕರೆ, ಬಿಪಿ ಮತ್ತು ಮನೆಯ ಬಜೆಟ್ ಅನ್ನು ಕಾಪಾಡುತ್ತದೆ."
+      },
+      "script": {
+        "en": "Many people pay for annual memberships they stop using by February. Start with a free 25-minute brisk walk after dinner or during short errands. Regular walking reduces metabolic risk and keeps your healthcare buffer intact without monthly fees.",
+        "hi": "कई लोग साल भर की जिम सदस्यता लेकर फरवरी तक जाना छोड़ देते हैं। रात के खाने के बाद या छोटे कामों के लिए 25 मिनट तेज़ चलने से शुरुआत करें। नियमित सैर बिना मासिक शुल्क के सेहत और मेडिकल बचत दोनों बचाती है।",
+        "kn": "ಬಹಳಷ್ಟು ಜನರು ವಾರ್ಷಿಕ ಜಿಮ್ ಸದಸ್ಯತ್ವ ಪಡೆದು ಬೇಗನೆ ಬಿಟ್ಟುಬಿಡುತ್ತಾರೆ. ಊಟದ ನಂತರ ಅಥವಾ ಹತ್ತಿರದ ಕೆಲಸಗಳಿಗೆ 25 ನಿಮಿಷ ವೇಗವಾಗಿ ನಡೆಯಲು ಆರಂಭಿಸಿ. ನಿಯಮಿತ ನಡಿಗೆ ಮಾಸಿಕ ಶುಲ್ಕವಿಲ್ಲದೆ ಆರೋಗ್ಯ ಮತ್ತು ಹಣವನ್ನು ಉಳಿಸುತ್ತದೆ."
+      },
+      "takeaway": {
+        "en": "Build a 30-day walking streak before spending on equipment.",
+        "hi": "उपकरण खरीदने से पहले 30 दिन नियमित चलने की आदत बनाएं।",
+        "kn": "ಸಲಕರಣೆ ಕೊಳ್ಳುವ ಮೊದಲು 30 ದಿನ ನಿಯಮಿತ ನಡಿಗೆಯ ಅಭ್ಯಾಸ ಬೆಳೆಸಿ."
+      }
+    },
+    {
+      "id": "short-3",
+      "topic": "safety",
+      "duration": "60s",
+      "videoUrl": "",
+      "title": {
+        "en": "3 Red Flags of Fake Loan & Tip Groups",
+        "hi": "फर्जी लोन और टिप समूहों के 3 खतरे",
+        "kn": "ನಕಲಿ ಸಾಲ ಮತ್ತು ಟಿಪ್ ಗುಂಪುಗಳ 3 ಎಚ್ಚರಿಕೆ ಚಿಹ್ನೆಗಳು"
+      },
+      "hook": {
+        "en": "Guaranteed double returns, upfront processing fees and APK links are never legitimate finance.",
+        "hi": "पक्का दोगुना रिटर्न, पहले प्रोसेसिंग फीस और APK फाइल लिंक कभी वैध वित्तीय सेवा नहीं होते।",
+        "kn": "ಖಚಿತ ದುಪ್ಪಟ್ಟು ಲಾಭ, ಮುಂಗಡ ಶುಲ್ಕ ಮತ್ತು APK ಲಿಂಕ್‌ಗಳು ಎಂದಿಗೂ ನಿಜವಾದ ಹಣಕಾಸು ಸೇವೆಯಲ್ಲ."
+      },
+      "script": {
+        "en": "If a group promises daily guaranteed profits, pressures you to send money right now, or asks you to install an app outside official stores, exit immediately. Verify any lender on RBI Sachet and report cyber fraud at 1930 or cybercrime.gov.in.",
+        "hi": "यदि कोई समूह रोज़ पक्के मुनाफे का वादा करे, तुरंत पैसे भेजने का दबाव डाले या बाहर से ऐप डाउनलोड करने को कहे, तो तुरंत बाहर निकलें। किसी भी ऋणदाता को RBI Sachet पर जांचें और साइबर धोखाधड़ी 1930 या cybercrime.gov.in पर दर्ज करें।",
+        "kn": "ಯಾವುದೇ ಗುಂಪು ಪ್ರತಿದಿನ ಖಚಿತ ಲಾಭ ಭರವಸೆ ನೀಡಿದರೆ, ತಕ್ಷಣ ಹಣ ಕಳುಹಿಸಲು ಒತ್ತಾಯಿಸಿದರೆ ಅಥವಾ ಹೊರಗಿನಿಂದ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಕೇಳಿದರೆ ತಕ್ಷಣ ಹೊರಬನ್ನಿ. RBI Sachet ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ವಂಚನೆಯನ್ನು 1930 ರಲ್ಲಿ ವರದಿ ಮಾಡಿ."
+      },
+      "takeaway": {
+        "en": "Save India's cyber helpline 1930 and verify lenders via RBI Sachet.",
+        "hi": "हेल्पलाइन 1930 सेव करें और RBI Sachet पर जांचें।",
+        "kn": "ಸೈಬರ್ ಸಹಾಯವಾಣಿ 1930 ಸೇವ್ ಮಾಡಿ ಮತ್ತು RBI Sachet ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+      }
+    },
+    {
+      "id": "short-4",
+      "topic": "money",
+      "duration": "60s",
+      "videoUrl": "",
+      "title": {
+        "en": "The 3-Jar Household Medical Shield",
+        "hi": "3-डिब्बा घरेलू मेडिकल सुरक्षा नियम",
+        "kn": "3-ಪಾತ್ರೆ ಕುಟುಂಬ ವೈದ್ಯಕೀಯ ರಕ್ಷಣೆ"
+      },
+      "hook": {
+        "en": "Separate daily spending, sudden clinic visits and long-term goals so one fever never forces high-interest debt.",
+        "hi": "रोज़ के खर्च, अचानक डॉक्टर विज़िट और लंबी बचत को अलग रखें ताकि एक बीमारी महंगे कर्ज़ की वजह न बने।",
+        "kn": "ದೈನಂದಿನ ಖರ್ಚು, ದಿಢೀರ್ ಆಸ್ಪತ್ರೆ ಭೇಟಿ ಮತ್ತು ದೀರ್ಘಕಾಲೀನ ಉಳಿತಾಯವನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ, ಒಂದು ಅನಾರೋಗ್ಯ ಸಾಲಕ್ಕೆ ದಾರಿಯಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ."
+      },
+      "script": {
+        "en": "Most household debt starts with an unplanned hospital bill. Keep three clear buckets: monthly bills, a dedicated liquid medical reserve for tests and medicines, and long-term savings. Even ₹500 a month into your medical jar builds breathing room.",
+        "hi": "ज़्यादातर घरेलू कर्ज़ अचानक अस्पताल के बिल से शुरू होते हैं। तीन स्पष्ट हिस्से रखें: मासिक बिल, जांच व दवाइयों के लिए तरल मेडिकल फंड, और दीर्घकालिक बचत। महीने में ₹500 भी बड़ी राहत देता है।",
+        "kn": "ಹೆಚ್ಚಿನ ಕುಟುಂಬ ಸಾಲಗಳು ಅನಿರೀಕ್ಷಿತ ಆಸ್ಪತ್ರೆ ಬಿಲ್‌ಗಳಿಂದ ಆರಂಭವಾಗುತ್ತವೆ. ಮೂರು ಸ್ಪಷ್ಟ ವಿಭಾಗಗಳನ್ನು ಇರಿಸಿ: ಮಾಸಿಕ ಬಿಲ್, ಪರೀಕ್ಷೆ ಮತ್ತು ಔಷಧಿಗಳಿಗೆ ತುರ್ತು ವೈದ್ಯಕೀಯ ನಿಧಿ, ಮತ್ತು ದೀರ್ಘಕಾಲೀನ ಉಳಿತಾಯ."
+      },
+      "takeaway": {
+        "en": "Automate a small monthly transfer to a dedicated medical reserve.",
+        "hi": "हर महीने मेडिकल आपात निधि में एक छोटी राशि अलग रखें।",
+        "kn": "ಪ್ರತಿ ತಿಂಗಳು ವೈದ್ಯಕೀಯ ತುರ್ತು ನಿಧಿಗೆ ಸಣ್ಣ ಮೊತ್ತವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಉಳಿಸಿ."
+      }
+    }
+  ],
+  "liveSessions": [
+    {
+      "id": "session-budget-clinic",
+      "mode": "free",
+      "schedule": {
+        "en": "Upcoming · Sundays 11:00 AM IST (60 min)",
+        "hi": "आगामी · रविवार सुबह 11:00 बजे IST (60 मिनट)",
+        "kn": "ಮುಂಬರುವ · ಭಾನುವಾರ ಬೆಳಿಗ್ಗೆ 11:00 IST (60 ನಿಮಿಷ)"
+      },
+      "language": {
+        "en": "English & Hindi",
+        "hi": "अंग्रेजी और हिंदी",
+        "kn": "ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಹಿಂದಿ"
+      },
+      "priceLabel": {
+        "en": "Free · Community Circle",
+        "hi": "निःशुल्क · सामुदायिक सत्र",
+        "kn": "ಉಚಿತ · ಸಮುದಾಯ ಸೆಷನ್"
+      },
+      "title": {
+        "en": "Family Cash-Flow & Debt Escape Clinic",
+        "hi": "पारिवारिक नकदी और कर्ज़ मुक्ति क्लिनिक",
+        "kn": "ಕುಟುಂಬ ಬಜೆಟ್ ಮತ್ತು ಸಾಲ ಮುಕ್ತಿ ಕ್ಲಿನಿಕ್"
+      },
+      "description": {
+        "en": "Live walkthrough of the 3-Factor Money Analyzer, tracking hidden household leaks, and structuring an emergency medical buffer.",
+        "hi": "3-कारक विश्लेषक का लाइव अभ्यास, छिपे घरेलू खर्च पकड़ना और मेडिकल आपात निधि बनाना।",
+        "kn": "3-ಅಂಶಗಳ ಹಣಕಾಸು ವಿಶ್ಲೇಷಕದ ನೇರ ಅಭ್ಯಾಸ, ಮನೆಯ ಅನಗತ್ಯ ಖರ್ಚು ಗುರುತಿಸುವಿಕೆ ಮತ್ತು ವೈದ್ಯಕೀಯ ತುರ್ತು ನಿಧಿ ನಿರ್ಮಾಣ."
+      }
+    },
+    {
+      "id": "session-health-wealth",
+      "mode": "free",
+      "schedule": {
+        "en": "Upcoming · Wednesdays 7:30 PM IST (45 min)",
+        "hi": "आगामी · बुधवार शाम 7:30 बजे IST (45 मिनट)",
+        "kn": "ಮುಂಬರುವ · ಬುಧವಾರ ಸಂಜೆ 7:30 IST (45 ನಿಮಿಷ)"
+      },
+      "language": {
+        "en": "Kannada & English",
+        "hi": "कन्नड़ और अंग्रेजी",
+        "kn": "ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್"
+      },
+      "priceLabel": {
+        "en": "Free · Community Circle",
+        "hi": "निःशुल्क · सामुदायिक सत्र",
+        "kn": "ಉಚಿತ · ಸಮುದಾಯ ಸೆಷನ್"
+      },
+      "title": {
+        "en": "Preventive Health on a Practical Budget",
+        "hi": "सीमित बजट में निवारक स्वास्थ्य और पोषण",
+        "kn": "ಸಾಮಾನ್ಯ ಬಜೆಟ್‌ನಲ್ಲಿ ತಡೆಗಟ್ಟುವ ಆರೋಗ್ಯ ಮತ್ತು ಆಹಾರ"
+      },
+      "description": {
+        "en": "High-nutrition local foods per rupee, walking routines, and checking public/employer health coverage before emergencies.",
+        "hi": "कम खर्च में पौष्टिक स्थानीय भोजन, पैदल चलने की आदत और स्वास्थ्य बीमा की जांच।",
+        "kn": "ಕಡಿಮೆ ಖರ್ಚಿನಲ್ಲಿ ಪೌಷ್ಟಿಕ ಸ್ಥಳೀಯ ಆಹಾರ, ನಡಿಗೆ ಅಭ್ಯಾಸ ಮತ್ತು ಆರೋಗ್ಯ ವಿಮೆ ಪರಿಶೀಲನೆ."
+      }
+    },
+    {
+      "id": "session-workshop-cohort",
+      "mode": "paid",
+      "schedule": {
+        "en": "Planned Cohort · Monthly Saturday Workshop (90 min)",
+        "hi": "प्रस्तावित कार्यशाला · मासिक शनिवार सत्र (90 मिनट)",
+        "kn": "ಯೋಜಿತ ಕಾರ್ಯಾಗಾರ · ಮಾಸಿಕ ಶನಿವಾರ ಸೆಷನ್ (90 ನಿಮಿಷ)"
+      },
+      "language": {
+        "en": "English, Hindi or Kannada",
+        "hi": "अंग्रेजी, हिंदी या कन्नड़",
+        "kn": "ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡ"
+      },
+      "priceLabel": {
+        "en": "₹199 / Seat · Small Group Q&A",
+        "hi": "₹199 / सीट · छोटे समूह कार्यशाला",
+        "kn": "₹199 / ಸೀಟ್ · ಸಣ್ಣ ಗುಂಪು ಕಾರ್ಯಾಗಾರ"
+      },
+      "title": {
+        "en": "Hands-On Household Budget & Financial Literacy Bootcamp",
+        "hi": "व्यावहारिक घरेलू बजट और वित्तीय साक्षरता बूटकैंप",
+        "kn": "ಪ್ರಾಯೋಗಿಕ ಕುಟುಂಬ ಬಜೆಟ್ ಮತ್ತು ಹಣಕಾಸು ಸಾಕ್ಷರತಾ ಬೂಟ್‌ಕ್ಯಾಂಪ್"
+      },
+      "description": {
+        "en": "Interactive template-driven workshop for families, students and small shopkeepers (educational curriculum only; no stock picks).",
+        "hi": "परिवारों, छात्रों और दुकानदारों के लिए अभ्यास-आधारित कार्यशाला (केवल शिक्षा; कोई शेयर सलाह नहीं)।",
+        "kn": "ಕುಟುಂಬಗಳು, ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ವ್ಯಾಪಾರಿಗಳಿಗಾಗಿ ಅಭ್ಯಾಸ ಆಧಾರಿತ ಕಾರ್ಯಾಗಾರ (ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಮಾತ್ರ)."
+      }
+    }
+  ],
+  "supportTiers": [
+    {
+      "id": "supporter",
+      "amount": "₹99 / month",
+      "title": {
+        "en": "Reader Supporter (Keep Translations Free)",
+        "hi": "पाठक सहयोगी (निःशुल्क अनुवाद सहायता)",
+        "kn": "ಓದುಗರ ಬೆಂಬಲಿಗ (ಉಚಿತ ಭಾಷಾಂತರಕ್ಕೆ ನೆರವು)"
+      },
+      "description": {
+        "en": "Helps fund audio lessons, hosting and new English, Hindi and Kannada guides for families.",
+        "hi": "परिवारों के लिए नए ऑडियो पाठ तथा अंग्रेजी, हिंदी और कन्नड़ सामग्री बनाने में सहयोग।",
+        "kn": "ಕುಟುಂಬಗಳಿಗಾಗಿ ಹೊಸ ಆಡಿಯೊ ಪಾಠಗಳು ಮತ್ತು ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ, ಕನ್ನಡ ಮಾರ್ಗದರ್ಶಿಗಳಿಗೆ ನೆರವಾಗುತ್ತದೆ."
+      }
+    },
+    {
+      "id": "workshop",
+      "amount": "₹199 / workshop",
+      "title": {
+        "en": "Live Workshop Seat",
+        "hi": "लाइव कार्यशाला सीट",
+        "kn": "ಲೈವ್ ಕಾರ್ಯಾಗಾರದ ಸೀಟ್"
+      },
+      "description": {
+        "en": "Join a 90-minute interactive budgeting, medical buffer and scam-safety workbook session.",
+        "hi": "बजट, मेडिकल बचत और साइबर सुरक्षा पर 90 मिनट के इंटरैक्टिव अभ्यास सत्र में शामिल हों।",
+        "kn": "ಬಜೆಟ್, ವೈದ್ಯಕೀಯ ನಿಧಿ ಮತ್ತು ವಂಚನೆ ಸುರಕ್ಷತೆಯ 90 ನಿಮಿಷಗಳ ಕಾರ್ಯಾಗಾರದಲ್ಲಿ ಭಾಗವಹಿಸಿ."
+      }
+    },
+    {
+      "id": "campus",
+      "amount": "Custom B2B / Campus",
+      "title": {
+        "en": "College, Workplace or Community Sponsor",
+        "hi": "कॉलेज, कार्यस्थल या सामुदायिक प्रायोजक",
+        "kn": "ಕಾಲೇಜು, ಕಚೇರಿ ಅಥವಾ ಸಮುದಾಯ ಪ್ರಾಯೋಜಕತ್ವ"
+      },
+      "description": {
+        "en": "Book a bilingual financial and preventive health literacy session for employees, students or local associations.",
+        "hi": "कर्मचारियों, छात्रों या स्थानीय संगठनों के लिए वित्तीय व स्वास्थ्य साक्षरता सत्र बुक करें।",
+        "kn": "ಉದ್ಯೋಗಿಗಳು, ವಿದ್ಯಾರ್ಥಿಗಳು ಅಥವಾ ಸ್ಥಳೀಯ ಸಂಘಗಳಿಗೆ ಹಣಕಾಸು ಮತ್ತು ಆರೋಗ್ಯ ಸಾಕ್ಷರತಾ ಸೆಷನ್ ಕಾಯ್ದಿರಿಸಿ."
+      }
     }
   ]
 }
