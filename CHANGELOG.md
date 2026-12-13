@@ -79,3 +79,7 @@
 ## Unreleased — Debt form alignment
 - Align debt labels on the left and their input controls on the right in consistent full-width rows.
 - Keep the same field structure across phone, tablet and desktop widths, with compact spacing on small screens.
+
+## Unreleased — Remove reader formatting controls
+- Remove the non-functional font-size and line-spacing controls from the section rail.
+- Use browser-relative text sizing and retain readable default line spacing so browser zoom and accessibility preferences remain available.
