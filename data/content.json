@@ -224,7 +224,13 @@
       "newsRead": "News Read",
       "newsRadio": "News Radio",
       "newsReadTitle": "News to read",
-      "newsRadioTitle": "News Radio"
+      "newsRadioTitle": "News Radio",
+      "bmiIntro": "Enter your age, height and current weight to estimate adult BMI.",
+      "bmiInvalid": "Please enter a valid age (18–64), height (50–250 cm) and weight (2–350 kg).",
+      "bmiUnder": "Below the adult reference range",
+      "bmiHealthy": "Within the adult reference range",
+      "bmiOver": "Above the adult reference range",
+      "bmiHigh": "High adult BMI screening range"
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -450,7 +456,13 @@
       "newsRead": "समाचार पढ़ें",
       "newsRadio": "समाचार रेडियो",
       "newsReadTitle": "पढ़ने योग्य समाचार",
-      "newsRadioTitle": "समाचार रेडियो"
+      "newsRadioTitle": "समाचार रेडियो",
+      "bmiIntro": "वयस्क BMI का अनुमान लगाने के लिए अपनी उम्र, लंबाई और वर्तमान वज़न दर्ज करें।",
+      "bmiInvalid": "कृपया मान्य उम्र (18–64), लंबाई (50–250 सेमी) और वज़न (2–350 किग्रा) दर्ज करें।",
+      "bmiUnder": "वयस्क संदर्भ सीमा से कम",
+      "bmiHealthy": "वयस्क संदर्भ सीमा के भीतर",
+      "bmiOver": "वयस्क संदर्भ सीमा से अधिक",
+      "bmiHigh": "उच्च BMI स्क्रीनिंग सीमा"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -676,7 +688,13 @@
       "newsRead": "ಸುದ್ದಿ ಓದು",
       "newsRadio": "ಸುದ್ದಿ ರೇಡಿಯೋ",
       "newsReadTitle": "ಓದಲು ಸುದ್ದಿ",
-      "newsRadioTitle": "ಸುದ್ದಿ ರೇಡಿಯೋ"
+      "newsRadioTitle": "ಸುದ್ದಿ ರೇಡಿಯೋ",
+      "bmiIntro": "ವಯಸ್ಕ BMI ಅಂದಾಜಿಸಲು ನಿಮ್ಮ ವಯಸ್ಸು, ಎತ್ತರ ಮತ್ತು ಪ್ರಸ್ತುತ ತೂಕ ನಮೂದಿಸಿ.",
+      "bmiInvalid": "ದಯವಿಟ್ಟು ಮಾನ್ಯ ವಯಸ್ಸು (18–64), ಎತ್ತರ (50–250 ಸೆಂ.ಮೀ.) ಮತ್ತು ತೂಕ (2–350 ಕೆ.ಜಿ.) ನಮೂದಿಸಿ.",
+      "bmiUnder": "ವಯಸ್ಕರ ಉಲ್ಲೇಖ ಮಿತಿಗಿಂತ ಕಡಿಮೆ",
+      "bmiHealthy": "ವಯಸ್ಕರ ಉಲ್ಲೇಖ ಮಿತಿಯೊಳಗೆ",
+      "bmiOver": "ವಯಸ್ಕರ ಉಲ್ಲೇಖ ಮಿತಿಗಿಂತ ಹೆಚ್ಚು",
+      "bmiHigh": "ಹೆಚ್ಚಿನ ವಯಸ್ಕ BMI ತಪಾಸಣೆ ವ್ಯಾಪ್ತಿ"
     }
   },
   "articles": [
