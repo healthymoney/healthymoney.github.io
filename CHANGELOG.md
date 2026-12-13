@@ -64,3 +64,9 @@
 - Minimized starter sample data in `data/content.json` (`articles` and `events`) down to **1** starter entry each (`isSample: true`) and replaced unrelated `"Sample edition"` labels on tools.
 - Added an interactive **Write / Update Blog** workflow in `#blogs` plus **Publish as 1st Blog (replaces sample)** on `#home`, along with one-click clean `content.json` export (0 samples) and `docs/blog-publishing.md`.
 
+## v0.2.7 — Two-section Money Analyzer (Owned vs Need Money / Debt)
+- Split **Money Analyzer** (`#money`) into two focused sections with a persistent mode switcher (**Both Owned & Debt**, **Owned (Invest)**, **Need Money (Debt)**) and top section jump links:
+  - **Owned (Invest)**: keeps the surplus/reserve check, household cost scenario, stock watchlist, and curated financial resources cleanly grouped inside `#money-owned`.
+  - **Need Money (Debt Option Analyzer)**: analyzes borrowing requirements by **amount required (₹)** and **tenure (months)** across **Local / Personal Loan**, **Bank Overdraft**, **Home Loan Top-Up**, and **App-based Loan**, comparing monthly outflow, total interest, upfront fees, total repaid, and extra cost vs. the lowest-cost option (with RBI Sachet verification reminders). Fits in a single view with text wrapping on desktop and responsive 2-column comparison cards on smaller screens (no horizontal scrolling).
+- Added localized Debt UI strings across English, Hindi, and Kannada plus unit and Playwright browser tests.
+
