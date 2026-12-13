@@ -70,3 +70,8 @@
   - **Need Money (Debt Option Analyzer)**: analyzes borrowing requirements by **amount required (₹)** and **tenure (months)** across **Local / Personal Loan**, **Bank Overdraft**, **Home Loan Top-Up**, and **App-based Loan**, comparing monthly outflow, total interest, upfront fees, total repaid, and extra cost vs. the lowest-cost option (with RBI Sachet verification reminders). Fits in a single view with text wrapping on desktop and responsive 2-column comparison cards on smaller screens (no horizontal scrolling).
 - Added localized Debt UI strings across English, Hindi, and Kannada plus unit and Playwright browser tests.
 
+
+## Unreleased — Debt analyzer option-specific terms
+- Keep one shared borrowing amount for all selected debt options.
+- Move repayment tenure into each individual option alongside its annual interest rate and processing/other fee, so each offer can be compared using its own terms.
+- Recalculate comparisons when any option-specific term changes and reject invalid selected-option inputs instead of silently excluding them.
