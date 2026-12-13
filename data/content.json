@@ -312,7 +312,73 @@
       "newsModeRead": "Read focus",
       "newsModeRadio": "Radio focus",
       "newsModeHint": "Choose Read for quiet articles and books, Radio for audio briefings and lessons, or view both.",
-      "radioLessonsTitle": "Audio lessons by stage"
+      "radioLessonsTitle": "Audio lessons by stage",
+      "onThisPage": "Jump to section",
+      "subnavMission": "Mission & Vision",
+      "subnavSearch": "Quick Find",
+      "subnavIdea": "Share 1st Idea",
+      "subnavPillars": "Core Pillars",
+      "subnavTools": "Explore Tools",
+      "subnavNewsRead": "Read Briefings",
+      "subnavNewsBooks": "Recommended Books",
+      "subnavNewsSources": "Source Directory",
+      "subnavNewsRadio": "Radio & Lessons",
+      "subnavMoneyAnalyzer": "Cash-Flow Analyzer",
+      "subnavMoneyScenario": "Impact Calculator",
+      "subnavMoneyWatch": "My Watchlist",
+      "subnavMoneyResources": "Learning Resources",
+      "subnavHealthBmi": "BMI Check",
+      "subnavHealthBridge": "Health to Wealth",
+      "subnavHealthReady": "Readiness Checklist",
+      "subnavHealthChecks": "Checks & Urgent Care",
+      "subnavHealthNews": "Public Health News",
+      "subnavDilsePin": "PIN Neighbourhood",
+      "subnavDilseShorts": "60s Shorts",
+      "subnavDilseLive": "Live Sessions",
+      "subnavDilseSupport": "Support & Partner",
+      "subnavBlogsList": "Published Blogs",
+      "subnavBlogsWrite": "Write / Update Blog",
+      "subnavBlogsResources": "Trusted Institutions",
+      "subnavBlogsGuide": "Publishing Process",
+      "quickFindTitle": "Quick Find across guides, calculators and sources",
+      "quickFindPlaceholder": "Search budgets, EMI, BMI, RBI, walking, scams…",
+      "quickFindEmpty": "Search any finance, health or community topic to jump straight to that section.",
+      "quickFindNone": "No matching sections found. Try words like budget, BMI, RBI, walk or scam.",
+      "quickFindGo": "Open",
+      "educationalAsOf": "Educational factors · Reviewed",
+      "starterSampleTag": "Starter sample (1/1) — replaced automatically when your 1st idea is added",
+      "sampleNoticeClean": "Your content is active. Zero sample data remains on this page.",
+      "communityPostTag": "Editorial post",
+      "firstIdeaBtn": "Publish as 1st Blog (replaces sample)",
+      "firstIdeaApplied": "Your 1st idea replaced the starter sample in Blogs and Audio Lessons. Open Blogs to refine or export a clean database.",
+      "blogWriterTitle": "Write or update a blog",
+      "blogWriterIntro": "Add your 1st idea to replace the starter sample permanently, edit an existing post, or download a sample-free data/content.json for GitHub.",
+      "blogModeNew": "Write new post (replaces sample)",
+      "blogModeUpdate": "Update existing post",
+      "blogSelectExisting": "Select post to update",
+      "blogPostId": "Post ID (slug)",
+      "blogStageLabel": "Audience stage",
+      "blogTitleLabel": "Headline",
+      "blogSummaryLabel": "Short summary (2–3 sentences)",
+      "blogDetailsLabel": "Full article details",
+      "blogPointsLabel": "3 practical key points (one per line)",
+      "blogTakeawayLabel": "Everyday life takeaway",
+      "blogSourceTitleLabel": "Reference source title",
+      "blogSourceUrlLabel": "Reference URL (HTTPS)",
+      "blogApplyLocal": "Publish & replace sample now",
+      "blogDownloadClean": "Download clean content.json (0 samples)",
+      "blogCopyJson": "Copy article JSON",
+      "blogEditGithub": "Open GitHub editor",
+      "blogResetSample": "Restore starter sample preview",
+      "blogSavedMsg": "Published in preview — zero sample data active.",
+      "blogDownloadedMsg": "Downloaded clean data/content.json with zero sample entries ready for git commit.",
+      "blogCopiedMsg": "Formatted JSON copied to clipboard.",
+      "blogValidationMsg": "Please enter a headline and article details before publishing.",
+      "blogProcessTitle": "Editorial process for writing & updating blogs",
+      "blogProcessStep1": "1. Draft or update: Use the editor above to write a new post (automatically removing any starter sample) or edit an existing post.",
+      "blogProcessStep2": "2. Preview immediately: Click Publish & replace sample now to verify how your post reads in Blogs and News Radio.",
+      "blogProcessStep3": "3. Update the repository database: Click Download clean content.json (or Copy JSON) and commit data/content.json via Pull Request.",
+      "blogProcessStep4": "4. Automated quality check: CI validates all three languages, HTTPS links, and zero schema errors before publishing live."
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -626,7 +692,73 @@
       "newsModeRead": "केवल पढ़ें",
       "newsModeRadio": "केवल रेडियो",
       "newsModeHint": "शांत पढ़ने के लिए 'केवल पढ़ें', सुनने के लिए 'केवल रेडियो', या दोनों अनुभाग चुनें।",
-      "radioLessonsTitle": "आवश्यकतानुसार ऑडियो पाठ"
+      "radioLessonsTitle": "आवश्यकतानुसार ऑडियो पाठ",
+      "onThisPage": "अनुभाग पर जाएँ",
+      "subnavMission": "मिशन और दृष्टि",
+      "subnavSearch": "त्वरित खोज",
+      "subnavIdea": "पहला विचार साझा करें",
+      "subnavPillars": "मुख्य स्तंभ",
+      "subnavTools": "सभी साधन",
+      "subnavNewsRead": "समाचार पढ़ें",
+      "subnavNewsBooks": "अनुशंसित पुस्तकें",
+      "subnavNewsSources": "समाचार स्रोत",
+      "subnavNewsRadio": "रेडियो और पाठ",
+      "subnavMoneyAnalyzer": "नकदी विश्लेषक",
+      "subnavMoneyScenario": "प्रभाव गणना",
+      "subnavMoneyWatch": "मेरी वॉचलिस्ट",
+      "subnavMoneyResources": "सीखने के संसाधन",
+      "subnavHealthBmi": "BMI जांच",
+      "subnavHealthBridge": "स्वास्थ्य से संपत्ति",
+      "subnavHealthReady": "तैयारी सूची",
+      "subnavHealthChecks": "नियमित और आपात जांच",
+      "subnavHealthNews": "स्वास्थ्य समाचार",
+      "subnavDilsePin": "पिन मोहल्ला समूह",
+      "subnavDilseShorts": "60-सेकंड शॉर्ट्स",
+      "subnavDilseLive": "लाइव सत्र",
+      "subnavDilseSupport": "सहयोग व साझेदारी",
+      "subnavBlogsList": "प्रकाशित ब्लॉग",
+      "subnavBlogsWrite": "ब्लॉग लिखें / बदलें",
+      "subnavBlogsResources": "विश्वसनीय संस्थान",
+      "subnavBlogsGuide": "प्रकाशन प्रक्रिया",
+      "quickFindTitle": "पाठ, कैलकुलेटर और स्रोतों में तुरंत खोजें",
+      "quickFindPlaceholder": "बजट, EMI, BMI, RBI, सैर, धोखाधड़ी खोजें…",
+      "quickFindEmpty": "सीधे संबंधित अनुभाग पर जाने के लिए कोई भी वित्त, स्वास्थ्य या समुदाय विषय खोजें।",
+      "quickFindNone": "कोई मेल खाने वाला अनुभाग नहीं मिला। बजट, BMI, RBI या सैर लिखकर खोजें।",
+      "quickFindGo": "खोलें",
+      "educationalAsOf": "शैक्षिक कारक · समीक्षा",
+      "starterSampleTag": "प्रारंभिक नमूना (1/1) — आपके पहले विचार से स्वतः बदल जाएगा",
+      "sampleNoticeClean": "आपकी सामग्री सक्रिय है। इस पृष्ठ पर कोई नमूना डेटा शेष नहीं है।",
+      "communityPostTag": "संपादकीय लेख",
+      "firstIdeaBtn": "पहले ब्लॉग के रूप में प्रकाशित करें (नमूना हटाएँ)",
+      "firstIdeaApplied": "आपके पहले विचार ने ब्लॉग और ऑडियो पाठ में प्रारंभिक नमूने को बदल दिया है। इसे संपादित या डाउनलोड करने के लिए ब्लॉग पृष्ठ खोलें।",
+      "blogWriterTitle": "नया ब्लॉग लिखें या मौजूदा बदलें",
+      "blogWriterIntro": "एकमात्र प्रारंभिक नमूना हटाने के लिए अपना पहला विचार यहाँ लिखें, किसी लेख को अपडेट करें, या GitHub के लिए साफ content.json डाउनलोड करें।",
+      "blogModeNew": "नया लेख लिखें (नमूना बदलें)",
+      "blogModeUpdate": "मौजूदा लेख बदलें",
+      "blogSelectExisting": "अपडेट करने के लिए लेख चुनें",
+      "blogPostId": "लेख ID (स्लग)",
+      "blogStageLabel": "पाठक वर्ग",
+      "blogTitleLabel": "शीर्षक",
+      "blogSummaryLabel": "संक्षिप्त सारांश (2–3 वाक्य)",
+      "blogDetailsLabel": "पूरा लेख विवरण",
+      "blogPointsLabel": "3 व्यावहारिक मुख्य बिंदु (हर पंक्ति में एक)",
+      "blogTakeawayLabel": "दैनिक जीवन का निष्कर्ष",
+      "blogSourceTitleLabel": "संदर्भ स्रोत नाम",
+      "blogSourceUrlLabel": "संदर्भ लिंक (HTTPS)",
+      "blogApplyLocal": "अभी प्रकाशित करें (नमूना हटाएँ)",
+      "blogDownloadClean": "साफ content.json डाउनलोड करें (0 नमूने)",
+      "blogCopyJson": "लेख JSON कॉपी करें",
+      "blogEditGithub": "GitHub संपादक खोलें",
+      "blogResetSample": "प्रारंभिक नमूना पूर्वावलोकन वापस लाएँ",
+      "blogSavedMsg": "पूर्वावलोकन में प्रकाशित — कोई नमूना डेटा सक्रिय नहीं।",
+      "blogDownloadedMsg": "शून्य नमूना डेटा के साथ साफ data/content.json डाउनलोड हो गया।",
+      "blogCopiedMsg": "JSON क्लिपबोर्ड पर कॉपी हो गया।",
+      "blogValidationMsg": "प्रकाशित करने से पहले शीर्षक और लेख विवरण लिखें।",
+      "blogProcessTitle": "ब्लॉग लिखने और अपडेट करने की प्रक्रिया",
+      "blogProcessStep1": "1. लिखें या अपडेट करें: ऊपर दिए संपादक से नया लेख लिखें (जो प्रारंभिक नमूने को हटा देता है) या मौजूदा लेख सुधारें।",
+      "blogProcessStep2": "2. तुरंत जाँचें: ब्लॉग और समाचार रेडियो में लेख देखने के लिए 'अभी प्रकाशित करें' दबाएँ।",
+      "blogProcessStep3": "3. डेटाबेस अपडेट करें: साफ content.json डाउनलोड करें और Pull Request से data/content.json में जोड़ें।",
+      "blogProcessStep4": "4. स्वचालित गुणवत्ता जांच: लाइव होने से पहले CI तीनों भाषाओं, HTTPS लिंक और संरचना की पुष्टि करता है।"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -940,13 +1072,80 @@
       "newsModeRead": "ಓದು ಮಾತ್ರ",
       "newsModeRadio": "ರೇಡಿಯೋ ಮಾತ್ರ",
       "newsModeHint": "ಶಾಂತವಾಗಿ ಓದಲು 'ಓದು ಮಾತ್ರ', ಕೇಳಲು 'ರೇಡಿಯೋ ಮಾತ್ರ', ಅಥವಾ ಎರಡನ್ನೂ ಆಯ್ಕೆಮಾಡಿ.",
-      "radioLessonsTitle": "ಹಂತವಾರು ಆಡಿಯೋ ಪಾಠಗಳು"
+      "radioLessonsTitle": "ಹಂತವಾರು ಆಡಿಯೋ ಪಾಠಗಳು",
+      "onThisPage": "ವಿಭಾಗಕ್ಕೆ ಹೋಗಿ",
+      "subnavMission": "ಧ್ಯೇಯ ಮತ್ತು ದೃಷ್ಟಿ",
+      "subnavSearch": "ತ್ವರಿತ ಹುಡುಕಾಟ",
+      "subnavIdea": "ಮೊದಲ ಆಲೋಚನೆ ಹಂಚಿಕೊಳ್ಳಿ",
+      "subnavPillars": "ಮುಖ್ಯ ಆಧಾರಗಳು",
+      "subnavTools": "ಸಾಧನಗಳು",
+      "subnavNewsRead": "ಸುದ್ದಿ ಓದಿ",
+      "subnavNewsBooks": "ಶಿಫಾರಸು ಪುಸ್ತಕಗಳು",
+      "subnavNewsSources": "ಸುದ್ದಿ ಮೂಲಗಳು",
+      "subnavNewsRadio": "ರೇಡಿಯೋ ಮತ್ತು ಪಾಠಗಳು",
+      "subnavMoneyAnalyzer": "ಹಣಕಾಸು ವಿಶ್ಲೇಷಕ",
+      "subnavMoneyScenario": "ಪರಿಣಾಮ ಲೆಕ್ಕಾಚಾರ",
+      "subnavMoneyWatch": "ನನ್ನ ವಾಚ್‌ಲಿಸ್ಟ್",
+      "subnavMoneyResources": "ಕಲಿಕಾ ಸಂಪನ್ಮೂಲಗಳು",
+      "subnavHealthBmi": "BMI ತಪಾಸಣೆ",
+      "subnavHealthBridge": "ಆರೋಗ್ಯದಿಂದ ಸಂಪತ್ತು",
+      "subnavHealthReady": "ಸಿದ್ಧತಾ ಪಟ್ಟಿ",
+      "subnavHealthChecks": "ತಪಾಸಣೆ ಮತ್ತು ತುರ್ತು ನೆರವು",
+      "subnavHealthNews": "ಆರೋಗ್ಯ ಸುದ್ದಿ",
+      "subnavDilsePin": "ಪಿನ್ ನೆರೆಹೊರೆ ವಲಯ",
+      "subnavDilseShorts": "60-ಸೆಕೆಂಡ್ ಶಾರ್ಟ್ಸ್",
+      "subnavDilseLive": "ಲೈವ್ ಸೆಷನ್‌ಗಳು",
+      "subnavDilseSupport": "ಬೆಂಬಲ ಮತ್ತು ಪಾಲುದಾರಿಕೆ",
+      "subnavBlogsList": "ಪ್ರಕಟಿತ ಬ್ಲಾಗ್‌ಗಳು",
+      "subnavBlogsWrite": "ಬ್ಲಾಗ್ ಬರೆಯಿರಿ / ನವೀಕರಿಸಿ",
+      "subnavBlogsResources": "ನಂಬಿಕಸ್ಥ ಸಂಸ್ಥೆಗಳು",
+      "subnavBlogsGuide": "ಪ್ರಕಟಣೆ ಪ್ರಕ್ರಿಯೆ",
+      "quickFindTitle": "ಪಾಠಗಳು, ಲೆಕ್ಕಾಚಾರಗಳು ಮತ್ತು ಮೂಲಗಳಲ್ಲಿ ತ್ವರಿತವಾಗಿ ಹುಡುಕಿ",
+      "quickFindPlaceholder": "ಬಜೆಟ್, EMI, BMI, RBI, ನಡಿಗೆ, ವಂಚನೆ ಹುಡುಕಿ…",
+      "quickFindEmpty": "ಸಂಬಂಧಿತ ವಿಭಾಗಕ್ಕೆ ನೇರವಾಗಿ ಹೋಗಲು ಹಣಕಾಸು, ಆರೋಗ್ಯ ಅಥವಾ ಸಮುದಾಯ ವಿಷಯವನ್ನು ಹುಡುಕಿ.",
+      "quickFindNone": "ಹೊಂದುವ ವಿಭಾಗಗಳು ಸಿಗಲಿಲ್ಲ. ಬಜೆಟ್, BMI, RBI ಅಥವಾ ನಡಿಗೆ ಪದ ಬಳಸಿ.",
+      "quickFindGo": "ತೆರೆಯಿರಿ",
+      "educationalAsOf": "ಶೈಕ್ಷಣಿಕ ಅಂಶಗಳು · ಪರಿಶೀಲನೆ",
+      "starterSampleTag": "ಆರಂಭಿಕ ಮಾದರಿ (1/1) — ನಿಮ್ಮ ಮೊದಲ ಆಲೋಚನೆಯಿಂದ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಬದಲಾಗುತ್ತದೆ",
+      "sampleNoticeClean": "ನಿಮ್ಮ ವಿಷಯ ಸಕ್ರಿಯವಾಗಿದೆ. ಈ ಪುಟದಲ್ಲಿ ಯಾವುದೇ ಮಾದರಿ ಡೇಟಾ ಉಳಿದಿಲ್ಲ.",
+      "communityPostTag": "ಸಂಪಾದಕೀಯ ಲೇಖನ",
+      "firstIdeaBtn": "ಮೊದಲ ಬ್ಲಾಗ್ ಆಗಿ ಪ್ರಕಟಿಸಿ (ಮಾದರಿ ಬದಲಿಸಿ)",
+      "firstIdeaApplied": "ನಿಮ್ಮ ಮೊದಲ ಆಲೋಚನೆಯು ಬ್ಲಾಗ್ ಮತ್ತು ಆಡಿಯೋ ಪಾಠಗಳಲ್ಲಿನ ಆರಂಭಿಕ ಮಾದರಿಯನ್ನು ಬದಲಾಯಿಸಿದೆ. ತಿದ್ದಲು ಅಥವಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಬ್ಲಾಗ್ ಪುಟ ತೆರೆಯಿರಿ.",
+      "blogWriterTitle": "ಹೊಸ ಬ್ಲಾಗ್ ಬರೆಯಿರಿ ಅಥವಾ ನವೀಕರಿಸಿ",
+      "blogWriterIntro": "ಆರಂಭಿಕ ಮಾದರಿಯನ್ನು ಶಾಶ್ವತವಾಗಿ ಬದಲಾಯಿಸಲು ನಿಮ್ಮ ಮೊದಲ ಆಲೋಚನೆಯನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ, ಲೇಖನ ನವೀಕರಿಸಿ ಅಥವಾ GitHub ಗಾಗಿ ಶುದ್ಧ content.json ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+      "blogModeNew": "ಹೊಸ ಲೇಖನ ಬರೆಯಿರಿ (ಮಾದರಿ ಬದಲಿಸಿ)",
+      "blogModeUpdate": "ಇರುವ ಲೇಖನ ನವೀಕರಿಸಿ",
+      "blogSelectExisting": "ನವೀಕರಿಸಲು ಲೇಖನ ಆಯ್ಕೆಮಾಡಿ",
+      "blogPostId": "ಲೇಖನ ID (ಸ್ಲಗ್)",
+      "blogStageLabel": "ಓದುಗರ ವರ್ಗ",
+      "blogTitleLabel": "ಶೀರ್ಷಿಕೆ",
+      "blogSummaryLabel": "ಸಂಕ್ಷಿಪ್ತ ಸಾರಾಂಶ (2–3 ವಾಕ್ಯ)",
+      "blogDetailsLabel": "ಪೂರ್ಣ ಲೇಖನ ವಿವರ",
+      "blogPointsLabel": "3 ಪ್ರಾಯೋಗಿಕ ಮುಖ್ಯ ಅಂಶಗಳು (ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು)",
+      "blogTakeawayLabel": "ದೈನಂದಿನ ಜೀವನದ ಸಾರ",
+      "blogSourceTitleLabel": "ಉಲ್ಲೇಖ ಸಂಸ್ಥೆ / ಶೀರ್ಷಿಕೆ",
+      "blogSourceUrlLabel": "ಉಲ್ಲೇಖ URL (HTTPS)",
+      "blogApplyLocal": "ಈಗ ಪ್ರಕಟಿಸಿ (ಮಾದರಿ ಬದಲಿಸಿ)",
+      "blogDownloadClean": "ಶುದ್ಧ content.json ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (0 ಮಾದರಿ)",
+      "blogCopyJson": "ಲೇಖನ JSON ನಕಲಿಸಿ",
+      "blogEditGithub": "GitHub ಸಂಪಾದಕ ತೆರೆಯಿರಿ",
+      "blogResetSample": "ಆರಂಭಿಕ ಮಾದರಿ ಪೂರ್ವವೀಕ್ಷಣೆ ಮರುಸ್ಥಾಪಿಸಿ",
+      "blogSavedMsg": "ಪೂರ್ವವೀಕ್ಷಣೆಯಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗಿದೆ — ಯಾವುದೇ ಮಾದರಿ ಡೇಟಾ ಸಕ್ರಿಯವಾಗಿಲ್ಲ.",
+      "blogDownloadedMsg": "ಶೂನ್ಯ ಮಾದರಿ ಡೇಟಾ ಇರುವ ಶುದ್ಧ data/content.json ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ.",
+      "blogCopiedMsg": "JSON ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ.",
+      "blogValidationMsg": "ಪ್ರಕಟಿಸುವ ಮೊದಲು ಶೀರ್ಷಿಕೆ ಮತ್ತು ಲೇಖನ ವಿವರ ನಮೂದಿಸಿ.",
+      "blogProcessTitle": "ಬ್ಲಾಗ್ ಬರೆಯುವ ಮತ್ತು ನವೀಕರಿಸುವ ಪ್ರಕ್ರಿಯೆ",
+      "blogProcessStep1": "1. ಬರೆಯಿರಿ ಅಥವಾ ನವೀಕರಿಸಿ: ಮೇಲಿನ ಸಂಪಾದಕದಿಂದ ಹೊಸ ಲೇಖನ ಬರೆಯಿರಿ (ಆರಂಭಿಕ ಮಾದರಿ ತೆಗೆಯುತ್ತದೆ) ಅಥವಾ ಹಳೆಯದನ್ನು ತಿದ್ದುಪಡಿ ಮಾಡಿ.",
+      "blogProcessStep2": "2. ತಕ್ಷಣ ಪರಿಶೀಲಿಸಿ: ಬ್ಲಾಗ್ ಮತ್ತು ಸುದ್ದಿ ರೇಡಿಯೋದಲ್ಲಿ ಓದಲು 'ಈಗ ಪ್ರಕಟಿಸಿ' ಒತ್ತಿರಿ.",
+      "blogProcessStep3": "3. ಡೇಟಾಬೇಸ್ ನವೀಕರಿಸಿ: ಶುದ್ಧ content.json ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು Pull Request ಮೂಲಕ data/content.json ಗೆ ಸೇರಿಸಿ.",
+      "blogProcessStep4": "4. ಸ್ವಯಂಚಾಲಿತ ಗುಣಮಟ್ಟ ಪರೀಕ್ಷೆ: ಪ್ರಕಟಿಸುವ ಮೊದಲು CI ಮೂರು ಭಾಷೆಗಳು, HTTPS ಲಿಂಕ್ ಮತ್ತು ರಚನೆಯನ್ನು ದೃಢಪಡಿಸುತ್ತದೆ."
     }
   },
   "articles": [
     {
       "id": "lesson-1",
       "category": 0,
+      "isSample": true,
       "date": "2026-12-12",
       "title": {
         "en": "Your first ₹100",
@@ -990,100 +1189,6 @@
       },
       "resourceTitle": "RBI Financial Education",
       "resourceUrl": "https://www.rbi.org.in/FinancialEducation/"
-    },
-    {
-      "id": "lesson-2",
-      "category": 1,
-      "date": "2026-12-12",
-      "title": {
-        "en": "Make salary last",
-        "hi": "वेतन का प्रबंधन",
-        "kn": "ವೇತನ ನಿರ್ವಹಣೆ"
-      },
-      "body": {
-        "en": "List essential monthly expenses before discretionary spending. An emergency reserve can reduce dependence on expensive debt. Compare interest rates and withdrawal rules. Market investments fluctuate and cannot replace guaranteed income.",
-        "hi": "पहले जरूरी मासिक खर्च लिखें। आपात निधि महंगे कर्ज पर निर्भरता घटा सकती है। ब्याज और निकासी नियम समझें। बाजार निवेश में उतार चढ़ाव होता है।",
-        "kn": "ಮೊದಲು ಅಗತ್ಯ ಮಾಸಿಕ ವೆಚ್ಚ ಬರೆಯಿರಿ. ತುರ್ತು ನಿಧಿ ದುಬಾರಿ ಸಾಲದ ಅವಲಂಬನೆ ಕಡಿಮೆ ಮಾಡಬಹುದು. ಬಡ್ಡಿ ಮತ್ತು ಹಿಂಪಡೆಯುವ ನಿಯಮ ತಿಳಿಯಿರಿ. ಮಾರುಕಟ್ಟೆ ಹೂಡಿಕೆ ಏರಿಳಿತ ಹೊಂದಿದೆ."
-      },
-      "details": {
-        "en": "A salary is easier to plan when fixed commitments are visible before the month begins. List rent, food, utilities, travel, school costs, loan payments and medicines. Set aside these essentials before deciding what is available for optional spending. If income varies, plan using a conservative estimate rather than assuming the best month will repeat. An emergency reserve can help meet an unexpected bill without immediately borrowing, but build it gradually according to your circumstances. When comparing loans or credit cards, look at the total cost, fees, repayment dates and consequences of missing a payment—not only the advertised rate. Investments can fluctuate and should not be treated as guaranteed monthly income.",
-        "hi": "महीने की शुरुआत से पहले तय खर्च स्पष्ट हों तो वेतन का प्रबंधन आसान होता है। किराया, भोजन, बिजली-पानी, यात्रा, स्कूल, EMI और दवाइयाँ लिखें। वैकल्पिक खर्च तय करने से पहले जरूरी रकम अलग रखें। आय बदलती हो तो अच्छे महीने की उम्मीद के बजाय सावधानीपूर्ण अनुमान से योजना बनाएं। आपात बचत अचानक बिल के समय तुरंत कर्ज लेने से बचा सकती है; इसे अपनी क्षमता के अनुसार धीरे-धीरे बनाएं। ऋण या क्रेडिट कार्ड तुलना करते समय केवल विज्ञापित ब्याज नहीं, कुल लागत, शुल्क, भुगतान तारीख और देर होने के परिणाम देखें। बाजार निवेश बदलते रहते हैं; इन्हें पक्की मासिक आय न मानें।",
-        "kn": "ತಿಂಗಳು ಆರಂಭವಾಗುವ ಮೊದಲು ನಿಗದಿತ ಬದ್ಧತೆಗಳನ್ನು ತಿಳಿದಿದ್ದರೆ ವೇತನ ನಿರ್ವಹಣೆ ಸುಲಭ. ಬಾಡಿಗೆ, ಆಹಾರ, ವಿದ್ಯುತ್, ಪ್ರಯಾಣ, ಶಾಲಾ ವೆಚ್ಚ, ಸಾಲದ ಕಂತು ಮತ್ತು ಔಷಧಿ ದಾಖಲಿಸಿ. ಐಚ್ಛಿಕ ವೆಚ್ಚ ನಿರ್ಧರಿಸುವ ಮೊದಲು ಅಗತ್ಯ ಹಣವನ್ನು ಮೀಸಲಿಡಿ. ಆದಾಯ ಬದಲಾಗುತ್ತಿದ್ದರೆ ಉತ್ತಮ ತಿಂಗಳನ್ನೇ ಆಧಾರವಾಗಿಸದೆ ಎಚ್ಚರಿಕೆಯ ಅಂದಾಜು ಬಳಸಿ. ತುರ್ತು ಉಳಿತಾಯವು ಅನಿರೀಕ್ಷಿತ ಬಿಲ್ ಬಂದಾಗ ತಕ್ಷಣ ಸಾಲ ಪಡೆಯುವುದನ್ನು ತಪ್ಪಿಸಬಹುದು; ನಿಮ್ಮ ಸಾಮರ್ಥ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ನಿಧಾನವಾಗಿ ನಿರ್ಮಿಸಿ. ಸಾಲ ಅಥವಾ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಹೋಲಿಸುವಾಗ ಜಾಹೀರಾತಿನ ಬಡ್ಡಿಯಷ್ಟೇ ಅಲ್ಲ, ಒಟ್ಟು ವೆಚ್ಚ, ಶುಲ್ಕ, ಪಾವತಿ ದಿನಾಂಕ ಮತ್ತು ವಿಳಂಬದ ಪರಿಣಾಮ ಗಮನಿಸಿ. ಮಾರುಕಟ್ಟೆ ಹೂಡಿಕೆ ಏರಿಳಿತ ಹೊಂದಿರುತ್ತದೆ; ಅದನ್ನು ಖಚಿತ ಮಾಸಿಕ ಆದಾಯವೆಂದು ಭಾವಿಸಬೇಡಿ."
-      },
-      "points": {
-        "en": [
-          "List fixed bills and due dates before planning discretionary spending.",
-          "Use a cautious income estimate if salary, overtime or business income varies.",
-          "Build emergency savings gradually; do not sacrifice essential bills to chase a target.",
-          "Compare the full borrowing cost and repayment terms, not just the headline interest rate."
-        ],
-        "hi": [
-          "वैकल्पिक खर्च से पहले तय बिल और उनकी तारीखें लिखें।",
-          "वेतन या कारोबार की आय बदलती हो तो सावधानीपूर्ण अनुमान लें।",
-          "आपात बचत धीरे-धीरे बनाएं; लक्ष्य पाने के लिए जरूरी बिल न छोड़ें।",
-          "केवल ब्याज दर नहीं, उधार की कुल लागत और भुगतान शर्तें तुलना करें।"
-        ],
-        "kn": [
-          "ಐಚ್ಛಿಕ ವೆಚ್ಚದ ಮೊದಲು ನಿಗದಿತ ಬಿಲ್ ಮತ್ತು ದಿನಾಂಕ ದಾಖಲಿಸಿ.",
-          "ವೇತನ ಅಥವಾ ವ್ಯಾಪಾರ ಆದಾಯ ಬದಲಾಗುತ್ತಿದ್ದರೆ ಎಚ್ಚರಿಕೆಯ ಅಂದಾಜು ಬಳಸಿ.",
-          "ತುರ್ತು ಉಳಿತಾಯವನ್ನು ನಿಧಾನವಾಗಿ ನಿರ್ಮಿಸಿ; ಗುರಿಗಾಗಿ ಅಗತ್ಯ ಬಿಲ್ ಬಿಡಬೇಡಿ.",
-          "ಬಡ್ಡಿದರ ಮಾತ್ರವಲ್ಲ, ಸಾಲದ ಒಟ್ಟು ವೆಚ್ಚ ಮತ್ತು ಮರುಪಾವತಿ ನಿಯಮ ಹೋಲಿಸಿ."
-        ]
-      },
-      "takeaway": {
-        "en": "A monthly plan is a visibility tool, not a promise that every month will go perfectly. Protect essentials first and review the plan when income or costs change.",
-        "hi": "मासिक योजना खर्च समझने का साधन है, हर महीने सब ठीक रहने की गारंटी नहीं। पहले जरूरी खर्च सुरक्षित रखें और आय या लागत बदलने पर योजना देखें।",
-        "kn": "ಮಾಸಿಕ ಯೋಜನೆ ವೆಚ್ಚ ತಿಳಿಯುವ ಸಾಧನ; ಪ್ರತಿ ತಿಂಗಳು ಎಲ್ಲವೂ ಸರಿಯಾಗಿರುತ್ತದೆ ಎಂಬ ಭರವಸೆ ಅಲ್ಲ. ಅಗತ್ಯಗಳನ್ನು ಮೊದಲು ಕಾಪಾಡಿ, ಆದಾಯ ಅಥವಾ ವೆಚ್ಚ ಬದಲಾದಾಗ ಯೋಜನೆ ಪರಿಶೀಲಿಸಿ."
-      },
-      "resourceTitle": "RBI Financial Education",
-      "resourceUrl": "https://www.rbi.org.in/FinancialEducation/"
-    },
-    {
-      "id": "lesson-3",
-      "category": 2,
-      "date": "2026-12-12",
-      "title": {
-        "en": "Sales are not profit",
-        "hi": "बिक्री लाभ नहीं है",
-        "kn": "ಮಾರಾಟವೇ ಲಾಭವಲ್ಲ"
-      },
-      "body": {
-        "en": "Separate household and shop accounts. Record inventory, rent, supplier dues and cash receipts. Profit is revenue minus costs, not the cash in your drawer. Keep working capital available and compare borrowing costs.",
-        "hi": "घर और दुकान के खाते अलग रखें। माल, किराया, देनदारी और नकद लिखें। लाभ आय में से लागत घटाने पर मिलता है। कार्यशील पूंजी रखें।",
-        "kn": "ಮನೆ ಮತ್ತು ಅಂಗಡಿ ಖಾತೆ ಬೇರ್ಪಡಿಸಿ. ಸರಕು, ಬಾಡಿಗೆ, ಬಾಕಿ ಮತ್ತು ನಗದು ದಾಖಲಿಸಿ. ಆದಾಯದಿಂದ ವೆಚ್ಚ ಕಳೆದರೆ ಲಾಭ. ಕಾರ್ಯನಿಧಿ ಇರಿಸಿ."
-      },
-      "details": {
-        "en": "A shop can show strong sales and still have too little cash to pay suppliers or household bills. Record the cost of stock, rent, transport, wages, electricity, delivery charges and loan interest. The amount left after these costs is closer to operating profit than the cash collected at the counter. Keep household withdrawals separate from shop money so you can see whether the business is supporting the family or using up working capital. Before borrowing to expand, estimate whether expected cash collections can cover instalments even in a slower month. Keep invoices and payment records, and check official government portals for current registration or scheme information rather than paying an agent who promises guaranteed approval.",
-        "hi": "दुकान की बिक्री अच्छी हो सकती है, फिर भी सप्लायर या घर के बिल चुकाने के लिए नकदी कम पड़ सकती है। माल, किराया, परिवहन, मजदूरी, बिजली, डिलीवरी और ऋण ब्याज का खर्च लिखें। इन लागतों के बाद बची रकम ही वास्तविक परिचालन लाभ के करीब है, काउंटर पर मिली पूरी नकदी नहीं। घर के लिए निकाली रकम और दुकान का पैसा अलग रखें ताकि पता चले कि कारोबार परिवार को सहारा दे रहा है या कार्यशील पूंजी घटा रहा है। विस्तार के लिए कर्ज लेने से पहले धीमे महीने में भी किस्त चुकाने की क्षमता देखें। बिल और भुगतान रिकॉर्ड रखें; पक्की मंजूरी का वादा करने वाले एजेंट को भुगतान करने के बजाय सरकारी पोर्टल पर जानकारी जांचें।",
-        "kn": "ಅಂಗಡಿಯಲ್ಲಿ ಮಾರಾಟ ಚೆನ್ನಾಗಿದ್ದರೂ ಪೂರೈಕೆದಾರರಿಗೆ ಅಥವಾ ಮನೆಯ ಬಿಲ್ ಪಾವತಿಸಲು ನಗದು ಕಡಿಮೆಯಾಗಿರಬಹುದು. ಸರಕು, ಬಾಡಿಗೆ, ಸಾರಿಗೆ, ವೇತನ, ವಿದ್ಯುತ್, ವಿತರಣಾ ಶುಲ್ಕ ಮತ್ತು ಸಾಲದ ಬಡ್ಡಿ ದಾಖಲಿಸಿ. ಈ ವೆಚ್ಚಗಳ ನಂತರ ಉಳಿಯುವುದೇ ಕಾರ್ಯಾಚರಣೆಯ ಲಾಭಕ್ಕೆ ಹತ್ತಿರ; ಕೌಂಟರ್‌ನಲ್ಲಿ ಬಂದ ಸಂಪೂರ್ಣ ಹಣವಲ್ಲ. ಮನೆಯ ಖರ್ಚಿಗೆ ತೆಗೆದ ಹಣವನ್ನು ಅಂಗಡಿಯ ಹಣದಿಂದ ಬೇರ್ಪಡಿಸಿ. ವಿಸ್ತರಣೆಗೆ ಸಾಲ ಪಡೆಯುವ ಮೊದಲು ನಿಧಾನವಾದ ತಿಂಗಳಲ್ಲಿಯೂ ಕಂತು ಪಾವತಿಸಬಹುದೇ ಎಂದು ಲೆಕ್ಕಿಸಿ. ಬಿಲ್ ಮತ್ತು ಪಾವತಿ ದಾಖಲೆ ಉಳಿಸಿ; ಖಚಿತ ಅನುಮೋದನೆ ಭರವಸೆ ನೀಡುವ ಏಜೆಂಟ್‌ಗೆ ಹಣ ಕೊಡುವ ಬದಲು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ತಾಣ ಪರಿಶೀಲಿಸಿ."
-      },
-      "points": {
-        "en": [
-          "Track stock purchases, rent, utilities, wages, delivery and interest as separate costs.",
-          "Keep household withdrawals separate from business cash and supplier payments.",
-          "Check cash flow across a slow month before taking a new loan.",
-          "Use official government portals for registration and scheme details; avoid agents promising guaranteed approvals."
-        ],
-        "hi": [
-          "माल, किराया, बिजली, मजदूरी, डिलीवरी और ब्याज अलग-अलग लिखें।",
-          "घर के लिए निकाली रकम को दुकान की नकदी और सप्लायर भुगतान से अलग रखें।",
-          "नया ऋण लेने से पहले धीमे महीने का नकदी प्रवाह देखें।",
-          "पंजीकरण और योजनाओं के लिए सरकारी पोर्टल देखें; पक्की मंजूरी का वादा करने वाले एजेंट से बचें।"
-        ],
-        "kn": [
-          "ಸರಕು, ಬಾಡಿಗೆ, ವಿದ್ಯುತ್, ವೇತನ, ವಿತರಣೆ ಮತ್ತು ಬಡ್ಡಿಯನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಿ.",
-          "ಮನೆಯ ಖರ್ಚಿನ ಹಣವನ್ನು ಅಂಗಡಿ ನಗದು ಮತ್ತು ಪೂರೈಕೆದಾರರ ಪಾವತಿಯಿಂದ ಬೇರ್ಪಡಿಸಿ.",
-          "ಹೊಸ ಸಾಲದ ಮೊದಲು ನಿಧಾನ ತಿಂಗಳ ನಗದು ಹರಿವು ಪರಿಶೀಲಿಸಿ.",
-          "ನೋಂದಣಿ ಮತ್ತು ಯೋಜನೆಗೆ ಅಧಿಕೃತ ಸರ್ಕಾರಿ ತಾಣ ಬಳಸಿ; ಖಚಿತ ಅನುಮೋದನೆ ಹೇಳುವ ಏಜೆಂಟ್ ತಪ್ಪಿಸಿ."
-        ]
-      },
-      "takeaway": {
-        "en": "Sales are only one part of the picture. Knowing costs, cash due and money withdrawn for home helps protect both the shop and the family budget.",
-        "hi": "बिक्री पूरी तस्वीर नहीं है। लागत, बकाया नकदी और घर के लिए निकाली रकम समझने से दुकान और परिवार का बजट सुरक्षित रखने में मदद मिलती है।",
-        "kn": "ಮಾರಾಟ ಮಾತ್ರ ಸಂಪೂರ್ಣ ಚಿತ್ರವಲ್ಲ. ವೆಚ್ಚ, ಬರಬೇಕಾದ ಹಣ ಮತ್ತು ಮನೆಗೆ ತೆಗೆದ ಮೊತ್ತ ತಿಳಿದರೆ ಅಂಗಡಿ ಹಾಗೂ ಕುಟುಂಬದ ಬಜೆಟ್ ಕಾಪಾಡಬಹುದು."
-      },
-      "resourceTitle": "Udyam Registration — Government of India",
-      "resourceUrl": "https://udyamregistration.gov.in/"
     }
   ],
   "assets": [
@@ -1141,15 +1246,16 @@
     {
       "city": "Bengaluru",
       "pin": "560004",
+      "isSample": true,
       "title": {
         "en": "Proposed park walk",
         "hi": "प्रस्तावित पार्क सैर",
         "kn": "ಪ್ರಸ್ತಾವಿತ ಉದ್ಯಾನ ನಡಿಗೆ"
       },
       "details": {
-        "en": "Example only; venue and date not confirmed.",
-        "hi": "केवल उदाहरण; स्थान और तारीख तय नहीं।",
-        "kn": "ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ."
+        "en": "Starter example only; venue and date confirmed once a local host shares their circle.",
+        "hi": "केवल प्रारंभिक उदाहरण; स्थानीय मेज़बान के जुड़ने पर स्थान और तारीख तय होगी।",
+        "kn": "ಆರಂಭಿಕ ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳೀಯ ಆಯೋಜಕರು ಸೇರಿದ ನಂತರ ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಲಿದೆ."
       },
       "rsvp": "",
       "aliases": [
@@ -1161,102 +1267,6 @@
         "ಬಸವನಗುಡಿ"
       ],
       "area": "Basavanagudi"
-    },
-    {
-      "city": "Bengaluru",
-      "pin": "560041",
-      "title": {
-        "en": "Proposed park walk",
-        "hi": "प्रस्तावित पार्क सैर",
-        "kn": "ಪ್ರಸ್ತಾವಿತ ಉದ್ಯಾನ ನಡಿಗೆ"
-      },
-      "details": {
-        "en": "Example only; venue and date not confirmed.",
-        "hi": "केवल उदाहरण; स्थान और तारीख तय नहीं।",
-        "kn": "ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ."
-      },
-      "rsvp": "",
-      "aliases": [
-        "Bangalore",
-        "ಬೆಂಗಳೂರು",
-        "बेंगलुरु",
-        "बैंगलोर",
-        "ಜಯನಗರ",
-        "जयनगर"
-      ],
-      "area": "Jayanagar"
-    },
-    {
-      "city": "Bengaluru",
-      "pin": "560078",
-      "title": {
-        "en": "Proposed park walk",
-        "hi": "प्रस्तावित पार्क सैर",
-        "kn": "ಪ್ರಸ್ತಾವಿತ ಉದ್ಯಾನ ನಡಿಗೆ"
-      },
-      "details": {
-        "en": "Example only; venue and date not confirmed.",
-        "hi": "केवल उदाहरण; स्थान और तारीख तय नहीं।",
-        "kn": "ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ."
-      },
-      "rsvp": "",
-      "aliases": [
-        "Bangalore",
-        "ಬೆಂಗಳೂರು",
-        "बेंगलुरु",
-        "बैंगलोर",
-        "ಜೆಪಿ ನಗರ",
-        "जेपी नगर"
-      ],
-      "area": "JP Nagar"
-    },
-    {
-      "city": "Bengaluru",
-      "pin": "560066",
-      "title": {
-        "en": "Proposed park walk",
-        "hi": "प्रस्तावित पार्क सैर",
-        "kn": "ಪ್ರಸ್ತಾವಿತ ಉದ್ಯಾನ ನಡಿಗೆ"
-      },
-      "details": {
-        "en": "Example only; venue and date not confirmed.",
-        "hi": "केवल उदाहरण; स्थान और तारीख तय नहीं।",
-        "kn": "ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ."
-      },
-      "rsvp": "",
-      "aliases": [
-        "Bangalore",
-        "ಬೆಂಗಳೂರು",
-        "बेंगलुरु",
-        "बैंगलोर",
-        "ವೈಟ್‌ಫೀಲ್ಡ್",
-        "व्हाइटफील्ड"
-      ],
-      "area": "Whitefield"
-    },
-    {
-      "city": "Bengaluru",
-      "pin": "560100",
-      "title": {
-        "en": "Proposed park walk",
-        "hi": "प्रस्तावित पार्क सैर",
-        "kn": "ಪ್ರಸ್ತಾವಿತ ಉದ್ಯಾನ ನಡಿಗೆ"
-      },
-      "details": {
-        "en": "Example only; venue and date not confirmed.",
-        "hi": "केवल उदाहरण; स्थान और तारीख तय नहीं।",
-        "kn": "ಉದಾಹರಣೆ ಮಾತ್ರ; ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಯಾಗಿಲ್ಲ."
-      },
-      "rsvp": "",
-      "aliases": [
-        "Bangalore",
-        "ಬೆಂಗಳೂರು",
-        "बेंगलुरु",
-        "बैंगलोर",
-        "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",
-        "इलेक्ट्रॉनिक सिटी"
-      ],
-      "area": "Electronic City"
     }
   ],
   "postalReference": {

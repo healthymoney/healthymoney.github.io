@@ -23,11 +23,15 @@ test('three complete language dictionaries and localized content',()=>{
     for(const a of data.assets){assert.ok(a.name[lang]);assert.equal(a.factors[lang].length,3);}
     for(const e of data.events){assert.ok(e.title[lang]);assert.ok(e.details[lang]);}
   }
-  assert.deepEqual([...new Set(data.articles.map(a=>a.category))].sort(),[0,1,2]);
+  assert.equal(data.articles.length,1);
+  assert.equal(data.articles[0].isSample,true);
+  assert.ok([0,1,2].includes(data.articles[0].category));
 });
 test('event filters handle aliases and partial PINs',()=>{
+  assert.equal(data.events.length,1);
+  assert.equal(data.events[0].isSample,true);
   assert.equal(data.events.filter(e=>call('matchesEvent',e,'','')).length,0);
-  assert.equal(data.events.filter(e=>call('matchesEvent',e,'Whitefield','560066')).length,1);
+  assert.equal(data.events.filter(e=>call('matchesEvent',e,'Basavanagudi','560004')).length,1);
   assert.equal(data.events.filter(e=>call('matchesEvent',e,'Yelahanka','560064')).length,0);
   assert.equal(call('normalizePin','५६००६४'),'560064');
   assert.equal(call('normalizePin','೫೬೦೦೬೪'),'560064');
@@ -94,4 +98,25 @@ test('Health-to-Wealth habitCompound math, Dil Se Shorts/Live/Support subsection
     for(const t of data.supportTiers)assert.ok(t.title[l]&&t.description[l]);
   }
 });
+
+test('1st-idea sample replacement removes all sample entries and top subnav covers multi-section pages',()=>{
+  const app=read('app.js');
+  assert.ok(app.includes('class="page-subnav"'));
+  assert.ok(app.includes('function jumpToSection'));
+  assert.ok(app.includes('id="blogWriter"'));
+  assert.ok(app.includes('id="quickFindInput"'));
+  assert.ok(fs.existsSync(path.join(root,'docs','blog-publishing.md')));
+  assert.equal(call('hasActiveSample',data.articles,[]),true);
+  const firstPost=call('buildArticleFromInput',{id:'my-first-idea',category:1,title:'Track monthly bills first',summary:'Record rent and utilities before optional spending.',details:'Full household checklist for monthly salary tracking and bill reserves.',pointsText:'List fixed bills\nKeep an emergency buffer\nReview monthly statements',takeaway:'Clarity prevents surprise shortfalls.',resourceTitle:'RBI Financial Education',resourceUrl:'https://www.rbi.org.in/FinancialEducation/'});
+  const merged=call('mergeArticlesWithSampleReplacement',data.articles,[firstPost]);
+  assert.equal(merged.length,1);
+  assert.equal(merged[0].id,'my-first-idea');
+  assert.equal(Boolean(merged[0].isSample),false);
+  assert.equal(call('hasActiveSample',data.articles,[firstPost]),false);
+  const cleanDb=call('buildCleanDatabase',data,[firstPost],true);
+  assert.equal(cleanDb.articles.some(a=>a.isSample),false);
+  assert.equal(cleanDb.events.some(e=>e.isSample),false);
+  assert.equal(cleanDb.events.length,0);
+});
+
 

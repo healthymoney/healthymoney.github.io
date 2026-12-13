@@ -57,3 +57,10 @@
 - Added the "Money that makes health" habit-swap compounding calculator and persistent medical readiness checklist as separate sections inside **Health Analyzer** (`#health`), with WhatsApp/clipboard sharing.
 - Merged 60-second multilingual Shorts (listen/read script now, ready for future video URLs), upcoming Live Community Sessions, and transparent SEBI-compliant Support & Partner + site-sharing sections inside **Dil Se** (`#dil-se`).
 - Added localized UI strings across English, Hindi, and Kannada plus updated unit and browser tests.
+
+## v0.2.6 — Top section navigation, Quick Find, Blog studio & sample minimization
+- Added an explicit **Jump to section** navigation bar (`.page-subnav`) at the top of every multi-section page (`#home`, `#news`, `#money`, `#health`, `#dil-se`, `#blogs`) and fixed section-rail jumps so scrolling never redirects back to `#home`.
+- Added client-side **Quick Find** search-as-navigation on `#home` to jump straight to lessons, calculators, books, health news, Shorts, and the blog editor.
+- Minimized starter sample data in `data/content.json` (`articles` and `events`) down to **1** starter entry each (`isSample: true`) and replaced unrelated `"Sample edition"` labels on tools.
+- Added an interactive **Write / Update Blog** workflow in `#blogs` plus **Publish as 1st Blog (replaces sample)** on `#home`, along with one-click clean `content.json` export (0 samples) and `docs/blog-publishing.md`.
+
