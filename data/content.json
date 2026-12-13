@@ -176,7 +176,7 @@
       "ideaSubject": "HealthyMoney — Community idea",
       "gmailOpened": "Gmail compose opened. Review your message and press Send.",
       "continueAreas": "Continue to local circles",
-      "navNews": "News & Read + Radio",
+      "navNews": "News Read",
       "health": "Health analyzer",
       "moneyResources": "Financial learning resources",
       "moneyResourcesIntro": "Official financial education sources, ordered by their latest review date.",
@@ -220,7 +220,11 @@
       "readOfficial": "Read official update",
       "urgentTitle": "When to seek urgent help",
       "urgentText": "Seek urgent medical help for chest pain, severe breathing difficulty, signs of stroke, unconsciousness, severe bleeding or a sudden severe allergic reaction. In India, call 112 for emergency assistance.",
-      "olderAdultNote": "For adults over 64, weight goals should be individualized with a clinician; BMI alone is not enough."
+      "olderAdultNote": "For adults over 64, weight goals should be individualized with a clinician; BMI alone is not enough.",
+      "newsRead": "News Read",
+      "newsRadio": "News Radio",
+      "newsReadTitle": "News to read",
+      "newsRadioTitle": "News Radio"
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -398,7 +402,7 @@
       "ideaSubject": "HealthyMoney — सामुदायिक विचार",
       "gmailOpened": "Gmail का संदेश-लेखन खुल गया है। संदेश जाँचकर Send दबाएँ।",
       "continueAreas": "स्थानीय समूह देखने के लिए आगे बढ़ें",
-      "navNews": "समाचार, पढ़ें और रेडियो",
+      "navNews": "समाचार पढ़ें",
       "health": "स्वास्थ्य विश्लेषक",
       "moneyResources": "वित्तीय सीखने के संसाधन",
       "moneyResourcesIntro": "नवीनतम समीक्षा तिथि के अनुसार आधिकारिक वित्तीय शिक्षा स्रोत।",
@@ -442,7 +446,11 @@
       "readOfficial": "आधिकारिक अपडेट पढ़ें",
       "urgentTitle": "कब तुरंत सहायता लें",
       "urgentText": "सीने में दर्द, साँस लेने में गंभीर कठिनाई, स्ट्रोक के संकेत, बेहोशी, गंभीर रक्तस्राव या अचानक गंभीर एलर्जी होने पर तुरंत चिकित्सा सहायता लें। भारत में आपात सहायता के लिए 112 पर कॉल करें।",
-      "olderAdultNote": "64 वर्ष से अधिक आयु में वज़न का लक्ष्य चिकित्सक के साथ व्यक्तिगत रूप से तय करें; केवल BMI पर्याप्त नहीं है।"
+      "olderAdultNote": "64 वर्ष से अधिक आयु में वज़न का लक्ष्य चिकित्सक के साथ व्यक्तिगत रूप से तय करें; केवल BMI पर्याप्त नहीं है।",
+      "newsRead": "समाचार पढ़ें",
+      "newsRadio": "समाचार रेडियो",
+      "newsReadTitle": "पढ़ने योग्य समाचार",
+      "newsRadioTitle": "समाचार रेडियो"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -620,7 +628,7 @@
       "ideaSubject": "HealthyMoney — ಸಮುದಾಯದ ಆಲೋಚನೆ",
       "gmailOpened": "Gmail ಸಂದೇಶ ರಚನೆ ತೆರೆದಿದೆ. ಪರಿಶೀಲಿಸಿ Send ಒತ್ತಿರಿ.",
       "continueAreas": "ಸ್ಥಳೀಯ ವಲಯಗಳನ್ನು ನೋಡಲು ಮುಂದುವರಿಯಿರಿ",
-      "navNews": "ಸುದ್ದಿ, ಓದು ಮತ್ತು ರೇಡಿಯೋ",
+      "navNews": "ಸುದ್ದಿ ಓದು",
       "health": "ಆರೋಗ್ಯ ವಿಶ್ಲೇಷಕ",
       "moneyResources": "ಹಣಕಾಸು ಕಲಿಕಾ ಸಂಪನ್ಮೂಲಗಳು",
       "moneyResourcesIntro": "ಇತ್ತೀಚಿನ ಪರಿಶೀಲನಾ ದಿನಾಂಕದಂತೆ ಕ್ರಮಗೊಳಿಸಿದ ಅಧಿಕೃತ ಹಣಕಾಸು ಶಿಕ್ಷಣ ಮೂಲಗಳು.",
@@ -664,7 +672,11 @@
       "readOfficial": "ಅಧಿಕೃತ ನವೀಕರಣ ಓದಿ",
       "urgentTitle": "ತುರ್ತು ಸಹಾಯ ಯಾವಾಗ ಪಡೆಯಬೇಕು",
       "urgentText": "ಎದೆನೋವು, ತೀವ್ರ ಉಸಿರಾಟದ ತೊಂದರೆ, ಸ್ಟ್ರೋಕ್ ಲಕ್ಷಣಗಳು, ಪ್ರಜ್ಞೆ ತಪ್ಪುವುದು, ತೀವ್ರ ರಕ್ತಸ್ರಾವ ಅಥವಾ ತೀವ್ರ ಅಲರ್ಜಿ ಕಂಡುಬಂದರೆ ತಕ್ಷಣ ವೈದ್ಯಕೀಯ ಸಹಾಯ ಪಡೆಯಿರಿ. ಭಾರತದಲ್ಲಿ ತುರ್ತು ಸಹಾಯಕ್ಕಾಗಿ 112 ಕರೆಮಾಡಿ.",
-      "olderAdultNote": "64 ವರ್ಷ ಮೇಲ್ಪಟ್ಟವರ ತೂಕದ ಗುರಿಯನ್ನು ವೈದ್ಯರೊಂದಿಗೆ ವೈಯಕ್ತಿಕವಾಗಿ ನಿರ್ಧರಿಸಬೇಕು; BMI ಮಾತ್ರ ಸಾಕಾಗುವುದಿಲ್ಲ."
+      "olderAdultNote": "64 ವರ್ಷ ಮೇಲ್ಪಟ್ಟವರ ತೂಕದ ಗುರಿಯನ್ನು ವೈದ್ಯರೊಂದಿಗೆ ವೈಯಕ್ತಿಕವಾಗಿ ನಿರ್ಧರಿಸಬೇಕು; BMI ಮಾತ್ರ ಸಾಕಾಗುವುದಿಲ್ಲ.",
+      "newsRead": "ಸುದ್ದಿ ಓದು",
+      "newsRadio": "ಸುದ್ದಿ ರೇಡಿಯೋ",
+      "newsReadTitle": "ಓದಲು ಸುದ್ದಿ",
+      "newsRadioTitle": "ಸುದ್ದಿ ರೇಡಿಯೋ"
     }
   },
   "articles": [
