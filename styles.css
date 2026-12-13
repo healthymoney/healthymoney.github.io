@@ -1386,7 +1386,6 @@ audio {
   .hw-fields,
   .hw-metrics,
   .support-tiers,
-  .blog-writer-grid,
   .debt-top-fields,
   .debt-options-grid {
     grid-template-columns: 1fr;
