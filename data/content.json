@@ -230,7 +230,18 @@
       "bmiUnder": "Below the adult reference range",
       "bmiHealthy": "Within the adult reference range",
       "bmiOver": "Above the adult reference range",
-      "bmiHigh": "High adult BMI screening range"
+      "bmiHigh": "High adult BMI screening range",
+      "bookSectionTitle": "Books for financial independence",
+      "bookIntro": "A curated shelf of books recommended by independent financial advisers, CFP® planners and financial-literacy sources. These books build knowledge and habits; they do not guarantee wealth.",
+      "bookReadFor": "What you can learn",
+      "bookWhy": "Why it is recommended",
+      "bookAdvisor": "Recommendation source",
+      "bookBeginner": "Beginner",
+      "bookAll": "All levels",
+      "bookIntermediate": "Some investing experience",
+      "bookIndia": "India-focused",
+      "bookGlobal": "Global principles; adapt locally",
+      "bookDisclaimer": "Educational only, not personal financial advice. Tax, retirement, insurance and investment examples may be country-specific. Indian readers should verify current rules with official sources or a SEBI-registered adviser. No book guarantees financial independence."
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -462,7 +473,18 @@
       "bmiUnder": "वयस्क संदर्भ सीमा से कम",
       "bmiHealthy": "वयस्क संदर्भ सीमा के भीतर",
       "bmiOver": "वयस्क संदर्भ सीमा से अधिक",
-      "bmiHigh": "उच्च BMI स्क्रीनिंग सीमा"
+      "bmiHigh": "उच्च BMI स्क्रीनिंग सीमा",
+      "bookSectionTitle": "वित्तीय स्वतंत्रता के लिए किताबें",
+      "bookIntro": "स्वतंत्र वित्तीय सलाहकारों, CFP® योजनाकारों और वित्तीय शिक्षा स्रोतों द्वारा सुझाई गई किताबें। ये ज्ञान और अच्छी आदतें विकसित करती हैं; धन की गारंटी नहीं देतीं।",
+      "bookReadFor": "आप क्या सीख सकते हैं",
+      "bookWhy": "यह क्यों सुझाई गई है",
+      "bookAdvisor": "सिफारिश का स्रोत",
+      "bookBeginner": "शुरुआती",
+      "bookAll": "सभी स्तर",
+      "bookIntermediate": "निवेश का कुछ अनुभव",
+      "bookIndia": "भारत-केंद्रित",
+      "bookGlobal": "वैश्विक सिद्धांत; स्थानीय नियम देखें",
+      "bookDisclaimer": "केवल शिक्षा के लिए, व्यक्तिगत वित्तीय सलाह नहीं। कर, रिटायरमेंट, बीमा और निवेश के उदाहरण देश के अनुसार बदल सकते हैं। भारतीय पाठक आधिकारिक स्रोतों या SEBI-पंजीकृत सलाहकार से मौजूदा नियम जाँचें। कोई किताब वित्तीय स्वतंत्रता की गारंटी नहीं देती।"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -694,7 +716,18 @@
       "bmiUnder": "ವಯಸ್ಕರ ಉಲ್ಲೇಖ ಮಿತಿಗಿಂತ ಕಡಿಮೆ",
       "bmiHealthy": "ವಯಸ್ಕರ ಉಲ್ಲೇಖ ಮಿತಿಯೊಳಗೆ",
       "bmiOver": "ವಯಸ್ಕರ ಉಲ್ಲೇಖ ಮಿತಿಗಿಂತ ಹೆಚ್ಚು",
-      "bmiHigh": "ಹೆಚ್ಚಿನ ವಯಸ್ಕ BMI ತಪಾಸಣೆ ವ್ಯಾಪ್ತಿ"
+      "bmiHigh": "ಹೆಚ್ಚಿನ ವಯಸ್ಕ BMI ತಪಾಸಣೆ ವ್ಯಾಪ್ತಿ",
+      "bookSectionTitle": "ಆರ್ಥಿಕ ಸ್ವಾತಂತ್ರ್ಯಕ್ಕಾಗಿ ಪುಸ್ತಕಗಳು",
+      "bookIntro": "ಸ್ವತಂತ್ರ ಹಣಕಾಸು ಸಲಹೆಗಾರರು, CFP® ಯೋಜಕರು ಮತ್ತು ಹಣಕಾಸು ಶಿಕ್ಷಣ ಮೂಲಗಳು ಶಿಫಾರಸು ಮಾಡಿದ ಪುಸ್ತಕಗಳು. ಇವು ಜ್ಞಾನ ಮತ್ತು ಉತ್ತಮ ಅಭ್ಯಾಸಗಳನ್ನು ಬೆಳೆಸುತ್ತವೆ; ಸಂಪತ್ತಿನ ಭರವಸೆ ನೀಡುವುದಿಲ್ಲ.",
+      "bookReadFor": "ನೀವು ಏನು ಕಲಿಯಬಹುದು",
+      "bookWhy": "ಇದನ್ನು ಏಕೆ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ",
+      "bookAdvisor": "ಶಿಫಾರಸಿನ ಮೂಲ",
+      "bookBeginner": "ಆರಂಭಿಕ",
+      "bookAll": "ಎಲ್ಲಾ ಹಂತಗಳು",
+      "bookIntermediate": "ಸ್ವಲ್ಪ ಹೂಡಿಕೆ ಅನುಭವ",
+      "bookIndia": "ಭಾರತಕ್ಕೆ ಹೊಂದುವದು",
+      "bookGlobal": "ಜಾಗತಿಕ ತತ್ವಗಳು; ಸ್ಥಳೀಯವಾಗಿ ಹೊಂದಿಸಿ",
+      "bookDisclaimer": "ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಮಾತ್ರ; ವೈಯಕ್ತಿಕ ಹಣಕಾಸು ಸಲಹೆಯಲ್ಲ. ತೆರಿಗೆ, ನಿವೃತ್ತಿ, ವಿಮೆ ಮತ್ತು ಹೂಡಿಕೆ ಉದಾಹರಣೆಗಳು ದೇಶದಿಂದ ದೇಶಕ್ಕೆ ಬದಲಾಗಬಹುದು. ಭಾರತದ ಓದುಗರು ಅಧಿಕೃತ ಮೂಲಗಳು ಅಥವಾ SEBI-ನೋಂದಾಯಿತ ಸಲಹೆಗಾರರಿಂದ ನಿಯಮಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು. ಯಾವುದೇ ಪುಸ್ತಕವೂ ಆರ್ಥಿಕ ಸ್ವಾತಂತ್ರ್ಯ ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ."
     }
   },
   "articles": [
@@ -1448,6 +1481,98 @@
       "summaryKey": "newsAmr",
       "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2338081&lang=1&reg=3",
       "source": "Press Information Bureau, Government of India"
+    }
+  ],
+  "books": [
+    {
+      "title": "Let’s Talk Money: You’ve Worked Hard for It, Now Make It Work for You",
+      "author": "Monika Halan",
+      "level": "bookBeginner",
+      "fit": "bookIndia",
+      "description": {
+        "en": "An India-specific guide to household cash flow, emergency savings, insurance, investments and retirement planning.",
+        "hi": "भारतीय परिवारों के नकदी प्रवाह, आपातकालीन बचत, बीमा, निवेश और रिटायरमेंट योजना पर मार्गदर्शिका।",
+        "kn": "ಭಾರತೀಯ ಕುಟುಂಬಗಳ ಹಣದ ಹರಿವು, ತುರ್ತು ಉಳಿತಾಯ, ವಿಮೆ, ಹೂಡಿಕೆ ಮತ್ತು ನಿವೃತ್ತಿ ಯೋಜನೆಯ ಮಾರ್ಗದರ್ಶಿ."
+      },
+      "why": {
+        "en": "A practical first read for Indian households; the author’s page includes endorsements from experienced Indian finance leaders.",
+        "hi": "भारतीय परिवारों के लिए उपयोगी पहली किताब; लेखक के पेज पर भारत के अनुभवी वित्त विशेषज्ञों की सराहना है।",
+        "kn": "ಭಾರತೀಯ ಕುಟುಂಬಗಳಿಗೆ ಉಪಯುಕ್ತ ಮೊದಲ ಓದು; ಲೇಖಕರ ಪುಟದಲ್ಲಿ ಭಾರತದ ಅನುಭವಿ ಹಣಕಾಸು ನಾಯಕರ ಮೆಚ್ಚುಗೆಗಳಿವೆ."
+      },
+      "sourceName": "Author’s book page and endorsements",
+      "sourceUrl": "https://www.monikahalan.com/lets-talk-money-english/"
+    },
+    {
+      "title": "The Psychology of Money",
+      "author": "Morgan Housel",
+      "level": "bookBeginner",
+      "fit": "bookGlobal",
+      "description": {
+        "en": "Short stories on how behaviour, emotions, patience and risk shape money decisions.",
+        "hi": "व्यवहार, भावनाएँ, धैर्य और जोखिम पैसों के फैसलों को कैसे प्रभावित करते हैं—इस पर छोटी कहानियाँ।",
+        "kn": "ವರ್ತನೆ, ಭಾವನೆ, ತಾಳ್ಮೆ ಮತ್ತು ಅಪಾಯ ಹಣದ ನಿರ್ಧಾರಗಳನ್ನು ಹೇಗೆ ರೂಪಿಸುತ್ತವೆ ಎಂಬ ಚಿಕ್ಕ ಕಥೆಗಳು."
+      },
+      "why": {
+        "en": "Four independent financial advisers interviewed by Investopedia recommended it.",
+        "hi": "Investopedia द्वारा साक्षात्कार किए गए चार स्वतंत्र वित्तीय सलाहकारों ने इसे सुझाया।",
+        "kn": "Investopedia ಸಂದರ್ಶನ ಮಾಡಿದ ನಾಲ್ವರು ಸ್ವತಂತ್ರ ಹಣಕಾಸು ಸಲಹೆಗಾರರು ಇದನ್ನು ಶಿಫಾರಸು ಮಾಡಿದ್ದಾರೆ."
+      },
+      "sourceName": "Investopedia — independent adviser interviews",
+      "sourceUrl": "https://www.investopedia.com/top-investing-books-recommended-by-financial-advisors-7556893"
+    },
+    {
+      "title": "Just Keep Buying",
+      "author": "Nick Maggiulli",
+      "level": "bookIntermediate",
+      "fit": "bookGlobal",
+      "description": {
+        "en": "A data-led look at saving, spending, investing and building wealth consistently.",
+        "hi": "बचत, खर्च, निवेश और लगातार संपत्ति बनाने पर डेटा-आधारित दृष्टिकोण।",
+        "kn": "ಉಳಿತಾಯ, ಖರ್ಚು, ಹೂಡಿಕೆ ಮತ್ತು ನಿರಂತರ ಸಂಪತ್ತು ನಿರ್ಮಾಣದ ಡೇಟಾ ಆಧಾರಿತ ವಿವರಣೆ."
+      },
+      "why": {
+        "en": "Recommended by Jackie Griggs, CFP® and financial planner. Market and account examples may be US-specific.",
+        "hi": "CFP® और वित्तीय योजनाकार Jackie Griggs ने इसे सुझाया है। बाजार और खातों के उदाहरण अमेरिकी संदर्भ के हो सकते हैं।",
+        "kn": "CFP® ಹಣಕಾಸು ಯೋಜಕಿ Jackie Griggs ಶಿಫಾರಸು ಮಾಡಿದ್ದಾರೆ. ಮಾರುಕಟ್ಟೆ ಮತ್ತು ಖಾತೆಗಳ ಉದಾಹರಣೆಗಳು ಅಮೆರಿಕಕ್ಕೆ ಸಂಬಂಧಿಸಿರಬಹುದು."
+      },
+      "sourceName": "Wrenne Financial Planning — CFP® planner",
+      "sourceUrl": "https://info.wrennefinancial.com/wfp-blog/tis-the-season-for-some-wfp-book-and-podcast-recommendations"
+    },
+    {
+      "title": "The Richest Man in Babylon",
+      "author": "George S. Clason",
+      "level": "bookBeginner",
+      "fit": "bookGlobal",
+      "description": {
+        "en": "Financial parables about paying yourself first, controlling expenses and putting savings to work.",
+        "hi": "पहले खुद के लिए बचत, खर्च पर नियंत्रण और बचत को काम में लगाने की आदतें सिखाने वाली कहानियाँ।",
+        "kn": "ಮೊದಲು ಸ್ವಂತ ಉಳಿತಾಯ, ಖರ್ಚಿನ ನಿಯಂತ್ರಣ ಮತ್ತು ಉಳಿತಾಯವನ್ನು ಬಳಸುವ ಅಭ್ಯಾಸಗಳನ್ನು ಕಲಿಸುವ ಕಥೆಗಳು."
+      },
+      "why": {
+        "en": "Recommended by financial planners at Wrenne Financial Planning and an independent adviser interviewed by Investopedia.",
+        "hi": "Wrenne Financial Planning के योजनाकारों और Investopedia द्वारा साक्षात्कार किए गए एक स्वतंत्र सलाहकार ने इसे सुझाया।",
+        "kn": "Wrenne Financial Planning ಯೋಜಕರು ಮತ್ತು Investopedia ಸಂದರ್ಶನ ಮಾಡಿದ ಸ್ವತಂತ್ರ ಸಲಹೆಗಾರರು ಇದನ್ನು ಶಿಫಾರಸು ಮಾಡಿದ್ದಾರೆ."
+      },
+      "sourceName": "Wrenne Financial Planning and Investopedia",
+      "sourceUrl": "https://info.wrennefinancial.com/wfp-blog/tis-the-season-for-some-wfp-book-and-podcast-recommendations"
+    },
+    {
+      "title": "The Millionaire Next Door",
+      "author": "Thomas J. Stanley and William D. Danko",
+      "level": "bookAll",
+      "fit": "bookGlobal",
+      "description": {
+        "en": "Explores modest living, disciplined spending and the difference between looking wealthy and building net worth.",
+        "hi": "सादगी, अनुशासित खर्च और अमीर दिखने तथा वास्तविक संपत्ति बनाने के अंतर पर चर्चा।",
+        "kn": "ಸರಳ ಜೀವನ, ನಿಯಂತ್ರಿತ ಖರ್ಚು ಮತ್ತು ನಿಜವಾದ ಸಂಪತ್ತು ಕಟ್ಟುವುದರ ನಡುವಿನ ವ್ಯತ್ಯಾಸ."
+      },
+      "why": {
+        "en": "Recommended by Jen Quire, CFP®. Its research is US-based and older, so use the habits as discussion points rather than current Indian data.",
+        "hi": "CFP® योजनाकार Jen Quire ने इसे सुझाया है। इसका शोध अमेरिका-आधारित और पुराना है; आदतों से सीखें, इसे वर्तमान भारतीय आँकड़े न मानें।",
+        "kn": "CFP® ಯೋಜಕಿ Jen Quire ಶಿಫಾರಸು ಮಾಡಿದ್ದಾರೆ. ಅಧ್ಯಯನ ಅಮೆರಿಕದದ್ದು ಮತ್ತು ಹಳೆಯದು; ಅಭ್ಯಾಸಗಳಿಂದ ಕಲಿಯಿರಿ, ಇಂದಿನ ಭಾರತೀಯ ಅಂಕಿಅಂಶವೆಂದು ಪರಿಗಣಿಸಬೇಡಿ."
+      },
+      "sourceName": "Wrenne Financial Planning — CFP® planner",
+      "sourceUrl": "https://info.wrennefinancial.com/wfp-blog/tis-the-season-for-some-wfp-book-and-podcast-recommendations"
     }
   ]
 }
