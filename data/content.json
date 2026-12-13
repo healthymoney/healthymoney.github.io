@@ -217,7 +217,10 @@
       "newsNipah": "Nipah virus disease outbreak confirmed in Telangana. Health authorities are coordinating surveillance and response. Follow official state advisories and avoid unverified claims.",
       "newsAmr": "India observed World AMR Awareness Week, highlighting responsible antibiotic use and infection prevention.",
       "newsAids": "India marked World AIDS Day with a focus on access to prevention, testing and treatment.",
-      "readOfficial": "Read official update"
+      "readOfficial": "Read official update",
+      "urgentTitle": "When to seek urgent help",
+      "urgentText": "Seek urgent medical help for chest pain, severe breathing difficulty, signs of stroke, unconsciousness, severe bleeding or a sudden severe allergic reaction. In India, call 112 for emergency assistance.",
+      "olderAdultNote": "For adults over 64, weight goals should be individualized with a clinician; BMI alone is not enough."
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -436,7 +439,10 @@
       "newsNipah": "तेलंगाना में निपाह प्रकोप की पुष्टि हुई है। स्वास्थ्य अधिकारी निगरानी और प्रतिक्रिया कर रहे हैं। आधिकारिक सलाह का पालन करें।",
       "newsAmr": "भारत ने एंटीमाइक्रोबियल रेज़िस्टेंस जागरूकता सप्ताह में जिम्मेदार एंटीबायोटिक उपयोग पर जोर दिया।",
       "newsAids": "विश्व एड्स दिवस पर रोकथाम, जाँच और उपचार तक पहुँच पर जोर दिया गया।",
-      "readOfficial": "आधिकारिक अपडेट पढ़ें"
+      "readOfficial": "आधिकारिक अपडेट पढ़ें",
+      "urgentTitle": "कब तुरंत सहायता लें",
+      "urgentText": "सीने में दर्द, साँस लेने में गंभीर कठिनाई, स्ट्रोक के संकेत, बेहोशी, गंभीर रक्तस्राव या अचानक गंभीर एलर्जी होने पर तुरंत चिकित्सा सहायता लें। भारत में आपात सहायता के लिए 112 पर कॉल करें।",
+      "olderAdultNote": "64 वर्ष से अधिक आयु में वज़न का लक्ष्य चिकित्सक के साथ व्यक्तिगत रूप से तय करें; केवल BMI पर्याप्त नहीं है।"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -655,7 +661,10 @@
       "newsNipah": "ತೆಲಂಗಾಣದಲ್ಲಿ ನಿಪಾ ಸೋಂಕಿನ ಉಲ್ಬಣ ದೃಢಪಟ್ಟಿದೆ. ಆರೋಗ್ಯ ಅಧಿಕಾರಿಗಳು ನಿಗಾವಹಿಸಿ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿದ್ದಾರೆ. ಅಧಿಕೃತ ಸಲಹೆ ಅನುಸರಿಸಿ.",
       "newsAmr": "ಭಾರತವು ಆಂಟಿಮೈಕ್ರೋಬಿಯಲ್ ಪ್ರತಿರೋಧ ಜಾಗೃತಿ ವಾರದಲ್ಲಿ ಆಂಟಿಬಯೋಟಿಕ್‌ಗಳ ಜವಾಬ್ದಾರಿಯುತ ಬಳಕೆಗೆ ಒತ್ತು ನೀಡಿತು.",
       "newsAids": "ವಿಶ್ವ ಏಡ್ಸ್ ದಿನವು ತಡೆಗಟ್ಟುವಿಕೆ, ಪರೀಕ್ಷೆ ಮತ್ತು ಚಿಕಿತ್ಸೆಗೆ ಪ್ರವೇಶದ ಮೇಲೆ ಗಮನ ಹರಿಸಿತು.",
-      "readOfficial": "ಅಧಿಕೃತ ನವೀಕರಣ ಓದಿ"
+      "readOfficial": "ಅಧಿಕೃತ ನವೀಕರಣ ಓದಿ",
+      "urgentTitle": "ತುರ್ತು ಸಹಾಯ ಯಾವಾಗ ಪಡೆಯಬೇಕು",
+      "urgentText": "ಎದೆನೋವು, ತೀವ್ರ ಉಸಿರಾಟದ ತೊಂದರೆ, ಸ್ಟ್ರೋಕ್ ಲಕ್ಷಣಗಳು, ಪ್ರಜ್ಞೆ ತಪ್ಪುವುದು, ತೀವ್ರ ರಕ್ತಸ್ರಾವ ಅಥವಾ ತೀವ್ರ ಅಲರ್ಜಿ ಕಂಡುಬಂದರೆ ತಕ್ಷಣ ವೈದ್ಯಕೀಯ ಸಹಾಯ ಪಡೆಯಿರಿ. ಭಾರತದಲ್ಲಿ ತುರ್ತು ಸಹಾಯಕ್ಕಾಗಿ 112 ಕರೆಮಾಡಿ.",
+      "olderAdultNote": "64 ವರ್ಷ ಮೇಲ್ಪಟ್ಟವರ ತೂಕದ ಗುರಿಯನ್ನು ವೈದ್ಯರೊಂದಿಗೆ ವೈಯಕ್ತಿಕವಾಗಿ ನಿರ್ಧರಿಸಬೇಕು; BMI ಮಾತ್ರ ಸಾಕಾಗುವುದಿಲ್ಲ."
     }
   },
   "articles": [
