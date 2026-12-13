@@ -57,7 +57,7 @@ function setupNavigation(){
   window.addEventListener('resize',measure);document.fonts?.ready.then(measure);return measure;
 }
 const infoRoutes=[['about','aboutTitle'],['contact','contactTitle'],['values','valuesTitle'],['privacy','privacyTitle'],['disclaimer','riskTitle'],['editorial','editorialTitle']];
-const exploreRoutes=[['home','home'],['news','navNews'],['money','shortAnalyzer'],['health','health'],['dil-se','community'],['blogs','blogs']];
+const exploreRoutes=[['home','home'],['news-read','newsRead'],['news-radio','newsRadio'],['money','shortAnalyzer'],['health','health'],['dil-se','community'],['blogs','blogs']];
 const feedbackURL='https://github.com/healthymoney/healthymoney.github.io/issues';
 function routeLinks(routes){return routes.map(([id,key])=>`<a href="#${id}">${esc(t(key))}</a>`).join('')}
 function renderBlogs(){const items=[...(data.articles||[])].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));$('#blogList').innerHTML=items.map(a=>'<article class="blog-resource"><small>'+esc(a.date)+' · '+esc(t('sampleLabel'))+'</small><h3>'+esc(tr(a.title))+'</h3><p>'+esc(tr(a.details))+'</p><p><strong>'+esc(t('takeaway'))+':</strong> '+esc(tr(a.takeaway))+'</p><a href="'+esc(a.resourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(t('furtherLearning'))+' →</a></article>').join('')}
