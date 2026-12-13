@@ -36,7 +36,7 @@ test('Quick Find and public Blogs page expose published content without editor c
   await expect(page.locator('#blogList')).toContainText('Starter sample (1/1)');
   await expect(page.locator('#blogWriter')).toHaveCount(0);
   await expect(page.locator('#blogs-process')).toHaveCount(0);
-  await expect(page.locator('#blogs .page-subnav button')).not.toContainText(/write|update/i);
+  await expect(page.locator('#blogs .page-subnav')).not.toContainText(/write|update/i);
   await expect(page.locator('#blogList')).toBeVisible();
   await expect(page.locator('#blogsDirectoryList')).toBeVisible();
 });
