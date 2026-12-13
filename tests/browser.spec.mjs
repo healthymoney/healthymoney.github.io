@@ -26,27 +26,20 @@ test('right rail shows section titles and health analyzer calculates adult BMI',
 
 test('News Read and Radio interest modes focus the matching section',async({page})=>{await page.goto('http://127.0.0.1:8000/#news');await expect(page.locator('#newsReadSection')).toBeVisible();await expect(page.locator('#newsRadioSection')).toBeVisible();await page.locator('[data-news-mode="read"]').click();await expect(page.locator('#newsReadSection')).toBeVisible();await expect(page.locator('#newsRadioSection')).toBeHidden();await page.locator('[data-news-mode="radio"]').click();await expect(page.locator('#newsRadioSection')).toBeVisible();await expect(page.locator('#newsReadSection')).toBeHidden();await page.locator('[data-news-mode="all"]').click();await expect(page.locator('#newsReadSection')).toBeVisible();await expect(page.locator('#newsRadioSection')).toBeVisible();});
 
-test('top multi-section navigation, Quick Find, and 1st blog replacing starter sample',async({page})=>{
+test('Quick Find and public Blogs page expose published content without editor controls',async({page})=>{
   await page.setViewportSize({width:1280,height:900});
-  await page.goto('http://127.0.0.1:8000/#health');
-  await expect(page.locator('#health .page-subnav button')).toHaveCount(5);
-  await page.locator('#health .page-subnav button[data-jump-target="healthWealthBridge"]').click();
-  await expect(page.locator('#health')).toBeVisible();
   await page.goto('http://127.0.0.1:8000/#home');
   await page.locator('#quickFindInput').fill('BMI');
   await expect(page.locator('#quickFindResults .quick-find-item').first()).toBeVisible();
   await page.goto('http://127.0.0.1:8000/#blogs');
   await expect(page.locator('#blogList article')).toHaveCount(1);
   await expect(page.locator('#blogList')).toContainText('Starter sample (1/1)');
-  await page.locator('#blogPostIdInput').fill('family-medical-buffer');
-  await page.locator('#blogTitleInput').fill('Keep a separate family medical jar');
-  await page.locator('#blogDetailsInput').fill('Setting aside a small liquid health buffer prevents emergency borrowing during routine clinic visits.');
-  await page.locator('#blogSaveBtn').click();
-  await expect(page.locator('#blogList')).toContainText('Keep a separate family medical jar');
-  await expect(page.locator('#blogList')).not.toContainText('Starter sample');
-  await expect(page.locator('#blogWriter')).toContainText('Zero sample data remains');
+  await expect(page.locator('#blogWriter')).toHaveCount(0);
+  await expect(page.locator('#blogs-process')).toHaveCount(0);
+  await expect(page.locator('#blogs .page-subnav button')).not.toContainText(/write|update/i);
+  await expect(page.locator('#blogList')).toBeVisible();
+  await expect(page.locator('#blogsDirectoryList')).toBeVisible();
 });
-
 test('Money Analyzer shows Owned and Debt options, switches modes, and fits 375px cleanly',async({page})=>{
   await page.setViewportSize({width:375,height:900});
   await page.goto('http://127.0.0.1:8000/#money');
