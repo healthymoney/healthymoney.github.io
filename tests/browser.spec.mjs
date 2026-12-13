@@ -79,3 +79,24 @@ test('Money Analyzer shows Owned and Debt options, switches modes, and fits 375p
   await expect(page.locator('#money-owned')).toBeVisible();
   await expect(page.locator('#money-debt')).toBeVisible();
 });
+
+
+test('Debt Analyzer labels stay left of full-width inputs across phone, tablet and desktop',async({page})=>{
+  await page.goto('http://127.0.0.1:8000/#money');
+  for(const width of [375,768,1440]){
+    await page.setViewportSize({width,height:900});
+    const checks=await page.locator('#money-debt .debt-top-fields label, #money-debt .debt-rate-fields label').evaluateAll(labels=>labels.map(label=>{
+      const input=label.querySelector('input');
+      const lr=label.getBoundingClientRect(), ir=input.getBoundingClientRect();
+      return {labelLeft:lr.left,labelRight:lr.right,inputLeft:ir.left,inputRight:ir.right,labelHeight:lr.height,inputHeight:ir.height,overflow:ir.right>lr.right+1||ir.left<lr.left-1};
+    }));
+    expect(checks.length).toBeGreaterThan(0);
+    for(const item of checks){
+      expect(item.overflow).toBeFalsy();
+      expect(item.inputLeft).toBeGreaterThan(item.labelLeft+80);
+      expect(item.inputRight).toBeLessThanOrEqual(item.labelRight+1);
+      expect(item.labelHeight).toBeGreaterThanOrEqual(item.inputHeight);
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  }
+});
