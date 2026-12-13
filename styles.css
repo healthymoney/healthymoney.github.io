@@ -1837,7 +1837,7 @@ audio {
 #money-debt .debt-top-fields label,
 #money-debt .debt-rate-fields label {
   display: grid;
-  grid-template-columns: minmax(112px, 42%) minmax(0, 1fr);
+  grid-template-columns: minmax(104px, 42fr) minmax(0, 58fr);
   align-items: center;
   column-gap: 12px;
   width: 100%;
@@ -1864,14 +1864,14 @@ audio {
   padding-top: 8px;
 }
 #money-debt .debt-rate-fields label {
-  grid-template-columns: minmax(112px, 44%) minmax(0, 1fr);
+  grid-template-columns: minmax(104px, 44fr) minmax(0, 56fr);
   font-size: 13px;
 }
 @media (max-width: 420px) {
   #money-debt .debt-option-card { padding: 12px; }
   #money-debt .debt-top-fields label,
   #money-debt .debt-rate-fields label {
-    grid-template-columns: minmax(104px, 43%) minmax(0, 1fr);
+    grid-template-columns: minmax(104px, 43fr) minmax(0, 57fr);
     column-gap: 8px;
   }
   #money-debt .debt-rate-fields { gap: 9px; }
