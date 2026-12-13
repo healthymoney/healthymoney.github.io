@@ -149,3 +149,5 @@ test('Money Analyzer splits Owned and Debt sections and calculates borrowing opt
     }
   }
 });
+
+test('debt analyzer shares principal while each option owns its own tenure, rate and fee',()=>{const app=read('app.js');assert.match(app,/let debtAmount='200000';/);assert.doesNotMatch(app,/debtTenureInput|debtTenure=/);assert.match(app,/data-debt-tenure/);assert.match(app,/calculateLoanOption\(amt,Number\(o\.tenure\),Number\(o\.rate\),Number\(o\.fee\),o\.kind\)/);for(const [id,tenure] of [['local','24'],['overdraft','12'],['hometopup','60'],['apploan','12']]){const option=app.match(new RegExp("id:'"+id+"'[^}]*"));assert.ok(option);assert.match(option[0],new RegExp("tenure:'"+tenure+"'"));}assert.match(app,/data-debt-rate/);assert.match(app,/data-debt-fee/);});
