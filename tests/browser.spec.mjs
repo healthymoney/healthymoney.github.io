@@ -54,8 +54,14 @@ test('Money Analyzer shows Owned and Debt options, switches modes, and fits 375p
   await expect(page.locator('#money-debt')).toBeVisible();
   await expect(page.locator('#debtResults .debt-table tbody tr')).toHaveCount(4);
   await page.locator('#debtAmountInput').fill('500000');
-  await page.locator('#debtTenureInput').fill('36');
+  await page.locator('[data-debt-tenure="0"]').fill('36');
+  await page.locator('[data-debt-tenure="2"]').fill('48');
+  await expect(page.locator('[data-debt-tenure="0"]')).toHaveValue('36');
+  await expect(page.locator('[data-debt-tenure="2"]')).toHaveValue('48');
   await expect(page.locator('#debtResults')).toContainText('Home Loan Top-Up');
+  await page.locator('[data-debt-rate="2"]').fill('8.5');
+  await page.locator('[data-debt-fee="2"]').fill('0.75');
+  await expect(page.locator('#debtResults .debt-table tbody tr')).toHaveCount(4);
   await page.locator('[data-debt-enable="3"]').uncheck();
   await expect(page.locator('#debtResults .debt-table tbody tr')).toHaveCount(3);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
