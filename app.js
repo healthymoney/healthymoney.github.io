@@ -470,18 +470,18 @@ function calculateLoanOption(principal,months,annualRatePct,feePct,kind='emi'){
   if(![monthly,interest,fee,total].every(Number.isFinite))return null;
   return {monthly,interest,fee,total};
 }
-let debtAmount='200000',debtTenure='24';
+let debtAmount='200000';
 const debtOptions=[
-  {id:'local',labelKey:'debtOptionLocal',noteKey:'debtLocalNote',kind:'emi',enabled:true,rate:'14',fee:'1.5'},
-  {id:'overdraft',labelKey:'debtOptionOverdraft',noteKey:'debtOverdraftNote',kind:'overdraft',enabled:true,rate:'11',fee:'0.5'},
-  {id:'hometopup',labelKey:'debtOptionHomeTopup',noteKey:'debtHomeTopupNote',kind:'emi',enabled:true,rate:'9.25',fee:'0.5'},
-  {id:'apploan',labelKey:'debtOptionAppLoan',noteKey:'debtAppLoanNote',kind:'emi',enabled:true,rate:'26',fee:'3.5'}
+  {id:'local',labelKey:'debtOptionLocal',noteKey:'debtLocalNote',kind:'emi',enabled:true,rate:'14',tenure:'24',fee:'1.5'},
+  {id:'overdraft',labelKey:'debtOptionOverdraft',noteKey:'debtOverdraftNote',kind:'overdraft',enabled:true,rate:'11',tenure:'12',fee:'0.5'},
+  {id:'hometopup',labelKey:'debtOptionHomeTopup',noteKey:'debtHomeTopupNote',kind:'emi',enabled:true,rate:'9.25',tenure:'60',fee:'0.5'},
+  {id:'apploan',labelKey:'debtOptionAppLoan',noteKey:'debtAppLoanNote',kind:'emi',enabled:true,rate:'26',tenure:'12',fee:'3.5'}
 ];
 function renderDebtComparison(){
   const host=$('#debtResults');
   if(!host)return;
-  const amt=Number(debtAmount),months=Number(debtTenure);
-  if(!Number.isFinite(amt)||amt<1000||amt>100000000||!Number.isFinite(months)||months<1||months>360){
+  const amt=Number(debtAmount);
+  if(!Number.isFinite(amt)||amt<1000||amt>100000000){
     host.innerHTML=`<p class="notice">${esc(t('debtInvalid'))}</p>`;
     return;
   }
@@ -491,9 +491,14 @@ function renderDebtComparison(){
     return;
   }
   const evaluated=selected.map(o=>{
-    const calc=calculateLoanOption(amt,months,Number(o.rate),Number(o.fee),o.kind);
+    const calc=calculateLoanOption(amt,Number(o.tenure),Number(o.rate),Number(o.fee),o.kind);
     return calc?{...o,...calc}:null;
-  }).filter(Boolean).sort((a,b)=>a.total-b.total);
+  });
+  if(evaluated.some(row=>!row)){
+    host.innerHTML='<p class="notice">'+esc(t('debtInvalid'))+'</p>';
+    return;
+  }
+  evaluated.sort((a,b)=>a.total-b.total);
   if(!evaluated.length){
     host.innerHTML=`<p class="notice">${esc(t('debtInvalid'))}</p>`;
     return;
@@ -504,9 +509,9 @@ function renderDebtComparison(){
 function renderDebtAnalyzer(){
   const host=$('#money-debt');
   if(!host)return;
-  host.innerHTML=`<h3>${esc(t('debtSectionTitle'))}</h3><p class="muted">${esc(t('debtSectionIntro'))}</p><div class="debt-top-fields"><label for="debtAmountInput">${esc(t('debtAmountLabel'))}<input id="debtAmountInput" type="number" min="1000" max="100000000" step="1000" value="${esc(debtAmount)}"></label><label for="debtTenureInput">${esc(t('debtTenureLabel'))}<input id="debtTenureInput" type="number" min="1" max="360" step="1" value="${esc(debtTenure)}"></label></div><p class="debt-options-prompt"><strong>${esc(t('debtOptionsPrompt'))}</strong></p><div class="debt-options-grid">${debtOptions.map((o,idx)=>`<article class="debt-option-card"><label class="hw-check-item"><input type="checkbox" data-debt-enable="${idx}" ${o.enabled?'checked':''}><span><strong>${esc(t(o.labelKey))}</strong></span></label><p class="muted">${esc(t(o.noteKey))}</p><div class="debt-rate-fields"><label>${esc(t('debtRateLabel'))}<input type="number" min="0" max="60" step="0.25" data-debt-rate="${idx}" value="${esc(o.rate)}"></label><label>${esc(t('debtFeeLabel'))}<input type="number" min="0" max="25" step="0.1" data-debt-fee="${idx}" value="${esc(o.fee)}"></label></div></article>`).join('')}</div><div id="debtResults" role="region" aria-live="polite"></div><p class="notice">${esc(t('debtDisclaimer'))}</p>`;
+  host.innerHTML=`<h3>${esc(t('debtSectionTitle'))}</h3><p class="muted">${esc(t('debtSectionIntro'))}</p><div class="debt-top-fields"><label for="debtAmountInput">${esc(t('debtAmountLabel'))}<input id="debtAmountInput" type="number" min="1000" max="100000000" step="1000" value="${esc(debtAmount)}"></label></div><p class="debt-options-prompt"><strong>${esc(t('debtOptionsPrompt'))}</strong></p><div class="debt-options-grid">${debtOptions.map((o,idx)=>`<article class="debt-option-card"><label class="hw-check-item"><input type="checkbox" data-debt-enable="${idx}" ${o.enabled?'checked':''}><span><strong>${esc(t(o.labelKey))}</strong></span></label><p class="muted">${esc(t(o.noteKey))}</p><div class="debt-rate-fields"><label>${esc(t('debtRateLabel'))}<input type="number" min="0" max="60" step="0.25" data-debt-rate="${idx}" value="${esc(o.rate)}"></label><label>${esc(t('debtTenureLabel'))}<input type="number" min="1" max="360" step="1" data-debt-tenure="${idx}" value="${esc(o.tenure)}"></label><label>${esc(t('debtFeeLabel'))}<input type="number" min="0" max="25" step="0.1" data-debt-fee="${idx}" value="${esc(o.fee)}"></label></div></article>`).join('')}</div><div id="debtResults" role="region" aria-live="polite"></div><p class="notice">${esc(t('debtDisclaimer'))}</p>`;
   $('#debtAmountInput').oninput=e=>{debtAmount=e.target.value;renderDebtComparison()};
-  $('#debtTenureInput').oninput=e=>{debtTenure=e.target.value;renderDebtComparison()};
+  host.querySelectorAll('[data-debt-tenure]').forEach(inp=>inp.oninput=()=>{debtOptions[+inp.dataset.debtTenure].tenure=inp.value;renderDebtComparison()});
   host.querySelectorAll('[data-debt-enable]').forEach(cb=>cb.onchange=()=>{debtOptions[+cb.dataset.debtEnable].enabled=cb.checked;renderDebtComparison()});
   host.querySelectorAll('[data-debt-rate]').forEach(inp=>inp.oninput=()=>{debtOptions[+inp.dataset.debtRate].rate=inp.value;renderDebtComparison()});
   host.querySelectorAll('[data-debt-fee]').forEach(inp=>inp.oninput=()=>{debtOptions[+inp.dataset.debtFee].fee=inp.value;renderDebtComparison()});
