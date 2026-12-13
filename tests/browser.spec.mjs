@@ -47,3 +47,29 @@ test('top multi-section navigation, Quick Find, and 1st blog replacing starter s
   await expect(page.locator('#blogWriter')).toContainText('Zero sample data remains');
 });
 
+test('Money Analyzer shows Owned and Debt options, switches modes, and fits 375px cleanly',async({page})=>{
+  await page.setViewportSize({width:375,height:900});
+  await page.goto('http://127.0.0.1:8000/#money');
+  await expect(page.locator('#money-owned')).toBeVisible();
+  await expect(page.locator('#money-debt')).toBeVisible();
+  await expect(page.locator('#debtResults .debt-table tbody tr')).toHaveCount(4);
+  await page.locator('#debtAmountInput').fill('500000');
+  await page.locator('#debtTenureInput').fill('36');
+  await expect(page.locator('#debtResults')).toContainText('Home Loan Top-Up');
+  await page.locator('[data-debt-enable="3"]').uncheck();
+  await expect(page.locator('#debtResults .debt-table tbody tr')).toHaveCount(3);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  expect(await page.evaluate(()=>{const w=document.querySelector('.debt-table-wrap');return Boolean(w)&&w.scrollWidth<=w.clientWidth+1;})).toBeTruthy();
+  await page.setViewportSize({width:768,height:900});
+  expect(await page.evaluate(()=>{const w=document.querySelector('.debt-table-wrap');return Boolean(w)&&w.scrollWidth<=w.clientWidth+1;})).toBeTruthy();
+  await page.setViewportSize({width:375,height:900});
+  await page.locator('[data-money-mode="debt"]').click();
+  await expect(page.locator('#money-owned')).toBeHidden();
+  await expect(page.locator('#money-debt')).toBeVisible();
+  await page.locator('[data-money-mode="owned"]').click();
+  await expect(page.locator('#money-owned')).toBeVisible();
+  await expect(page.locator('#money-debt')).toBeHidden();
+  await page.locator('[data-money-mode="all"]').click();
+  await expect(page.locator('#money-owned')).toBeVisible();
+  await expect(page.locator('#money-debt')).toBeVisible();
+});

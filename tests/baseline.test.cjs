@@ -119,4 +119,33 @@ test('1st-idea sample replacement removes all sample entries and top subnav cove
   assert.equal(cleanDb.events.length,0);
 });
 
-
+test('Money Analyzer splits Owned and Debt sections and calculates borrowing options accurately',()=>{
+  const app=read('app.js'),css=read('styles.css');
+  assert.ok(app.includes('id="money-owned"'));
+  assert.ok(app.includes('id="money-debt"'));
+  assert.ok(app.includes('function renderDebtAnalyzer'));
+  assert.ok(app.includes('function setMoneyMode'));
+  assert.ok(app.includes('data-label="'));
+  assert.ok(css.includes('@media (max-width: 980px)'));
+  const emi=call('calculateLoanOption',200000,24,12,1,'emi');
+  assert.ok(emi);
+  assert.ok(Math.abs(emi.monthly-9414.69)<1);
+  assert.equal(emi.fee,2000);
+  assert.ok(Math.abs(emi.total-(200000+emi.interest+2000))<0.01);
+  const zeroRate=call('calculateLoanOption',120000,12,0,0,'emi');
+  assert.equal(zeroRate.monthly,10000);
+  assert.equal(zeroRate.interest,0);
+  assert.equal(zeroRate.total,120000);
+  const od=call('calculateLoanOption',200000,24,11,0.5,'overdraft');
+  assert.ok(od);
+  assert.equal(od.fee,1000);
+  assert.ok(Math.abs(od.interest-22916.67)<1);
+  assert.equal(call('calculateLoanOption',500,12,10,0,'emi'),null);
+  assert.equal(call('calculateLoanOption',100000,0,10,0,'emi'),null);
+  assert.equal(call('calculateLoanOption',100000,12,-1,0,'emi'),null);
+  for(const l of langs){
+    for(const k of ['ownedSectionTitle','debtSectionTitle','debtOptionLocal','debtOptionOverdraft','debtOptionHomeTopup','debtOptionAppLoan','debtDisclaimer']){
+      assert.ok(data.ui[l][k]);
+    }
+  }
+});
