@@ -75,3 +75,7 @@
 - Keep one shared borrowing amount for all selected debt options.
 - Move repayment tenure into each individual option alongside its annual interest rate and processing/other fee, so each offer can be compared using its own terms.
 - Recalculate comparisons when any option-specific term changes and reject invalid selected-option inputs instead of silently excluding them.
+
+## Unreleased — Debt form alignment
+- Align debt labels on the left and their input controls on the right in consistent full-width rows.
+- Keep the same field structure across phone, tablet and desktop widths, with compact spacing on small screens.
