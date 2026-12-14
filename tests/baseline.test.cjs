@@ -99,10 +99,17 @@ test('Health-to-Wealth habitCompound math, Dil Se Shorts/Live/Support subsection
   }
 });
 
-test('public blog is read-only and top subnav covers multi-section pages',()=>{
+test('public blog is read-only and page sections use expandable main-menu submenus',()=>{
   const app=read('app.js');
-  assert.ok(app.includes('class="page-subnav"'));
+  const css=read('styles.css');
+  assert.ok(!app.includes('class="page-subnav"'));
+  assert.ok(app.includes('data-menu-page'));
+  assert.ok(app.includes('menu-page-submenu'));
+  assert.ok(app.includes('data-subnav-target'));
+  assert.ok(app.includes('data-menu-top'));
   assert.ok(app.includes('function jumpToSection'));
+  assert.ok(css.includes('.menu-page-submenu'));
+  assert.ok(css.includes('#siteHeader.is-compact .menu-page-submenu'));
   assert.ok(!app.includes('id="blogWriter"'));
   assert.ok(app.includes('id="blogList"'));
   assert.ok(!app.includes('blogWriterTitle'));
