@@ -173,7 +173,7 @@ function renderNavigation(){
   $('#menuToggle').querySelector('.menu-label').textContent=t('menu');
   $('#sectionLinks').setAttribute('aria-label',t('explore'));
   $('#languageLinks').setAttribute('aria-label',t('language'));
-  $('#sectionLinks').innerHTML=[['home','home'],['news','navNews'],['money','shortAnalyzer'],['health','health'],['dil-se','community'],['blogs','blogs']].map(([id,key])=>`<a href="#${id}">${esc(t(key))}</a>`).join('')+'<a href="performance.html">Stock Performance</a>';
+  $('#sectionLinks').innerHTML=[['home','home'],['news','navNews'],['money','shortAnalyzer'],['health','health'],['dil-se','community']].map(([id,key])=>`<a href="#${id}">${esc(t(key))}</a>`).join('')+'<a href="performance.html">Stock Performance</a>'+`<a href="#blogs">${esc(t('blogs'))}</a>`;
 }
 function setupNavigation(){
   const header=$('#siteHeader'),toggle=$('#menuToggle'),panel=$('#headerMenu');
