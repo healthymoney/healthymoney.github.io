@@ -106,7 +106,7 @@ test('Reader formatting controls are removed while section navigation remains av
   expect(parseFloat(typography.lineHeight)).toBeGreaterThan(parseFloat(typography.fontSize));
 });
 
-test('tablet menu preserves expanded submenu after section selection',async({page})=>{
+test('tablet submenu stays selected until the user chooses another page menu',async({page})=>{
  await page.setViewportSize({width:768,height:900});
  await page.goto('http://127.0.0.1:8000/');
  const menu=page.locator('#menuToggle');
@@ -120,7 +120,12 @@ test('tablet menu preserves expanded submenu after section selection',async({pag
  await expect(page.locator('#money')).toBeVisible();
  await expect(money).toHaveAttribute('aria-expanded','true');
  await expect(submenu).not.toHaveAttribute('hidden');
- await menu.click();
- await expect(submenu).toBeVisible();
+ await expect(menu).toHaveAttribute('aria-expanded','true');
  await expect(submenu.locator('[data-subnav-target="money-owned"]')).toBeVisible();
+ const news=page.locator('#sectionLinks [data-menu-page="news"]');
+ await news.click();
+ await expect(news).toHaveAttribute('aria-expanded','true');
+ await expect(page.locator('#menu-submenu-news')).not.toHaveAttribute('hidden');
+ await expect(money).toHaveAttribute('aria-expanded','false');
+ await expect(submenu).toHaveAttribute('hidden');
 });
