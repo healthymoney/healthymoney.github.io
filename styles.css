@@ -1812,3 +1812,24 @@ html, body { width:100%; max-width:100%; min-width:0; }
 /* Daily editorial archive and consistent article formatting */
 .daily-edition{margin:18px 0 26px}.daily-date-heading{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--accent);background:var(--surface-subtle);color:var(--navy);font-family:var(--font-sans);font-size:15px}.daily-edition-today{margin:8px 0 16px;color:var(--muted);font:600 13px/1.4 var(--font-sans)}.daily-article{scroll-margin-top:84px}.editorial-article-body{line-height:1.7;overflow-wrap:anywhere}.editorial-article-body h3,.editorial-article-body h4{margin:20px 0 7px;color:var(--navy)}.editorial-article-body p{margin:8px 0 12px}.editorial-article-body ul,.editorial-article-body ol{padding-left:24px;margin:8px 0 14px}.editorial-article-body li{margin:5px 0}.editorial-article-body a{overflow-wrap:anywhere}
 .date-archive-nav{gap:10px!important}.date-archive-group{border:1px solid var(--line);border-radius:9px;background:var(--surface-subtle);overflow:hidden}.date-archive-group summary{cursor:pointer;padding:10px 12px;color:var(--navy);font-size:13px;font-weight:700;list-style-position:inside}.date-archive-group summary span{float:right;color:var(--muted);font-weight:500}.date-archive-articles{display:grid;gap:2px;padding:0 10px 10px 24px}#sectionRail .date-archive-articles a{border:0;padding:7px 4px;font-size:12px;overflow-wrap:anywhere}
+
+/* Stock performance is a subsection of the existing Money Analyzer page */
+.money-stock-section{margin:26px 0 20px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:12px;scroll-margin-top:80px}
+.money-stock-section>h3{margin-top:0}
+.stock-performance-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.stock-performance-summary>div{padding:12px;background:var(--surface-subtle);border:1px solid var(--line);border-radius:9px}
+.stock-performance-summary span,.stock-performance-metrics span{display:block;font:12px/1.4 var(--font-sans);color:var(--muted)}
+.stock-performance-summary strong{display:block;margin-top:4px;font:700 20px var(--font-sans);color:var(--navy);font-variant-numeric:tabular-nums}
+.stock-performance-card{margin:12px 0;padding:16px!important}
+.stock-performance-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.stock-performance-head h4{margin:0 0 4px}
+.stock-performance-head small{color:var(--muted);font-family:var(--font-sans)}
+.stock-performance-return{font:700 16px var(--font-sans);white-space:nowrap}
+.stock-performance-return.positive{color:#18794e}.stock-performance-return.negative{color:#b42318}.stock-performance-return.pending{color:var(--muted);font-size:13px}
+.stock-performance-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.stock-performance-metrics>div{min-width:0;padding:10px;background:var(--surface-subtle);border-radius:8px}
+.stock-performance-metrics strong{display:block;margin-top:4px;font:600 14px/1.4 var(--font-sans);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.stock-performance-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:12px/1.5 var(--font-sans);color:var(--muted)}
+.stock-performance-meta a{font-weight:600}
+.rail-top-link{display:block;margin:0 0 8px;padding:8px 10px!important;background:var(--surface-subtle);border:1px solid var(--line)!important;border-radius:7px;color:var(--navy)!important;font-weight:700}
+@media(max-width:640px){.stock-performance-summary,.stock-performance-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.money-stock-section{padding:14px}}
