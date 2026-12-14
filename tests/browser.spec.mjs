@@ -34,7 +34,7 @@ test('Quick Find and public Blogs page expose published content without editor c
   await page.goto('http://127.0.0.1:8000/#blogs');
   await expect(page.locator('#blogList article')).toHaveCount(3);
   await expect(page.locator('#blogList')).toContainText('Beyond Trading Volume');
-  await expect(page.locator('#blogList')).toContainText('Five Stocks to Study');
+  await expect(page.locator('#blogList')).toContainText('Five Stocks Under the Lens');
   await expect(page.locator('#blogWriter')).toHaveCount(0);
   await expect(page.locator('#blogs-process')).toHaveCount(0);
   await expect(page.locator('#blogs .page-subnav')).not.toContainText(/write|update/i);
