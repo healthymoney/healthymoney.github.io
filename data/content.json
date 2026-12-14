@@ -413,7 +413,8 @@
       "debtExtraVsLowest": "Extra paid vs lowest option",
       "debtDecisionTip": "Before you sign: (1) Can your cash reserve reduce how much you borrow? (2) Check total APR & prepayment rules on the Key Fact Statement (KFS). (3) Keep total monthly EMIs manageable against steady income.",
       "debtDisclaimer": "Educational comparison only. Exact EMI, fees, GST on processing charges and eligibility depend on your lender's official Key Fact Statement (KFS).",
-      "subnavMoneyPerformance": "Stock Research & Performance"
+      "subnavMoneyPerformance": "Stock Research & Performance",
+      "jumpToTop": "Overview / Jump to top"
     },
     "hi": {
       "tag": "पैसे को समझें। वास्तविक जीवन में जुड़ें।",
@@ -828,7 +829,8 @@
       "debtExtraVsLowest": "सबसे सस्ते विकल्प से अतिरिक्त लागत",
       "debtDecisionTip": "हस्ताक्षर से पहले: (1) क्या मौजूदा बचत से उधार राशि घट सकती है? (2) Key Fact Statement (KFS) में कुल APR और प्रीपेमेंट नियम देखें। (3) कुल मासिक EMI स्थिर आय के भीतर रखें।",
       "debtDisclaimer": "केवल शैक्षिक तुलना। वास्तविक EMI, शुल्क, GST और पात्रता ऋणदाता के आधिकारिक Key Fact Statement (KFS) पर निर्भर हैं।",
-      "subnavMoneyPerformance": "शेयर शोध और प्रदर्शन"
+      "subnavMoneyPerformance": "शेयर शोध और प्रदर्शन",
+      "jumpToTop": "मुख्य भाग / ऊपर जाएँ"
     },
     "kn": {
       "tag": "ಹಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಜ ಜೀವನದಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.",
@@ -1243,7 +1245,8 @@
       "debtExtraVsLowest": "ಕನಿಷ್ಠ ವೆಚ್ಚದ ಆಯ್ಕೆಗಿಂತ ಹೆಚ್ಚುವರಿ ವೆಚ್ಚ",
       "debtDecisionTip": "ಸಹಿ ಮಾಡುವ ಮೊದಲು: (1) ಈಗಿರುವ ಉಳಿತಾಯದಿಂದ ಸಾಲದ ಮೊತ್ತ ಕಡಿಮೆ ಮಾಡಬಹುದೇ? (2) Key Fact Statement (KFS) ನಲ್ಲಿ ಒಟ್ಟು APR ಮತ್ತು ಮುಂಗಡ ಪಾವತಿ ನಿಯಮ ಪರಿಶೀಲಿಸಿ. (3) ಮಾಸಿಕ EMI ನಿಗದಿತ ಆದಾಯದೊಳಗೆ ಇರಲಿ.",
       "debtDisclaimer": "ಶೈಕ್ಷಣಿಕ ಹೋಲಿಕೆ ಮಾತ್ರ. ನಿಜವಾದ EMI, ಶುಲ್ಕ, GST ಮತ್ತು ಅರ್ಹತೆ ಅಧಿಕೃತ Key Fact Statement (KFS) ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿದೆ.",
-      "subnavMoneyPerformance": "ಷೇರು ಸಂಶೋಧನೆ ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ"
+      "subnavMoneyPerformance": "ಷೇರು ಸಂಶೋಧನೆ ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ",
+      "jumpToTop": "ಮುಖ್ಯ ಭಾಗ / ಮೇಲಕ್ಕೆ ಹೋಗಿ"
     }
   },
   "articles": [
