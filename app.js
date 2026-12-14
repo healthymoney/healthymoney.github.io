@@ -93,9 +93,43 @@ function scenarioImpact(cost,pct,balance){if(![cost,pct,balance].every(Number.is
 function radioCancel(){radioGeneration++;radioRunning=false;if('speechSynthesis'in window)speechSynthesis.cancel()}
 function radioStatus(text){const el=$('#radioStatus');if(el)el.textContent=text}
 function radioPlay(index=0){const stories=reviewedStories(newsTopic);radioCancel();if(!stories.length){radioStatus(t('noRadio'));return}if(!('speechSynthesis'in window)){radioStatus(t('noVoice'));return}radioIndex=Math.max(0,Math.min(index,stories.length-1));const token=radioGeneration,locale={en:'en-IN',hi:'hi-IN',kn:'kn-IN'}[lang];const voice=speechSynthesis.getVoices().find(v=>v.lang===locale)||speechSynthesis.getVoices().find(v=>v.lang.startsWith(lang));if(!voice){radioStatus(t('noVoice'));return}radioRunning=true;function play(){if(token!==radioGeneration)return;if(radioIndex>=stories.length){radioRunning=false;radioIndex=stories.length-1;radioStatus(t('radioDone'));return}const s=stories[radioIndex],u=new SpeechSynthesisUtterance(editorialText(s));u.lang=locale;u.voice=voice;u.rate=radioRate;radioStatus((radioIndex+1)+' / '+stories.length+' · '+tr(s.title));u.onend=()=>{if(token===radioGeneration){radioIndex++;play()}};u.onerror=()=>{if(token===radioGeneration){radioRunning=false;radioStatus(t('noVoice'))}};speechSynthesis.speak(u)}document.querySelectorAll('audio').forEach(a=>a.pause());play()}
+function editorialDateLabel(date){
+  const d=new Date(String(date||'')+'T00:00:00');
+  return Number.isNaN(d.getTime())?String(date||'Date unavailable'):new Intl.DateTimeFormat(lang==='hi'?'hi-IN':lang==='kn'?'kn-IN':'en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+}
+function groupByEditorialDate(items){
+  const groups=new Map();
+  (items||[]).forEach(item=>{const date=String(item.date||'Date unavailable');if(!groups.has(date))groups.set(date,[]);groups.get(date).push(item)});
+  return [...groups.entries()].sort((a,b)=>b[0].localeCompare(a[0]));
+}
+function editorialAnchor(prefix,id){return prefix+'-'+String(id||'article').replace(/[^a-zA-Z0-9_-]/g,'-')}
+function renderInlineMarkdown(value){
+  let out=esc(value);
+  out=out.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  out=out.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+  return out;
+}
+function renderEditorialMarkdown(value){
+  const lines=String(value||'').replace(/\r/g,'').split('\n'),blocks=[];
+  let paragraph=[],list=[],listType='';
+  const flushParagraph=()=>{if(paragraph.length){blocks.push('<p>'+paragraph.map(renderInlineMarkdown).join(' ')+'</p>');paragraph=[]}};
+  const flushList=()=>{if(list.length){const tag=listType==='ol'?'ol':'ul';blocks.push('<'+tag+'>'+list.map(x=>'<li>'+renderInlineMarkdown(x)+'</li>').join('')+'</'+tag+'>');list=[];listType=''}};
+  for(const line of lines){
+    const heading=line.match(/^(#{1,3})\s+(.+)$/);
+    const bullet=line.match(/^\s*[-*]\s+(.+)$/);
+    const numbered=line.match(/^\s*\d+[.)]\s+(.+)$/);
+    if(!line.trim()){flushParagraph();flushList();continue}
+    if(heading){flushParagraph();flushList();const level=Math.min(4,Number(heading[1].length)+1);blocks.push('<h'+level+'>'+renderInlineMarkdown(heading[2])+'</h'+level+'>');continue}
+    if(bullet||numbered){flushParagraph();const type=numbered?'ol':'ul';if(listType&&listType!==type)flushList();listType=type;list.push((bullet||numbered)[1]);continue}
+    flushList();paragraph.push(line.trim());
+  }
+  flushParagraph();flushList();return blocks.join('');
+}
 function renderBriefing(){
   const stories=reviewedStories(newsTopic);
-  $('#briefing').innerHTML=`<h3 class="section-kicker">${esc(t('reviewed'))}</h3>`+(stories.length?stories.map(s=>`<article><small>${esc(t('sourceDate'))}: ${esc(s.date)} · ${esc(s.source)}${Date.now()-Date.parse(s.date)>7*86400000?' · '+esc(t('archive')):''}</small><h4>${esc(tr(s.title))}</h4>${editorialHTML(s)}<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(t('readSource'))} →</a></article>`).join(''):`<p>${esc(t('noStories'))}</p>`);
+  const today=new Intl.DateTimeFormat(lang==='hi'?'hi-IN':lang==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  const grouped=groupByEditorialDate(stories);
+  $('#briefing').innerHTML='<h3 class="section-kicker">'+esc(t('reviewed'))+'</h3><p class="daily-edition-today">Today · '+esc(today)+'</p>'+(grouped.length?grouped.map(([date,items])=>'<section class="daily-edition"><h3 class="daily-date-heading">Updates for '+esc(editorialDateLabel(date))+'</h3>'+items.map(story=>'<article class="daily-article" id="'+esc(editorialAnchor('news-story',story.id))+'"><small>'+esc(t('sourceDate'))+': '+esc(date)+' · '+esc(story.source)+(Date.now()-new Date(date+'T00:00:00').getTime()>7*86400000?' · '+esc(t('archive')):'')+'</small><h4>'+esc(tr(story.title))+'</h4>'+editorialHTML(story)+'<a href="'+esc(story.url)+'" rel="noopener noreferrer">'+esc(t('readSource'))+' →</a></article>').join('')+'</section>').join(''):'<p>'+esc(t('noStories'))+'</p>');
 }
 function renderRadioBriefing(){
   const host=$('#radioBriefingPlayer');
@@ -239,8 +273,8 @@ function renderQuickFind(){
 }
 
 function renderBlogs(){
-  const items=[...getActiveArticles()].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
-  $('#blogList').innerHTML=items.map(a=>`<article class="blog-resource"><small>${esc(a.date)} · ${esc(a.isSample?t('starterSampleTag'):t('communityPostTag'))}</small><h3>${esc(tr(a.title))}</h3><p>${esc(tr(a.details))}</p><p><strong>${esc(t('takeaway'))}:</strong> ${esc(tr(a.takeaway))}</p><a href="${esc(a.resourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('furtherLearning'))} →</a></article>`).join('');
+  const items=[...getActiveArticles()].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('#blogList').innerHTML=groupByEditorialDate(items).map(([date,dayItems])=>'<section class="daily-edition"><h3 class="daily-date-heading">Articles for '+esc(editorialDateLabel(date))+'</h3>'+dayItems.map(a=>'<article class="blog-resource daily-article" id="'+esc(editorialAnchor('blog-article',a.id))+'"><small>'+esc(date)+' · '+esc(a.isSample?t('starterSampleTag'):t('communityPostTag'))+'</small><h3>'+esc(tr(a.title))+'</h3><div class="editorial-article-body">'+renderEditorialMarkdown(tr(a.details)||tr(a.body))+'</div><p><strong>'+esc(t('takeaway'))+':</strong> '+esc(tr(a.takeaway))+'</p><a href="'+esc(a.resourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(t('furtherLearning'))+' →</a></article>').join('')+'</section>').join('');
   const dirHost=$('#blogsDirectoryList');
   if(dirHost){
     const refs=[...(data.blogs||[])].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
@@ -319,7 +353,21 @@ function renderSupport(){
   $('#sendSupportInquiry').onclick=()=>{const chosen=tiers.find(x=>x.id===selectedSupportTier)||tiers[0];if(!chosen)return;openGmailInquiry('HealthyMoney Support / Partner: '+tr(chosen.title),'Option: '+tr(chosen.title)+' ('+chosen.amount+')\nLanguage: '+lang+'\nDetails / message:');$('#supportStatus').textContent=t('supportConfirmed')};
   $('#copySiteLink').onclick=()=>{try{navigator.clipboard?.writeText('https://healthymoney.github.io/')}catch{}$('#shareSiteStatus').textContent=t('shareSiteCopied')};
 }
-function renderRightRail(){const active=pageFromHash(location.hash),section=document.getElementById(active),rail=$('#sectionRail');if(!rail)return;const heads=section?[...section.querySelectorAll('h2,h3')].filter(h=>!h.closest('[hidden]')):[];heads.forEach((h,i)=>{if(!h.id)h.id='rail-'+active+'-'+i});rail.innerHTML='<h2>'+esc(t('rightRail'))+'</h2><h3 class="rail-page-title">'+esc(heads[0]?.textContent||active)+'</h3><nav>'+heads.slice(1).map(h=>'<a href="#'+esc(h.id)+'" data-rail-target="'+esc(h.id)+'">'+esc(h.textContent)+'</a>').join('')+'</nav>';rail.querySelectorAll('[data-rail-target]').forEach(a=>a.onclick=e=>{e.preventDefault();jumpToSection(a.dataset.railTarget,active)})}
+function renderRightRail(){
+  const active=pageFromHash(location.hash),section=document.getElementById(active),rail=$('#sectionRail');if(!rail)return;
+  if(active==='news'||active==='blogs'){
+    const items=active==='news'?reviewedStories('allTopics'):getActiveArticles();
+    const prefix=active==='news'?'news-story':'blog-article';
+    const groups=groupByEditorialDate(items);
+    rail.innerHTML='<h2>'+esc(t('rightRail'))+'</h2><h3 class="rail-page-title">'+(active==='news'?'Daily news archive':'Article archive')+'</h3><nav class="date-archive-nav">'+(groups.length?groups.map(([date,dayItems],index)=>'<details class="date-archive-group" '+(index===0?'open':'')+'><summary>'+esc(editorialDateLabel(date))+' <span>'+dayItems.length+'</span></summary><div class="date-archive-articles">'+dayItems.map(item=>'<a href="#'+esc(active)+'" data-rail-target="'+esc(editorialAnchor(prefix,item.id))+'">'+esc(tr(item.title))+'</a>').join('')+'</div></details>').join(''):'<p class="muted">No dated articles yet.</p>')+'</nav>';
+    rail.querySelectorAll('[data-rail-target]').forEach(a=>a.onclick=e=>{e.preventDefault();jumpToSection(a.dataset.railTarget,active)});
+    return;
+  }
+  const heads=section?[...section.querySelectorAll('h2,h3')].filter(h=>!h.closest('[hidden]')):[];
+  heads.forEach((h,i)=>{if(!h.id)h.id='rail-'+active+'-'+i});
+  rail.innerHTML='<h2>'+esc(t('rightRail'))+'</h2><h3 class="rail-page-title">'+esc(heads[0]?.textContent||active)+'</h3><nav>'+heads.slice(1).map(h=>'<a href="#'+esc(h.id)+'" data-rail-target="'+esc(h.id)+'">'+esc(h.textContent)+'</a>').join('')+'</nav>';
+  rail.querySelectorAll('[data-rail-target]').forEach(a=>a.onclick=e=>{e.preventDefault();jumpToSection(a.dataset.railTarget,active)});
+}
 function renderFooter(){ $('#siteFooter').innerHTML=`<div class="footer-grid"><div><a class="footer-brand" href="#home">HealthyMoney.</a><p>${esc(t('footerTag'))}</p></div><nav aria-label="${esc(t('footerExplore'))}"><strong>${esc(t('footerExplore'))}</strong>${routeLinks(exploreRoutes)}</nav><nav aria-label="${esc(t('footerInformation'))}"><strong>${esc(t('footerInformation'))}</strong>${routeLinks(infoRoutes)}</nav></div><p class="footer-risk">${esc(t('footerRisk'))} <a href="#disclaimer">${esc(t('riskTitle'))}</a></p><div class="footer-bottom"><span>${esc(t('footerCopyright'))}</span><a href="https://github.com/healthymoney/healthymoney.github.io" rel="noopener noreferrer">${esc(t('footerGithub'))}</a></div>`;}
 function missionHTML(){return `${pageSubnavHTML('home')}<div class="mission-hero"><div class="eyebrow">${esc(t('missionEyebrow'))}</div><h1>${esc(t('missionTitle'))}</h1><p class="mission-lead">${esc(t('missionLead'))}</p><div class="mission-actions"><a class="cta" href="#dil-se">${esc(t('joinAction'))}</a><a class="cta secondary" href="#share-idea">${esc(t('shareAction'))}</a></div></div><div id="home-find" class="quick-find-box panel"><h2>${esc(t('quickFindTitle'))}</h2><input id="quickFindInput" type="search" placeholder="${esc(t('quickFindPlaceholder'))}" aria-label="${esc(t('quickFindTitle'))}"><div id="quickFindResults" class="quick-find-results" role="region" aria-live="polite"></div></div><div id="share-idea" class="share-idea"><h2>${esc(t('shareTitle'))}</h2><p>${esc(t('sharePrompt'))}</p><label for="ideaText">${esc(t('ideaLabel'))}</label><textarea id="ideaText" rows="5" maxlength="5000" placeholder="${esc(t('ideaPlaceholder'))}"></textarea><div class="controls"><button class="primary" id="sendIdea" type="button">${esc(t('sendIdea'))}</button></div><p class="muted" id="ideaStatus" role="status">${esc(t('sharePrivacy'))}</p></div><div id="home-mission" class="mission-copy"><h2>${esc(t('whyTitle'))}</h2><p>${esc(t('whyText'))}</p><h2>${esc(t('visionTitle'))}</h2><p>${esc(t('visionText'))}</p></div><h2 id="home-pillars">${esc(t('pillarsTitle'))}</h2><div class="mission-pillars">${[1,2,3].map(i=>`<article><span class="eyebrow">0${i}</span><h3>${esc(t('p'+i+'Title'))}</h3><p>${esc(t('p'+i+'Text'))}</p></article>`).join('')}</div><div class="mission-invite"><h2>${esc(t('joinTitle'))}</h2><p>${esc(t('joinText'))}</p><a href="#values">${esc(t('valuesTitle'))} →</a></div><h2 id="home-tools">${esc(t('toolsTitle'))}</h2>`;}
 function informationHTML(){return infoRoutes.map(([id,key])=>{const body=id==='contact'?`<p>${esc(t('contactText'))}</p><p class="notice">${esc(t('contactPrivate'))}</p><a class="cta" href="${feedbackURL}" rel="noopener noreferrer">${esc(t('contactAction'))}</a>`:id==='disclaimer'?`<p>${esc(t('financialRisk'))}</p><p>${esc(t('healthRisk'))}</p>`:`<p>${esc(t(id+'Text'))}</p>`;return `<section id="${id}" class="info-page"><h2>${esc(t(key))}</h2>${body}</section>`}).join('')}
