@@ -1833,3 +1833,26 @@ html, body { width:100%; max-width:100%; min-width:0; }
 .stock-performance-meta a{font-weight:600}
 .rail-top-link{display:block;margin:0 0 8px;padding:8px 10px!important;background:var(--surface-subtle);border:1px solid var(--line)!important;border-radius:7px;color:var(--navy)!important;font-weight:700}
 @media(max-width:640px){.stock-performance-summary,.stock-performance-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.money-stock-section{padding:14px}}
+/* Expandable page navigation: section links live under their existing page menu */
+#sectionLinks{align-items:center}
+.menu-page-group{position:relative;display:flex;flex-direction:column;align-items:stretch;font-family:var(--font-sans)}
+.menu-page-toggle{display:inline-flex;align-items:center;gap:7px;color:#E2EEF9!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;padding:8px 9px!important;min-height:36px;font-size:13.5px!important;font-weight:500!important;white-space:nowrap}
+.menu-page-toggle:hover,.menu-page-toggle[aria-expanded="true"]{color:#fff!important;border-bottom-color:var(--accent-soft)!important}
+.menu-page-toggle span{font-size:16px;transition:transform 150ms ease}
+.menu-page-toggle[aria-expanded="true"] span{transform:rotate(180deg)}
+.menu-page-submenu{position:absolute;z-index:120;top:calc(100% + 7px);left:0;min-width:245px;max-width:min(340px,90vw);display:grid;gap:2px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(15,36,59,.18)}
+.menu-page-submenu[hidden]{display:none!important}
+#sectionLinks .menu-page-submenu a{display:block;padding:10px 12px;color:var(--navy);font-size:13px;line-height:1.4;white-space:normal;text-decoration:none;border:0;border-radius:6px}
+#sectionLinks .menu-page-submenu a:hover,#sectionLinks .menu-page-submenu a:focus-visible{background:var(--surface);color:var(--navy)}
+#sectionLinks .menu-page-submenu a:first-child{font-weight:700;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+#sectionLinks .menu-direct-link{align-self:center}
+#siteHeader.is-compact #sectionLinks{align-items:stretch;gap:2px}
+#siteHeader.is-compact .menu-page-group{width:100%;border-top:1px solid rgba(255,255,255,.14)}
+#siteHeader.is-compact .menu-page-toggle{width:100%;justify-content:space-between;padding:11px 6px!important;border:0!important;text-align:left}
+#siteHeader.is-compact .menu-page-submenu{position:static;max-width:none;min-width:0;margin:0 0 9px 10px;padding:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+#siteHeader.is-compact #sectionLinks .menu-page-submenu a{color:#F0F6FC;padding:10px 12px}
+#siteHeader.is-compact #sectionLinks .menu-page-submenu a:hover,#siteHeader.is-compact #sectionLinks .menu-page-submenu a:focus-visible{background:rgba(255,255,255,.14);color:#fff}
+#siteHeader.is-compact #sectionLinks .menu-page-submenu a:first-child{border-bottom-color:rgba(255,255,255,.18)}
+
+/* Keep hidden submenus hidden in compact/mobile navigation as well */
+#siteHeader.is-compact #sectionLinks .menu-page-submenu[hidden]{display:none!important}
