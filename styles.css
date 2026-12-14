@@ -1766,3 +1766,45 @@ audio {
 #money-debt .debt-rate-fields label {
   font-size: 13px;
 }
+
+
+/* Mobile/tablet width correction: never reserve the desktop reading rail below 800px. */
+html, body { width:100%; max-width:100%; min-width:0; }
+#siteHeader, #pageShell, main#app, .editorial-content { width:100%; max-width:100%; min-width:0; }
+#pageShell { box-sizing:border-box; }
+@media (max-width:800px) {
+  #pageShell {
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:100%;
+    gap:0;
+    padding-inline:clamp(12px,3vw,20px);
+  }
+  main#app {
+    display:block;
+    flex:0 0 auto;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    margin:0;
+  }
+  #sectionRail {
+    position:static;
+    order:2;
+    width:100%;
+    max-width:none;
+    max-height:none;
+    margin:12px 0 18px;
+  }
+  #app article, #app .panel, #app .news-source, #app .share-idea {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+}
+@media (max-width:480px) {
+  #siteHeader { width:100%; }
+  #pageShell { padding-inline:12px; }
+  main#app { padding-top:12px; }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14304D">
+  <title>Stock Performance | HealthyMoney</title>
+  <meta name="description" content="Transparent tracking of stocks discussed in HealthyMoney educational research, from the original observation price to the latest recorded price.">
+  <link rel="canonical" href="https://healthymoney.github.io/performance.html">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="performance.css">
+  <script defer src="performance.js"></script>
+</head>
+<body class="performance-page">
+  <header class="performance-header">
+    <a href="index.html" class="performance-brand">HealthyMoney.</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#blogs">Research articles</a>
+    </nav>
+  </header>
+  <main id="performanceMain">
+    <section class="performance-hero">
+      <p class="eyebrow">Research follow-through</p>
+      <h1>Stock Performance Tracker</h1>
+      <p>See how each stock discussed in our published research has moved since the original observation date. The original reference price is retained so performance remains traceable.</p>
+      <p class="performance-note">Educational tracking only. This is not a buy, sell or hold recommendation. Prices may be delayed and should be independently verified before making any financial decision.</p>
+    </section>
+    <section class="performance-summary" aria-label="Performance overview">
+      <article><span>Stocks tracked</span><strong id="trackedCount">0</strong></article>
+      <article><span>Positive</span><strong id="positiveCount">0</strong></article>
+      <article><span>Negative</span><strong id="negativeCount">0</strong></article>
+    </section>
+    <section class="performance-list">
+      <div class="performance-heading">
+        <div><h2>Research performance</h2><p class="muted">Returns are measured from the first published reference price, not from today's price.</p></div>
+        <label class="performance-filter">Period
+          <select id="periodFilter">
+            <option value="all">All periods</option>
+            <option value="30">Last 1 month</option>
+            <option value="90">Last 3 months</option>
+            <option value="180">Last 6 months</option>
+            <option value="365">Last 1 year</option>
+          </select>
+        </label>
+      </div>
+      <div id="performanceCards" class="performance-cards" aria-live="polite">
+        <p class="notice">Loading performance records…</p>
+      </div>
+      <p id="updatedAt" class="muted performance-updated"></p>
+    </section>
+    <section class="performance-method">
+      <h2>How performance is calculated</h2>
+      <p><strong>Price change:</strong> latest recorded price minus the original reference price.</p>
+      <p><strong>Percentage change:</strong> (latest recorded price − original reference price) ÷ original reference price × 100.</p>
+      <p><strong>Tenure:</strong> calendar days between the original research date and the latest price date.</p>
+      <p>Prices are shown on a price-only basis. Dividends, brokerage, taxes, corporate actions and personal transaction costs are not included unless explicitly stated in a record.</p>
+    </section>
+  </main>
+  <footer class="performance-footer">
+    <p>HealthyMoney · Research transparency, not investment advice.</p>
+    <a href="index.html">Return to HealthyMoney</a>
+  </footer>
+</body>
+</html>
