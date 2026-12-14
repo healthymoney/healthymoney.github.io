@@ -222,13 +222,13 @@ function renderNavigation(){
     e.preventDefault();
     const page=link.dataset.pageId,target=link.dataset.subnavTarget;
     if(pageFromHash(location.hash)!==page){location.hash='#'+page;showPage('#'+page)}
-    requestAnimationFrame(()=>{jumpToSection(target,page);nav.querySelectorAll('[data-menu-page]').forEach(button=>{button.setAttribute('aria-expanded','false');const submenu=document.getElementById(button.getAttribute('aria-controls'));if(submenu)submenu.hidden=true})});
+    requestAnimationFrame(()=>jumpToSection(target,page));
   });
   nav.querySelectorAll('[data-menu-top]').forEach(link=>link.onclick=e=>{
     e.preventDefault();
     const page=link.dataset.menuTop;
     if(pageFromHash(location.hash)!==page){location.hash='#'+page;showPage('#'+page)}
-    requestAnimationFrame(()=>{const top=document.getElementById(page);if(top)top.scrollIntoView({behavior:'smooth',block:'start'});nav.querySelectorAll('[data-menu-page]').forEach(button=>{button.setAttribute('aria-expanded','false');const submenu=document.getElementById(button.getAttribute('aria-controls'));if(submenu)submenu.hidden=true})});
+    requestAnimationFrame(()=>{const top=document.getElementById(page);if(top)top.scrollIntoView({behavior:'smooth',block:'start'})});
   });
 }
 function setupNavigation(){
