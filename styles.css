@@ -1853,3 +1853,6 @@ html, body { width:100%; max-width:100%; min-width:0; }
 #siteHeader.is-compact #sectionLinks .menu-page-submenu a{color:#F0F6FC;padding:10px 12px}
 #siteHeader.is-compact #sectionLinks .menu-page-submenu a:hover,#siteHeader.is-compact #sectionLinks .menu-page-submenu a:focus-visible{background:rgba(255,255,255,.14);color:#fff}
 #siteHeader.is-compact #sectionLinks .menu-page-submenu a:first-child{border-bottom-color:rgba(255,255,255,.18)}
+
+/* Keep hidden submenus hidden in compact/mobile navigation as well */
+#siteHeader.is-compact #sectionLinks .menu-page-submenu[hidden]{display:none!important}
