@@ -197,7 +197,7 @@ function jumpToSection(targetId,pageId){
   if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function pageFromHash(hash){const id=String(hash||'').replace(/^#/,'');if(id==='news-read'||id==='news-radio')return 'news';if(id==='sessions'||id==='support')return 'dil-se';return PAGE_IDS.includes(id)?id:'home'}
-function showPage(hash,move=false){const rawId=String(hash||'').replace(/^#/,''),id=pageFromHash(hash);if(move)stop();if(rawId==='news-read')setNewsMode('read');else if(rawId==='news-radio')setNewsMode('radio');app.querySelectorAll('.editorial-content > section').forEach(s=>{s.hidden=s.id!==id});document.querySelectorAll('#sectionLinks a, #siteFooter a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderRightRail();const menuNav=$('#sectionLinks');if(menuNav)menuNav.querySelectorAll('[data-menu-page]').forEach(button=>{const active=button.dataset.menuPage===id;button.setAttribute('aria-expanded',String(active));if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');const submenu=document.getElementById(button.getAttribute('aria-controls'));if(submenu)submenu.hidden=!active});if(move){window.scrollTo(0,0);const heading=document.querySelector('#'+id+' h1, #'+id+' h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}updateReadingProgress()}
+function showPage(hash,move=false){const rawId=String(hash||'').replace(/^#/,''),id=pageFromHash(hash);if(move)stop();if(rawId==='news-read')setNewsMode('read');else if(rawId==='news-radio')setNewsMode('radio');app.querySelectorAll('.editorial-content > section').forEach(s=>{s.hidden=s.id!==id});document.querySelectorAll('#sectionLinks a, #siteFooter a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderRightRail();const menuNav=$('#sectionLinks');if(menuNav)menuNav.querySelectorAll('[data-menu-page]').forEach(button=>{const active=button.dataset.menuPage===id;if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});if(move){window.scrollTo(0,0);const heading=document.querySelector('#'+id+' h1, #'+id+' h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}updateReadingProgress()}
 function renderNavigation(){
   $('#menuToggle').querySelector('.menu-label').textContent=t('menu');
   $('#sectionLinks').setAttribute('aria-label',t('explore'));
@@ -206,7 +206,7 @@ function renderNavigation(){
   $('#sectionLinks').innerHTML=routes.map(([page,key])=>{
     const items=PAGE_SECTIONS[page]||[];
     if(!items.length)return '<a class="menu-direct-link" href="#'+page+'">'+esc(t(key))+'</a>';
-    const expanded=pageFromHash(location.hash)===page;
+    const expanded=false;
     return '<div class="menu-page-group"><button type="button" class="menu-page-toggle" data-menu-page="'+page+'" aria-expanded="'+expanded+'" aria-controls="menu-submenu-'+page+'">'+esc(t(key))+' <span aria-hidden="true">⌄</span></button><div class="menu-page-submenu" id="menu-submenu-'+page+'" '+(expanded?'':'hidden')+'><a href="#'+page+'" data-menu-top="'+page+'">'+esc(t('jumpToTop'))+'</a>'+items.map(([target,label])=>'<a href="#'+page+'" data-subnav-target="'+target+'" data-page-id="'+page+'">'+esc(t(label))+'</a>').join('')+'</div></div>';
   }).join('');
   const nav=$('#sectionLinks');
@@ -222,13 +222,13 @@ function renderNavigation(){
     e.preventDefault();
     const page=link.dataset.pageId,target=link.dataset.subnavTarget;
     if(pageFromHash(location.hash)!==page){location.hash='#'+page;showPage('#'+page)}
-    requestAnimationFrame(()=>jumpToSection(target,page));
+    requestAnimationFrame(()=>{jumpToSection(target,page);nav.querySelectorAll('[data-menu-page]').forEach(button=>{button.setAttribute('aria-expanded','false');const submenu=document.getElementById(button.getAttribute('aria-controls'));if(submenu)submenu.hidden=true})});
   });
   nav.querySelectorAll('[data-menu-top]').forEach(link=>link.onclick=e=>{
     e.preventDefault();
     const page=link.dataset.menuTop;
     if(pageFromHash(location.hash)!==page){location.hash='#'+page;showPage('#'+page)}
-    requestAnimationFrame(()=>{const top=document.getElementById(page);if(top)top.scrollIntoView({behavior:'smooth',block:'start'})});
+    requestAnimationFrame(()=>{const top=document.getElementById(page);if(top)top.scrollIntoView({behavior:'smooth',block:'start'});nav.querySelectorAll('[data-menu-page]').forEach(button=>{button.setAttribute('aria-expanded','false');const submenu=document.getElementById(button.getAttribute('aria-controls'));if(submenu)submenu.hidden=true})});
   });
 }
 function setupNavigation(){
