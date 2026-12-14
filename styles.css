@@ -1808,3 +1808,7 @@ html, body { width:100%; max-width:100%; min-width:0; }
   #pageShell { padding-inline:12px; }
   main#app { padding-top:12px; }
 }
+
+/* Daily editorial archive and consistent article formatting */
+.daily-edition{margin:18px 0 26px}.daily-date-heading{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--accent);background:var(--surface-subtle);color:var(--navy);font-family:var(--font-sans);font-size:15px}.daily-edition-today{margin:8px 0 16px;color:var(--muted);font:600 13px/1.4 var(--font-sans)}.daily-article{scroll-margin-top:84px}.editorial-article-body{line-height:1.7;overflow-wrap:anywhere}.editorial-article-body h3,.editorial-article-body h4{margin:20px 0 7px;color:var(--navy)}.editorial-article-body p{margin:8px 0 12px}.editorial-article-body ul,.editorial-article-body ol{padding-left:24px;margin:8px 0 14px}.editorial-article-body li{margin:5px 0}.editorial-article-body a{overflow-wrap:anywhere}
+.date-archive-nav{gap:10px!important}.date-archive-group{border:1px solid var(--line);border-radius:9px;background:var(--surface-subtle);overflow:hidden}.date-archive-group summary{cursor:pointer;padding:10px 12px;color:var(--navy);font-size:13px;font-weight:700;list-style-position:inside}.date-archive-group summary span{float:right;color:var(--muted);font-weight:500}.date-archive-articles{display:grid;gap:2px;padding:0 10px 10px 24px}#sectionRail .date-archive-articles a{border:0;padding:7px 4px;font-size:12px;overflow-wrap:anywhere}
