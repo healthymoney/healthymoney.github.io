@@ -105,3 +105,22 @@ test('Reader formatting controls are removed while section navigation remains av
   expect(parseFloat(typography.fontSize)).toBeGreaterThan(0);
   expect(parseFloat(typography.lineHeight)).toBeGreaterThan(parseFloat(typography.fontSize));
 });
+
+test('tablet menu preserves expanded submenu after section selection',async({page})=>{
+ await page.setViewportSize({width:768,height:900});
+ await page.goto('http://127.0.0.1:8000/');
+ const menu=page.locator('#menuToggle');
+ await menu.click();
+ const money=page.locator('#sectionLinks [data-menu-page="money"]');
+ await money.click();
+ const submenu=page.locator('#menu-submenu-money');
+ await expect(money).toHaveAttribute('aria-expanded','true');
+ await expect(submenu).toBeVisible();
+ await submenu.locator('[data-subnav-target="money-owned"]').click();
+ await expect(page.locator('#money')).toBeVisible();
+ await expect(money).toHaveAttribute('aria-expanded','true');
+ await expect(submenu).not.toHaveAttribute('hidden');
+ await menu.click();
+ await expect(submenu).toBeVisible();
+ await expect(submenu.locator('[data-subnav-target="money-owned"]')).toBeVisible();
+});
