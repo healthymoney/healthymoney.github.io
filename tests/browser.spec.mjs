@@ -138,7 +138,10 @@ test('published blog stocks are visible inside My Watchlist with pending quotes 
  await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Published reference price');
- await expect(page.locator('#stockPriceStatus')).toContainText('automated market-data feed');
+ await expect(page.locator('#stockPriceStatus')).toContainText('Free exchange-quote links');
+ await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(11);
+ await expect(page.locator('#stockPerformanceList')).toContainText('Not embedded — use NSE quote');
+ await expect(page.locator('#stockPerformanceList .stock-quote-link').first()).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=/);
  await expect(page.locator('#money-stock-performance')).toBeVisible();
 });
 test('Money Analyzer submenu remains usable on iPad portrait and landscape widths',async({page})=>{
