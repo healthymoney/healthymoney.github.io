@@ -21,5 +21,17 @@ jobs:
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: |
-          python3 -m http.server 8000 --bind 127.0.0.1 &
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/healthymoney-http.log 2>&1 &
+          SERVER_PID=$!
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/ > /dev/null; then
+              break
+            fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              cat /tmp/healthymoney-http.log
+              exit 1
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8000/ > /dev/null || { cat /tmp/healthymoney-http.log; exit 1; }
           npx playwright test tests/browser.spec.mjs --workers=1
