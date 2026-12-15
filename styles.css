@@ -1872,3 +1872,9 @@ html, body { width:100%; max-width:100%; min-width:0; }
 @media (min-width: 801px) and (max-width: 1100px){
  .menu-page-submenu{min-width:230px;max-width:min(300px,42vw)}
 }
+
+/* Clear exchange quote actions within the published-stock register */
+.stock-performance-meta{align-items:center}
+.stock-quote-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--navy)!important;font-weight:700;text-decoration:none}
+.stock-quote-link:hover,.stock-quote-link:focus-visible{background:var(--surface);text-decoration:underline}
+@media(max-width:640px){.stock-quote-link{width:100%;min-height:44px}.stock-performance-meta{align-items:stretch}}
