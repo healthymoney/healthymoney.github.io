@@ -129,3 +129,38 @@ test('tablet submenu stays selected until the user chooses another page menu',as
  await expect(money).toHaveAttribute('aria-expanded','false');
  await expect(submenu).toHaveAttribute('hidden');
 });
+
+test('published blog stocks are visible inside My Watchlist with pending quotes clearly labelled',async({page})=>{
+ await page.setViewportSize({width:834,height:1194});
+ await page.goto('http://127.0.0.1:8000/#money');
+ await expect(page.locator('#money-watchlist')).toBeVisible();
+ await expect(page.locator('#stockPerformanceList .stock-performance-card')).toHaveCount(11);
+ await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Published reference price');
+ await expect(page.locator('#stockPriceStatus')).toContainText('automated market-data feed');
+ await expect(page.locator('#money-stock-performance')).toBeVisible();
+});
+test('Money Analyzer submenu remains usable on iPad portrait and landscape widths',async({page})=>{
+ for(const [width,height] of [[768,1024],[834,1194],[1024,1366],[1194,834],[1366,1024]]){
+  await page.setViewportSize({width,height});
+  await page.goto('http://127.0.0.1:8000/#home');
+  await page.evaluate(()=>document.fonts.ready);
+  const menu=page.locator('#menuToggle');
+  const money=page.locator('#sectionLinks [data-menu-page="money"]');
+  if(await menu.isVisible() && await menu.getAttribute('aria-expanded')!=='true') await menu.click();
+  await expect(money).toBeVisible();
+  if(await money.getAttribute('aria-expanded')!=='true') await money.click();
+  const submenu=page.locator('#menu-submenu-money');
+  await expect(submenu).toBeVisible();
+  await submenu.locator('[data-subnav-target="money-watchlist"]').click();
+  await expect(page.locator('#money')).toBeVisible();
+  await expect(submenu).toBeVisible();
+  await expect(money).toHaveAttribute('aria-expanded','true');
+  const bounds=await submenu.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds.x).toBeGreaterThanOrEqual(0);
+  expect(bounds.x+bounds.width).toBeLessThanOrEqual(width+1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ }
+});
