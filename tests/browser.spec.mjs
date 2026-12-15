@@ -145,9 +145,11 @@ test('Money Analyzer submenu remains usable on iPad portrait and landscape width
  for(const [width,height] of [[768,1024],[834,1194],[1024,1366],[1194,834],[1366,1024]]){
   await page.setViewportSize({width,height});
   await page.goto('http://127.0.0.1:8000/#home');
+  await page.evaluate(()=>document.fonts.ready);
   const menu=page.locator('#menuToggle');
-  if(await menu.isVisible()) await menu.click();
   const money=page.locator('#sectionLinks [data-menu-page="money"]');
+  if(await menu.isVisible() && await menu.getAttribute('aria-expanded')!=='true') await menu.click();
+  await expect(money).toBeVisible();
   await money.click();
   const submenu=page.locator('#menu-submenu-money');
   await expect(submenu).toBeVisible();
