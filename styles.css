@@ -1856,3 +1856,19 @@ html, body { width:100%; max-width:100%; min-width:0; }
 
 /* Keep hidden submenus hidden in compact/mobile navigation as well */
 #siteHeader.is-compact #sectionLinks .menu-page-submenu[hidden]{display:none!important}
+
+/* Published research watchlist: responsive cards and stable tablet submenu geometry */
+#money-watchlist,#money-stock-performance{scroll-margin-top:96px}
+@media (max-width: 900px){
+ .stock-performance-summary,.stock-performance-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .money-stock-section{padding:16px}
+}
+@media (max-width: 800px){
+ #siteHeader.is-compact #headerMenu{max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
+ #siteHeader.is-compact #sectionLinks .menu-page-toggle{min-height:46px}
+ #siteHeader.is-compact #sectionLinks .menu-page-submenu a{min-height:44px;display:flex;align-items:center}
+ #siteHeader.is-compact .menu-page-group{min-width:0}
+}
+@media (min-width: 801px) and (max-width: 1100px){
+ .menu-page-submenu{min-width:230px;max-width:min(300px,42vw)}
+}
