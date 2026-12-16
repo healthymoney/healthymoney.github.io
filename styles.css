@@ -2040,3 +2040,143 @@ html, body { width:100%; max-width:100%; min-width:0; }
     font-size: 0.96rem;
   }
 }
+
+
+/* Fluid long-form blog layout.
+   Use the available page width, then centre a comfortable reading measure inside each card.
+   This replaces the old narrow 68ch paragraph measure inherited from the global article rules. */
+#pageShell {
+  width: min(1600px, 100%);
+}
+#blogList,
+#blogList .daily-edition {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+#blogList .daily-edition {
+  margin: clamp(12px, 1.4vw, 22px) 0 clamp(18px, 2vw, 30px);
+}
+#blogList .daily-date-heading {
+  margin: 0 0 clamp(10px, 1.2vw, 16px);
+}
+#blogList article.blog-resource {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0 0 clamp(12px, 1.4vw, 20px);
+  padding: clamp(16px, 2vw, 30px);
+  text-align: left;
+}
+#blogList article.blog-resource > small,
+#blogList article.blog-resource > h3,
+#blogList article.blog-resource > p,
+#blogList article.blog-resource > a {
+  width: 100%;
+  max-width: none;
+}
+#blogList article.blog-resource > h3 {
+  margin: 0 0 clamp(10px, 1.2vw, 16px);
+  line-height: 1.25;
+}
+#blogList .editorial-article-body {
+  display: flow-root;
+  width: min(100%, 110ch);
+  max-width: 110ch;
+  min-width: 0;
+  margin: 0 auto;
+  line-height: 1.62;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#blogList .editorial-article-body p,
+#blogList .editorial-article-body li,
+#blogList article.blog-resource > p {
+  width: 100%;
+  max-width: none;
+  font-size: clamp(15.5px, 0.98rem + 0.12vw, 17px);
+  line-height: 1.62;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#blogList .editorial-article-body p {
+  margin: 0 0 0.7em;
+}
+#blogList .editorial-article-body p:last-child {
+  margin-bottom: 0;
+}
+#blogList .editorial-article-body h3,
+#blogList .editorial-article-body h4 {
+  margin: 1.05em 0 0.38em;
+  line-height: 1.3;
+}
+#blogList .editorial-article-body ul,
+#blogList .editorial-article-body ol {
+  margin: 0.35em 0 0.8em;
+  padding-left: 1.4em;
+}
+#blogList .editorial-article-body li {
+  margin: 0.2em 0;
+}
+#blogList article.blog-resource > p {
+  margin: 0.8em 0 0;
+}
+#blogList article.blog-resource > a {
+  display: inline-flex;
+  width: auto;
+  max-width: 100%;
+  margin-top: 0.8em;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1200px) {
+  #pageShell {
+    grid-template-columns: minmax(0, 1fr) 244px;
+    gap: clamp(20px, 2vw, 32px);
+  }
+}
+@media (min-width: 801px) and (max-width: 1199px) {
+  #pageShell {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 18px;
+  }
+  #blogList .editorial-article-body {
+    max-width: 100ch;
+  }
+}
+@media (max-width: 800px) {
+  #pageShell {
+    width: 100%;
+    max-width: 100%;
+  }
+  #blogList article.blog-resource {
+    padding: clamp(14px, 2.5vw, 20px);
+  }
+  #blogList .editorial-article-body {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  #blogList article.blog-resource {
+    padding: 13px;
+    border-radius: 10px;
+  }
+  #blogList .editorial-article-body,
+  #blogList .editorial-article-body p,
+  #blogList .editorial-article-body li,
+  #blogList article.blog-resource > p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+}
+
+
+/* Override the higher-specificity global prose rule inside published blog cards. */
+main#app #blogList article.blog-resource .editorial-article-body p,
+main#app #blogList article.blog-resource .editorial-article-body li,
+main#app #blogList article.blog-resource > p {
+  width: 100%;
+  max-width: none;
+}
