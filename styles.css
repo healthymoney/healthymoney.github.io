@@ -1887,17 +1887,3 @@ html, body { width:100%; max-width:100%; min-width:0; }
 .watch-live-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-subtle);font:13px/1.4 var(--font-sans);font-variant-numeric:tabular-nums}
 @media(max-width:640px){.stock-quote-link{width:100%;min-height:44px}.stock-performance-meta{align-items:stretch}}
 
-
-/* Display-only embedded market quotes */
-.market-quote-widget{width:100%;min-height:160px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
-.market-quote-widget .tradingview-widget-container__widget{width:100%;min-height:160px}
-.market-quote-widget iframe{display:block;width:100%;max-width:100%;border:0}
-.market-quote-widget .tradingview-widget-copyright{padding:3px 8px;font:11px/1.4 var(--font-sans);text-align:right}
-.stock-market-quote{min-width:0}
-.stock-market-quote>span{display:block;margin-bottom:6px}
-.watch-live-row{display:block}
-.watch-live-row>.market-quote-widget{margin-top:8px}
-@media(max-width:640px){.market-quote-widget{min-height:150px}.market-quote-widget .tradingview-widget-container__widget{min-height:150px}}
-
-.stock-market-quote{grid-column:span 2}
-@media(max-width:640px){.stock-market-quote{grid-column:1 / -1}}
