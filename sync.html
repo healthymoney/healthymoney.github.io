@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HealthyMoney — Download &amp; GitHub Sync</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .sync-wrap { max-width: 860px; margin: 28px auto; padding: 0 16px; }
+    .sync-box { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 22px; box-shadow: var(--shadow-paper); }
+    .sync-log { margin-top: 14px; padding: 12px; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 8px; font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; max-height: 280px; overflow-y: auto; }
+    .sync-files-list { margin-top: 14px; display: grid; gap: 6px; font: 13px/1.4 var(--font-sans); }
+    .sync-files-list a { text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header id="siteHeader">
+    <a id="brand" href="index.html">HealthyMoney.</a>
+  </header>
+  <main class="sync-wrap">
+    <section class="sync-box">
+      <h1>Download Updated Files &amp; Update GitHub</h1>
+      <p>Apply all 12 updated/new files cleanly into <code>/Volumes/NVDocs/HealthyMoney</code> and push branch <code>fix/dropdown-live-quotes-repo-sync</code> to GitHub.</p>
+      <p id="browserSupportNote" class="notice"></p>
+      <div class="controls">
+        <a id="btnDownloadZip" class="cta" href="/api/download-updates.zip" download="healthymoney-updated-files.zip">Download All Updated Files (.zip)</a>
+        <button type="button" id="btnDownloadScript" class="primary">Download 1-Click Sync &amp; Push to GitHub (.command)</button>
+        <button type="button" id="btnDirectSync">Select /Volumes/NVDocs/HealthyMoney &amp; Write Directly</button>
+      </div>
+      <p id="syncStatus" class="muted" role="status"></p>
+      <div id="syncLog" class="sync-log" hidden></div>
+      <details style="margin-top:16px">
+        <summary>Download individual updated files (12 files)</summary>
+        <div id="individualFiles" class="sync-files-list"></div>
+      </details>
+      <p style="margin-top:14px"><small>In Safari: click <strong>Download 1-Click Sync &amp; Push to GitHub (.command)</strong> and run <code>bash ~/Downloads/sync-healthymoney.command</code> in Terminal to update <code>/Volumes/NVDocs/HealthyMoney</code>, run tests, commit, and push to GitHub in one step. You can also download the ZIP archive above.</small></p>
+    </section>
+  </main>
+  <script>
+    'use strict';
+    const CHANGED_PATHS = [
+      'CHANGELOG.md',
+      'app.js',
+      'data/stock-performance.json',
+      'docs/blog-publishing.md',
+      'docs/update-stock-prices-workflow.yml',
+      'scripts/test_update_stock_prices.py',
+      'scripts/update_stock_prices.py',
+      'server.js',
+      'styles.css',
+      'sync.html',
+      'tests/baseline.test.cjs',
+      'tests/browser.spec.mjs'
+    ];
+    const BRANCH = 'fix/dropdown-live-quotes-repo-sync';
+    const hasDirPicker = typeof window.showDirectoryPicker === 'function';
+    const supportNote = document.getElementById('browserSupportNote');
+    const directBtn = document.getElementById('btnDirectSync');
+    const scriptBtn = document.getElementById('btnDownloadScript');
+    const statusEl = document.getElementById('syncStatus');
+    const logEl = document.getElementById('syncLog');
+    const individualEl = document.getElementById('individualFiles');
+
+    individualEl.innerHTML = CHANGED_PATHS.map((p) => {
+      const name = p.split('/').pop();
+      return `<a href="/api/file?path=${encodeURIComponent(p)}" download="${name}">${p}</a>`;
+    }).join('');
+
+    if (hasDirPicker) {
+      supportNote.textContent = 'Direct folder write is supported in this browser, or download the ZIP / 1-click GitHub push script below.';
+    } else {
+      supportNote.textContent = 'Apple Safari blocks direct folder write from websites. Use "Download All Updated Files (.zip)" or "Download 1-Click Sync & Push to GitHub (.command)".';
+      directBtn.disabled = true;
+    }
+
+    function addLog(line) {
+      logEl.hidden = false;
+      logEl.textContent += line + '\n';
+    }
+
+    async function loadChangedBundle() {
+      statusEl.textContent = 'Collecting all updated repository files…';
+      try {
+        const res = await fetch('/api/sync-bundle?scope=changed', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.files) && data.files.length) return data.files;
+        }
+      } catch {}
+      const out = [];
+      for (const p of CHANGED_PATHS) {
+        const r = await fetch(p + '?t=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) out.push({ path: p, content: await r.text() });
+      }
+      return out;
+    }
+
+    directBtn.onclick = async () => {
+      try {
+        logEl.textContent = '';
+        const dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+        const files = await loadChangedBundle();
+        for (const item of files) {
+          const parts = item.path.split('/');
+          let cur = dir;
+          for (let i = 0; i < parts.length - 1; i++) {
+            cur = await cur.getDirectoryHandle(parts[i], { create: true });
+          }
+          const fileHandle = await cur.getFileHandle(parts[parts.length - 1], { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(item.content);
+          await writable.close();
+          addLog('Wrote ' + item.path);
+        }
+        statusEl.textContent = 'Wrote ' + files.length + ' updated files directly into ' + dir.name + '.';
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        statusEl.textContent = 'Sync cancelled or failed: ' + (err?.message || err);
+      }
+    };
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    scriptBtn.onclick = async () => {
+      logEl.textContent = '';
+      const files = await loadChangedBundle();
+      const lines = [
+        '#!/usr/bin/env bash',
+        'set -euo pipefail',
+        'REPO="${1:-/Volumes/NVDocs/HealthyMoney}"',
+        'if [ ! -d "$REPO/.git" ]; then echo "Repo not found at $REPO"; exit 1; fi',
+        'cd "$REPO"',
+        'git fetch origin',
+        'git checkout -B ' + BRANCH + ' origin/main',
+        'echo "Writing ' + files.length + ' updated files into $REPO..."'
+      ];
+      for (const item of files) {
+        const b64 = toBase64Utf8(item.content);
+        const dir = item.path.includes('/') ? item.path.slice(0, item.path.lastIndexOf('/')) : '';
+        if (dir) lines.push('mkdir -p "' + dir + '"');
+        lines.push('python3 -c "import sys,base64;sys.stdout.buffer.write(base64.b64decode(sys.stdin.read()))" <<\'__HM_EOF__\' > "' + item.path + '"\n' + b64 + '\n__HM_EOF__');
+        addLog('Bundled ' + item.path);
+      }
+      const addList = files.map((f) => '"' + f.path + '"').join(' ');
+      lines.push(
+        'node --check app.js server.js tests/baseline.test.cjs tests/browser.spec.mjs',
+        'node --test tests/*.test.cjs',
+        'python3 -m unittest discover -s scripts -p "test_*.py"',
+        'git add ' + addList,
+        'git diff --cached --stat',
+        'if ! git diff --cached --quiet; then git commit -m "fix: unclipped laptop/tablet submenus, zero-cost live NSE quotes, and Safari local repo sync"; fi',
+        'git push -u --force-with-lease origin ' + BRANCH,
+        'echo ""',
+        'echo "Pushed branch ' + BRANCH + '! Open PR here:"',
+        'echo "https://github.com/healthymoney/healthymoney.github.io/pull/new/' + BRANCH + '"'
+      );
+      const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sync-healthymoney.command';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      statusEl.textContent = 'Downloaded sync-healthymoney.command. Run: bash ~/Downloads/sync-healthymoney.command';
+    };
+  </script>
+</body>
+</html>
