@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — public market-data rights
+- Removed TradingView embeds and the Yahoo Finance quote proxy.
+- Disabled automated quote refresh until written public-display and redistribution rights are confirmed.
+- Withheld numeric price fields from the public stock register; retain outbound exchange/provider links.
+- Documented the SEBI 2026 educational-data lag and licensed-feed upgrade path.
+
 ## 0.1.3 — Initial GitHub baseline
 - Preserve the existing HealthyMoney static application and multilingual starter content.
 - Add repository documentation, pull request checklist and automated static/unit validation.
