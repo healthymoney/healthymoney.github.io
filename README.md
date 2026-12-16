@@ -35,4 +35,4 @@ The homepage describes the aspirational Reel to Real mission. Information pages 
 
 ## Public market quotes
 
-HealthyMoney does not embed or republish stock prices without written public-display rights. Published research cards keep dated reference information separate and link visitors to official exchange/external quote pages. See [market-price display policy](docs/market-quotes.md) for the zero-cost approach and the licensed-feed upgrade path.
+HealthyMoney does not embed or republish stock prices without written public-display rights. The public stock register withholds numeric price values and links visitors to official exchange/external quote pages. See [market-price display policy](docs/market-quotes.md) for the zero-cost approach and licensed-feed upgrade path.
