@@ -220,3 +220,30 @@ test('market quote actions link out safely without embedding prices',()=>{
   assert.equal(app.includes('embed-widget-mini-symbol-overview.js'),false);
   assert.equal(app.includes('/api/quotes?symbols='),false);
 });
+
+
+test('manual stock price comparison calculates return from the article suggested price',()=>{
+  const result=call('calculateStockPerformance',100,112.5,'2026-12-01','2026-12-16');
+  assert.equal(result.delta,12.5);
+  assert.equal(result.pct,12.5);
+  assert.equal(result.days,15);
+  assert.equal(result.direction,'positive');
+  assert.equal(call('calculateStockPerformance',100,90,'2026-12-01','2026-12-16').direction,'negative');
+  assert.equal(call('calculateStockPerformance',100,100,'2026-12-01','2026-12-16').direction,'flat');
+  assert.equal(call('calculateStockPerformance',100,90,'2026-12-16','2026-12-15'),null);
+  assert.equal(call('calculateStockPerformance',0,90,'2026-12-01','2026-12-16'),null);
+});
+
+test('published stock register keeps suggested prices publisher supplied and latest prices out of public data',()=>{
+  const stocks=JSON.parse(read('data/stock-performance.json'));
+  assert.equal(stocks.records.length,14);
+  for(const record of stocks.records){
+    assert.equal(record.suggestedPrice,null);
+    assert.equal(record.latestPrice,null);
+    assert.equal(record.priceDate,null);
+  }
+  const app=read('app.js');
+  assert.ok(app.includes('healthymoney-manual-stock-prices'));
+  assert.ok(app.includes('Open official NSE quote'));
+  assert.ok(app.includes('Save &amp; compare'));
+});

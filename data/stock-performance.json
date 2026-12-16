@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "currency": "INR",
-  "priceBasis": "not-published-pending-display-rights",
+  "priceBasis": "publisher-supplied-suggested-price-and-user-entered-current-price",
   "records": [
     {
       "id": "IOLCP",
@@ -16,7 +16,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "SBCL",
@@ -31,7 +34,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "SAILIFE",
@@ -46,7 +52,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "AETHER",
@@ -61,7 +70,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "GANDHAR",
@@ -76,7 +88,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "IOC",
@@ -91,7 +106,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "RPTECH",
@@ -106,7 +124,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "SONACOMS",
@@ -121,7 +142,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "BBOX",
@@ -136,7 +160,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "HFCL",
@@ -151,7 +178,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "JYOTICNC",
@@ -166,7 +196,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "NRL",
@@ -181,7 +214,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "RAGHAV",
@@ -196,7 +232,10 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     },
     {
       "id": "SOLARA",
@@ -211,7 +250,12 @@
       "researchUrl": "https://healthymoney.github.io/#blogs",
       "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
       "dayChangePct": null,
-      "previousClose": null
+      "previousClose": null,
+      "suggestedPrice": null,
+      "suggestedPriceDate": null,
+      "priceBasis": "manual-user-entry"
     }
-  ]
+  ],
+  "priceDisplay": "manual-user-entry",
+  "notes": "Suggested prices are supplied by HealthyMoney when each research article is published. Current prices are entered by readers after checking the official NSE quote page. Current-price entries are stored only in the reader's browser and are not verified by HealthyMoney."
 }
