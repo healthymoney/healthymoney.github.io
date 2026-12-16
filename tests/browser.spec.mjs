@@ -176,14 +176,14 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await page.goto('http://127.0.0.1:8000/#money');
  await expect(page.locator('#money-watchlist')).toBeVisible();
  const cards=page.locator('#stockPerformanceList .stock-performance-card');
- await expect(cards).toHaveCount(14);
+ await expect(cards).toHaveCount(16);
  await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
  const iolCard=page.locator('#stockPerformanceList [data-stock-symbol="IOLCP"]');
  await expect(iolCard).toContainText('Published reference value');
  await expect(iolCard).toContainText('₹171.11');
  await expect(iolCard).toContainText('Reference source ↗');
- await expect(page.locator('#stockPerformanceList').getByText('Reference source ↗')).toHaveCount(14);
+ await expect(page.locator('#stockPerformanceList').getByText('Reference source ↗')).toHaveCount(16);
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
  await expect(page.locator('#stockPriceStatus')).toContainText('Enter one current price per stock and submit');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(14);
@@ -267,4 +267,23 @@ test('reader-entered NSE prices calculate and persist the return against publish
   await page.keyboard.press('Escape');
   await expect(blogsBtn).toHaveAttribute('aria-expanded','false');
  }
+});
+
+
+test('published stock watchlist switches between full list and a selected publication date',async({page})=>{
+ await page.setViewportSize({width:390,height:850});
+ await page.goto('http://127.0.0.1:8000/#money');
+ const cards=page.locator('#stockPerformanceList .stock-performance-card');
+ await expect(cards).toHaveCount(16);
+ await page.locator('#stockWatchlistView').selectOption('date');
+ await expect(page.locator('#stockWatchlistDateWrap')).toBeVisible();
+ await page.locator('#stockWatchlistDate').selectOption('2026-12-17');
+ await expect(cards).toHaveCount(2);
+ await expect(page.locator('#stockPerformanceList')).toContainText('Lotus Eye Hospital and Institute');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Paradeep Phosphates Limited');
+ await expect(page.locator('#stockWatchlistViewStatus')).toContainText('2 stocks published on');
+ await page.locator('#stockWatchlistView').selectOption('all');
+ await expect(page.locator('#stockWatchlistDateWrap')).toBeHidden();
+ await expect(cards).toHaveCount(16);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
