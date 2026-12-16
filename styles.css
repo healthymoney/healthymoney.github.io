@@ -2180,3 +2180,48 @@ main#app #blogList article.blog-resource > p {
   width: 100%;
   max-width: none;
 }
+
+
+/* Published-stock watchlist: switch between the complete register and a dated edition. */
+.stock-watchlist-controls{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:end;
+  gap:10px 14px;
+  margin:14px 0 6px;
+}
+.stock-watchlist-controls label{
+  display:grid;
+  gap:5px;
+  min-width:min(220px,100%);
+  color:var(--muted);
+  font:600 12px/1.4 var(--font-sans);
+}
+.stock-watchlist-controls select{
+  width:100%;
+  min-height:42px;
+  padding:8px 34px 8px 10px;
+  border:1px solid var(--line-strong);
+  border-radius:8px;
+  background:var(--paper);
+  color:var(--ink);
+  font:500 14px/1.4 var(--font-sans);
+}
+#stockWatchlistViewStatus{
+  margin:4px 0 10px;
+  font-size:12px;
+}
+@media(max-width:520px){
+  .stock-watchlist-controls{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+  .stock-watchlist-controls label{
+    min-width:0;
+    width:100%;
+  }
+  .stock-watchlist-controls select{
+    min-height:44px;
+  }
+}
