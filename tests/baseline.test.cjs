@@ -23,7 +23,7 @@ test('three complete language dictionaries and localized content',()=>{
     for(const a of data.assets){assert.ok(a.name[lang]);assert.equal(a.factors[lang].length,3);}
     for(const e of data.events){assert.ok(e.title[lang]);assert.ok(e.details[lang]);}
   }
-  assert.equal(data.articles.length,4);
+  assert.equal(data.articles.length,5);
   assert.equal(data.articles[0].isSample,true);
   assert.ok([0,1,2].includes(data.articles[0].category));
 });
@@ -304,7 +304,7 @@ test('blog article typography stays compact and consistent for existing and futu
 
 test('all December stock mentions have dated source-linked reference baselines',()=>{
   const data=JSON.parse(read('data/stock-performance.json'));
-  assert.equal(data.records.length,14);
+  assert.equal(data.records.length,16);
   const missing=data.records.filter(r=>!(Number(r.suggestedPrice)>0)||!r.suggestedPriceDate||!r.researchUrl||!r.referenceSourceUrl||!r.referenceNote);
   assert.deepEqual(missing.map(r=>r.symbol),[]);
   for(const symbol of ['HFCL','JYOTICNC','NRL','RPEL','SOLARA']){
@@ -319,4 +319,42 @@ test('all December stock mentions have dated source-linked reference baselines',
     assert.equal(r.priceDate,null);
     assert.match(r.researchUrl,/^https:\/\//);
   }
+});
+
+
+test('17 December Lotus Eye and Paradeep article and publication baselines are complete',()=>{
+  const article=data.articles.find(a=>a.id==='dec-17-2026-lotus-eye-paradeep-phosphates');
+  assert.ok(article);
+  assert.equal(article.date,'2026-12-17');
+  for(const l of langs){
+    assert.ok(article.title[l]&&article.body[l]&&article.details[l].length>250&&article.takeaway[l]);
+    assert.ok(article.points[l].length>=3);
+  }
+  assert.match(article.details.en,/Level 1 fundamental checkpoint/i);
+  assert.match(article.details.en,/₹94\.59/);
+  assert.match(article.details.en,/₹152\.00/);
+  for(const [symbol,price,entry] of [['LOTUSEYE',94.59,109.26],['PARADEEP',152,135.36]]){
+    const r=JSON.parse(read('data/stock-performance.json')).records.find(x=>x.symbol===symbol);
+    assert.ok(r);
+    assert.equal(r.researchDate,'2026-12-17');
+    assert.equal(r.suggestedPriceDate,'2026-12-17');
+    assert.equal(r.suggestedPrice,price);
+    assert.equal(r.referencePrice,price);
+    assert.equal(r.latestPrice,null);
+    assert.equal(r.priceDate,null);
+    assert.equal(r.referenceType,'article-publication-reference');
+    assert.equal(r.researchUrl,'https://healthymoney.github.io/#blog-article-dec-17-2026-lotus-eye-paradeep-phosphates');
+    assert.match(r.referenceNote,/earlier holding entry/i);
+    assert.ok(entry>0);
+  }
+});
+test('published stock watchlist supports full and publication-date views',()=>{
+  const app=read('app.js');
+  assert.match(app,/id="stockWatchlistView"/);
+  assert.match(app,/id="stockWatchlistDate"/);
+  assert.match(app,/Full watchlist/);
+  assert.match(app,/By publication date/);
+  assert.match(app,/data-research-date=/);
+  assert.match(app,/healthymoney-stock-watchlist-view/);
+  assert.match(read('styles.css'),/\.stock-watchlist-controls/);
 });
