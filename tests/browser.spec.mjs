@@ -192,7 +192,7 @@ test('reader-entered NSE prices calculate and persist the return against publish
  await expect(page.locator('#stockPositiveCount')).toHaveText('1');
  await expect(page.locator('#stockUpdatedCount')).toHaveText('1');
  await page.reload();
- await expect(page.locator('.stock-performance-card').first()).toContainText('₹112.50');
+ await expect(page.locator('.stock-performance-card').first().locator('[data-current-price="IOLCP"]')).toHaveValue('112.5');
 });test('laptop and tablet header dropdown submenus remain visible below header until outside click or Escape',async({page})=>{
  for(const [width,height] of [[1024,768],[1280,800],[1440,900]]){
   await page.setViewportSize({width,height});
