@@ -181,7 +181,8 @@ test('desktop/tablet submenus, external market quote links, and Safari repo sync
   assert.match(css,/#siteHeader\s*\{[^}]*overflow:\s*visible;/);
   assert.ok(css.includes('#siteHeader:not(.is-compact) .menu-page-group:nth-last-child(-n+2) .menu-page-submenu'));
   assert.ok(css.includes('.stock-status-bar'));
-  assert.ok(srv.includes('/api/quotes'));
+  assert.equal(srv.includes('/api/quotes'),false);
+  assert.equal(srv.includes('finance.yahoo.com'),false);
   assert.ok(srv.includes('/api/sync-bundle'));
   assert.ok(sync.includes('/Volumes/NVDocs/HealthyMoney'));
   assert.ok(sync.includes('sync-healthymoney.command'));
