@@ -283,7 +283,7 @@ test('SEO landing pages expose stock research and multi-lender loan comparison',
   assert.ok(loan.includes('Key Facts Statement'));
   assert.ok(home.includes('href="/stocks/"'));
   assert.ok(home.includes('href="/loans/"'));
-  for(const path of ['/stocks/','/loans/','/stocks/dec-16-2026-sai-shivalik-iol-research/']) assert.ok(map.includes(path));
+  for(const path of ['/stocks/','/loans/','/stocks/dec-16-2026-sai-shivalik-iol-research/','/stocks/dec-17-2026-lotus-eye-paradeep-phosphates/']) assert.ok(map.includes(path));
 });
 
 
