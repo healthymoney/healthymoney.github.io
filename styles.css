@@ -1898,3 +1898,6 @@ html, body { width:100%; max-width:100%; min-width:0; }
 .watch-live-row{display:block}
 .watch-live-row>.market-quote-widget{margin-top:8px}
 @media(max-width:640px){.market-quote-widget{min-height:150px}.market-quote-widget .tradingview-widget-container__widget{min-height:150px}}
+
+.stock-market-quote{grid-column:span 2}
+@media(max-width:640px){.stock-market-quote{grid-column:1 / -1}}
