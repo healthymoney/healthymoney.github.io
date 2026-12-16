@@ -222,7 +222,7 @@ test('market quote actions link out safely without embedding prices',()=>{
 });
 
 
-test('manual stock price comparison calculates return from the article suggested price',()=>{
+test('manual stock price comparison calculates return from the published article reference price',()=>{
   const result=call('calculateStockPerformance',100,112.5,'2026-12-01','2026-12-16');
   assert.equal(result.delta,12.5);
   assert.equal(result.pct,12.5);
@@ -234,11 +234,13 @@ test('manual stock price comparison calculates return from the article suggested
   assert.equal(call('calculateStockPerformance',0,90,'2026-12-01','2026-12-16'),null);
 });
 
-test('published stock register keeps suggested prices publisher supplied and latest prices out of public data',()=>{
+test('published stock register imports only exact published article reference prices and keeps latest prices out of public data',()=>{
   const stocks=JSON.parse(read('data/stock-performance.json'));
   assert.equal(stocks.records.length,14);
+  const expected={GANDHAR:243.58,RPTECH:648,AETHER:1913.90,SONACOMS:980,IOC:145.98,BBOX:1076,SAILIFE:2076.30,SBCL:1170.60,IOLCP:171.11};
   for(const record of stocks.records){
-    assert.equal(record.suggestedPrice,null);
+    if(Object.hasOwn(expected,record.id)) assert.equal(record.suggestedPrice,expected[record.id]);
+    else assert.equal(record.suggestedPrice,null);
     assert.equal(record.latestPrice,null);
     assert.equal(record.priceDate,null);
   }
