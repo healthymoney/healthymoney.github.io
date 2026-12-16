@@ -130,23 +130,23 @@ test('tablet submenu stays selected until the user chooses another page menu',as
  await expect(submenu).toHaveAttribute('hidden');
 });
 
-test('published blog stocks are visible with dated references and display-only market quote widgets',async({page})=>{
+test('published blog stocks are visible with dated references and outbound-only quote links',async({page})=>{
  await page.setViewportSize({width:834,height:1194});
  await page.goto('http://127.0.0.1:8000/#money');
  await expect(page.locator('#money-watchlist')).toBeVisible();
  await expect(page.locator('#stockPerformanceList .stock-performance-card')).toHaveCount(14);
  await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
- await expect(page.locator('#stockPerformanceList')).toContainText('Published reference price');
- await expect(page.locator('#stockPerformanceList')).toContainText('Latest market quote · display only');
- // No live quote values are committed to the static register; only dated research references are shown until a live feed responds.
- await expect(page.locator('#stockUpdatedCount')).toHaveText('14');
- await expect(page.locator('#refreshStockQuotes')).toBeVisible();
- await expect(page.locator('#stockPriceStatus')).toContainText('embedded from TradingView for display only');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Research reference price');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Latest public quote');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Not displayed — public data rights not available');
+ await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
+ await expect(page.locator('#refreshStockQuotes')).toHaveCount(0);
+ await expect(page.locator('#stockPriceStatus')).toContainText('does not currently have permission to republish');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(14);
- await expect(page.locator('#stockPerformanceList')).toContainText('₹');
+
  await expect(page.locator('#stockPerformanceList .stock-quote-link').first()).toHaveAttribute('href',/finance\.yahoo\.com\/quote\//);
- await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(14);
+ await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
  await expect(page.locator('#money-stock-performance')).toBeVisible();
 });
 test('Money Analyzer submenu remains usable on iPad portrait and landscape widths',async({page})=>{
@@ -173,7 +173,7 @@ test('Money Analyzer submenu remains usable on iPad portrait and landscape width
  }
 });
 
-test('published stock cards show dated references, quote widgets and external cross-check links',async({page})=>{await page.setViewportSize({width:390,height:850});await page.goto('http://127.0.0.1:8000/#home');await page.locator('#menuToggle').click();await page.locator('#sectionLinks [data-menu-page="money"]').click();await page.locator('#sectionLinks [data-subnav-target="money-stock-performance"]').click();const cards=page.locator('.stock-performance-card');await expect(cards).toHaveCount(14);const first=cards.first();await expect(first).toContainText('₹');await expect(first.locator('a[href*="finance.yahoo.com/quote/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="moneycontrol.com/search/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="nseindia.com/get-quotes/equity"]')).toHaveAttribute('target','_blank');await expect(page.locator('#stockPriceStatus')).toContainText('embedded from TradingView for display only');});
+test('published stock cards show dated references and external quote links only',async({page})=>{await page.setViewportSize({width:390,height:850});await page.goto('http://127.0.0.1:8000/#home');await page.locator('#menuToggle').click();await page.locator('#sectionLinks [data-menu-page="money"]').click();await page.locator('#sectionLinks [data-subnav-target="money-stock-performance"]').click();const cards=page.locator('.stock-performance-card');await expect(cards).toHaveCount(14);const first=cards.first();await expect(first).toContainText('Withheld pending public-display rights');await expect(first).toContainText('Not displayed — public data rights not available');await expect(first).not.toContainText(/₹\s*[\d,]+/);await expect(first.locator('a[href*="finance.yahoo.com/quote/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="moneycontrol.com/search/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="nseindia.com/get-quotes/equity"]')).toHaveAttribute('target','_blank');await expect(page.locator('#stockPriceStatus')).toContainText('does not currently have permission to republish');});
 
 test('laptop and tablet header dropdown submenus remain visible below header until outside click or Escape',async({page})=>{
  for(const [width,height] of [[1024,768],[1280,800],[1440,900]]){

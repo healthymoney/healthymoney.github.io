@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "currency": "INR",
-  "priceBasis": "price-only",
+  "priceBasis": "not-published-pending-display-rights",
   "records": [
     {
       "id": "IOLCP",
@@ -9,12 +9,14 @@
       "symbol": "IOLCP",
       "exchange": "NSE",
       "researchDate": "2026-12-16",
-      "referenceDate": "2026-12-16",
-      "referencePrice": 163.71,
+      "referenceDate": null,
+      "referencePrice": null,
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹163.71 is the reported 16 Dec 2026 closing price. It is a dated research reference, not a recommended entry price."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "SBCL",
@@ -22,12 +24,14 @@
       "symbol": "SBCL",
       "exchange": "NSE",
       "researchDate": "2026-12-16",
-      "referenceDate": "2026-12-15",
-      "referencePrice": 1170.6,
+      "referenceDate": null,
+      "referencePrice": null,
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹1,170.60 is the 15 Dec 2026 closing price used as the last completed-session baseline; 16 Dec intraday values are not treated as a closing price."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "SAILIFE",
@@ -35,12 +39,14 @@
       "symbol": "SAILIFE",
       "exchange": "NSE",
       "researchDate": "2026-12-16",
-      "referenceDate": "2026-12-16",
-      "referencePrice": 2085.8,
+      "referenceDate": null,
+      "referencePrice": null,
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹2,085.80 is the reported 16 Dec 2026 closing price. It is a dated research reference, not a recommended entry price."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "AETHER",
@@ -48,12 +54,14 @@
       "symbol": "AETHER",
       "exchange": "NSE",
       "researchDate": "2026-12-15",
-      "referenceDate": "2026-12-14",
-      "referencePrice": 1913.9,
+      "referenceDate": null,
+      "referencePrice": null,
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹1,913.90 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "GANDHAR",
@@ -61,12 +69,14 @@
       "symbol": "GANDHAR",
       "exchange": "NSE",
       "researchDate": "2026-12-15",
-      "referenceDate": "2026-12-14",
-      "referencePrice": 243.58,
+      "referenceDate": null,
+      "referencePrice": null,
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹243.58 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "IOC",
@@ -74,12 +84,14 @@
       "symbol": "IOC",
       "exchange": "NSE",
       "researchDate": "2026-12-15",
-      "referenceDate": "2026-12-14",
-      "referencePrice": 145.98,
+      "referenceDate": null,
+      "referencePrice": null,
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹145.98 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "RPTECH",
@@ -87,12 +99,14 @@
       "symbol": "RPTECH",
       "exchange": "NSE",
       "researchDate": "2026-12-15",
-      "referenceDate": "2026-12-14",
-      "referencePrice": 648,
+      "referenceDate": null,
+      "referencePrice": null,
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Approximately ₹648 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "SONACOMS",
@@ -100,12 +114,14 @@
       "symbol": "SONACOMS",
       "exchange": "NSE",
       "researchDate": "2026-12-15",
-      "referenceDate": "2026-12-14",
-      "referencePrice": 980,
+      "referenceDate": null,
+      "referencePrice": null,
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹980 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "BBOX",
@@ -118,7 +134,9 @@
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Mentioned in the 13 Dec research article. No dated reference price was recorded; the ticker BBOX is verified against the company's investor-relations information."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "HFCL",
@@ -131,7 +149,9 @@
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "JYOTICNC",
@@ -144,7 +164,9 @@
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "NRL",
@@ -157,7 +179,9 @@
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "The 13 Dec article wrote NRL. NSE records identify NRL as Nupur Recyclers Limited; no dated suggestion/reference price was recorded in the article."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "RAGHAV",
@@ -170,7 +194,9 @@
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     },
     {
       "id": "SOLARA",
@@ -183,7 +209,9 @@
       "latestPrice": null,
       "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending."
+      "referenceNote": "Numeric market-price data is withheld pending confirmation of public-display and redistribution rights. Consult the linked research article and external exchange page.",
+      "dayChangePct": null,
+      "previousClose": null
     }
   ]
 }
