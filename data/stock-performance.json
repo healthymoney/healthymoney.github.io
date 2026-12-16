@@ -4,6 +4,45 @@
   "priceBasis": "price-only",
   "records": [
     {
+      "id": "IOLCP",
+      "name": "IOL Chemicals & Pharmaceuticals",
+      "symbol": "IOLCP",
+      "exchange": "NSE",
+      "researchDate": "2026-12-16",
+      "referenceDate": "2026-12-16",
+      "referencePrice": 163.71,
+      "latestPrice": null,
+      "priceDate": null,
+      "researchUrl": "https://healthymoney.github.io/#blogs",
+      "referenceNote": "₹163.71 is the reported 16 Dec 2026 closing price. It is a dated research reference, not a recommended entry price."
+    },
+    {
+      "id": "SBCL",
+      "name": "Shivalik Bimetal Controls",
+      "symbol": "SBCL",
+      "exchange": "NSE",
+      "researchDate": "2026-12-16",
+      "referenceDate": "2026-12-15",
+      "referencePrice": 1170.6,
+      "latestPrice": null,
+      "priceDate": null,
+      "researchUrl": "https://healthymoney.github.io/#blogs",
+      "referenceNote": "₹1,170.60 is the 15 Dec 2026 closing price used as the last completed-session baseline; 16 Dec intraday values are not treated as a closing price."
+    },
+    {
+      "id": "SAILIFE",
+      "name": "Sai Life Sciences",
+      "symbol": "SAILIFE",
+      "exchange": "NSE",
+      "researchDate": "2026-12-16",
+      "referenceDate": "2026-12-16",
+      "referencePrice": 2085.8,
+      "latestPrice": null,
+      "priceDate": null,
+      "researchUrl": "https://healthymoney.github.io/#blogs",
+      "referenceNote": "₹2,085.80 is the reported 16 Dec 2026 closing price. It is a dated research reference, not a recommended entry price."
+    },
+    {
       "id": "AETHER",
       "name": "Aether Industries",
       "symbol": "AETHER",
