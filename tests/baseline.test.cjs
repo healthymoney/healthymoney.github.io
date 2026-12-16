@@ -292,9 +292,11 @@ test('blog article typography stays compact and consistent for existing and futu
   assert.ok(css.includes('#blogList .blog-resource {'));
   assert.ok(css.includes('#blogList .editorial-article-body p'));
   assert.ok(css.includes('white-space: normal;'));
-  assert.ok(css.includes('line-height: 1.58;'));
-  assert.ok(css.includes('@media (min-width: 1100px)'));
+  assert.ok(css.includes('line-height: 1.55;'));
+  assert.ok(css.includes('@media (min-width: 701px) and (max-width: 1100px)'));
   assert.ok(css.includes('@media (max-width: 700px)'));
+  assert.ok(css.includes('@media (max-width: 420px)'));
+  assert.ok(css.includes('margin: 8px 0 12px;'));
   assert.ok(app.includes("renderEditorialMarkdown(tr(a.details)||tr(a.body))"));
   assert.ok(app.includes("paragraph.map(renderInlineMarkdown).join(' ')"));
 });
