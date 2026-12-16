@@ -130,7 +130,7 @@ test('tablet submenu stays selected until the user chooses another page menu',as
  await expect(submenu).toHaveAttribute('hidden');
 });
 
-test('published blog stocks are visible inside My Watchlist with latest quotes clearly labelled',async({page})=>{
+test('published blog stocks are visible inside My Watchlist with dated references and optional live quotes',async({page})=>{
  await page.setViewportSize({width:834,height:1194});
  await page.goto('http://127.0.0.1:8000/#money');
  await expect(page.locator('#money-watchlist')).toBeVisible();
@@ -139,9 +139,9 @@ test('published blog stocks are visible inside My Watchlist with latest quotes c
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Published reference price');
  await expect(page.locator('#stockPerformanceList')).toContainText('Latest price on HealthyMoney');
- await expect(page.locator('#stockUpdatedCount')).toHaveText('11');
+ // No live quote values are committed to the static register; only dated research references are shown until a live feed responds.\n await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
  await expect(page.locator('#refreshStockQuotes')).toBeVisible();
- await expect(page.locator('#stockPriceStatus')).toContainText('Yahoo, Moneycontrol and NSE');
+ await expect(page.locator('#stockPriceStatus')).toContainText('Yahoo Finance, Moneycontrol and official NSE quote/search links are provided for cross-checking.');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(14);
  await expect(page.locator('#stockPerformanceList')).toContainText('₹');
  await expect(page.locator('#stockPerformanceList .stock-quote-link').first()).toHaveAttribute('href',/finance\.yahoo\.com\/quote\//);
@@ -171,7 +171,7 @@ test('Money Analyzer submenu remains usable on iPad portrait and landscape width
  }
 });
 
-test('published stock cards show updated prices plus Yahoo, Moneycontrol and official NSE cross-check links',async({page})=>{await page.setViewportSize({width:390,height:850});await page.goto('http://127.0.0.1:8000/#home');await page.locator('#menuToggle').click();await page.locator('#sectionLinks [data-menu-page="money"]').click();await page.locator('#sectionLinks [data-subnav-target="money-stock-performance"]').click();const cards=page.locator('.stock-performance-card');await expect(cards).toHaveCount(14);const first=cards.first();await expect(first).toContainText('₹');await expect(first.locator('a[href*="finance.yahoo.com/quote/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="moneycontrol.com/search/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="nseindia.com/get-quotes/equity"]')).toHaveAttribute('target','_blank');await expect(page.locator('#stockPriceStatus')).toContainText('Latest NSE market prices');});
+test('published stock cards show dated reference prices plus Yahoo, Moneycontrol and official NSE cross-check links',async({page})=>{await page.setViewportSize({width:390,height:850});await page.goto('http://127.0.0.1:8000/#home');await page.locator('#menuToggle').click();await page.locator('#sectionLinks [data-menu-page="money"]').click();await page.locator('#sectionLinks [data-subnav-target="money-stock-performance"]').click();const cards=page.locator('.stock-performance-card');await expect(cards).toHaveCount(14);const first=cards.first();await expect(first).toContainText('₹');await expect(first.locator('a[href*="finance.yahoo.com/quote/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="moneycontrol.com/search/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="nseindia.com/get-quotes/equity"]')).toHaveAttribute('target','_blank');await expect(page.locator('#stockPriceStatus')).toContainText('provided for cross-checking');});
 
 test('laptop and tablet header dropdown submenus remain visible below header until outside click or Escape',async({page})=>{
  for(const [width,height] of [[1024,768],[1280,800],[1440,900]]){
