@@ -35,4 +35,4 @@ The homepage describes the aspirational Reel to Real mission. Information pages 
 
 ## Public market quotes
 
-The watchlist uses an embedded TradingView mini symbol overview for direct, display-only quotes and charts. It does not extract prices into the site dataset or calculate performance from widget values. Exchange coverage and delays vary; see [market quote limitations and licensing](docs/market-quotes.md). Because HealthyMoney has optional paid offerings, confirm TradingView's commercial-use permission before relying on the widgets in a monetised production service.
+HealthyMoney does not embed or republish stock prices without written public-display rights. Published research cards keep dated reference information separate and link visitors to official exchange/external quote pages. See [market-price display policy](docs/market-quotes.md) for the zero-cost approach and the licensed-feed upgrade path.
