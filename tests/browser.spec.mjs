@@ -41,6 +41,41 @@ test('Quick Find and public Blogs page expose published content without editor c
   await expect(page.locator('#blogList')).toBeVisible();
   await expect(page.locator('#blogsDirectoryList')).toBeVisible();
 });
+
+test('published blog articles use compact responsive spacing on phone, tablet and desktop',async({page})=>{
+ for(const [width,height] of [[375,812],[768,1024],[1024,768],[1440,900]]){
+  await page.setViewportSize({width,height});
+  await page.goto('http://127.0.0.1:8000/#blogs');
+  const list=page.locator('#blogList');
+  const article=list.locator('article.blog-resource').first();
+  await expect(article).toBeVisible();
+  const layout=await page.evaluate(()=>{
+   const host=document.querySelector('#blogList');
+   const card=host.querySelector('article.blog-resource');
+   const body=card.querySelector('.editorial-article-body');
+   const paragraph=body.querySelector('p');
+   const cardStyle=getComputedStyle(card),bodyStyle=getComputedStyle(body);
+   return {
+    viewport:innerWidth,
+    documentWidth:document.documentElement.scrollWidth,
+    hostWidth:host.getBoundingClientRect().width,
+    cardWidth:card.getBoundingClientRect().width,
+    cardPadding:parseFloat(cardStyle.paddingLeft),
+    bodyWidth:body.getBoundingClientRect().width,
+    lineHeight:parseFloat(bodyStyle.lineHeight),
+    paragraphGap:paragraph?parseFloat(getComputedStyle(paragraph).marginBottom):0
+   };
+  });
+  expect(layout.documentWidth).toBeLessThanOrEqual(width+1);
+  expect(layout.cardWidth).toBeLessThanOrEqual(layout.hostWidth+1);
+  expect(layout.bodyWidth).toBeGreaterThan(0);
+  expect(layout.cardPadding).toBeGreaterThanOrEqual(11);
+  expect(layout.cardPadding).toBeLessThanOrEqual(23);
+  expect(layout.paragraphGap).toBeLessThanOrEqual(8);
+  expect(layout.lineHeight).toBeGreaterThanOrEqual(22);
+  expect(layout.lineHeight).toBeLessThanOrEqual(26);
+ }
+});
 test('Money Analyzer shows Owned and Debt options, switches modes, and fits 375px cleanly',async({page})=>{
   await page.setViewportSize({width:375,height:900});
   await page.goto('http://127.0.0.1:8000/#money');
@@ -138,12 +173,15 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(cards).toHaveCount(14);
  await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
- await expect(page.locator('#stockPerformanceList')).toContainText('Suggested value (published article)');
- await expect(page.locator('#stockPerformanceList')).toContainText('Not stated');
+ const iolCard=page.locator('#stockPerformanceList [data-stock-symbol="IOLCP"]');
+ await expect(iolCard).toContainText('Published reference value');
+ await expect(iolCard).toContainText('₹171.11');
+ await expect(iolCard).toContainText('Reference source ↗');
+ await expect(page.locator('#stockPerformanceList').getByText('Reference source ↗')).toHaveCount(14);
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
  await expect(page.locator('#stockPriceStatus')).toContainText('Enter one current price per stock and submit');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(14);
- await expect(page.locator('#stockPerformanceList .stock-quote-link').first()).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
+ await expect(iolCard.locator('.stock-quote-link')).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
  await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
  await expect(page.locator('#money-stock-performance')).toBeVisible();
 });test('Money Analyzer submenu remains usable on iPad portrait and landscape widths',async({page})=>{
@@ -174,13 +212,14 @@ test('reader-entered NSE prices calculate and persist the return against publish
  await page.route('**/data/stock-performance.json',async route=>{
   const response=await route.fetch();
   const data=await response.json();
-  data.records[0].suggestedPrice=100;
-  data.records[0].suggestedPriceDate=data.records[0].researchDate;
+  const record=data.records.find(r=>r.symbol==='IOLCP');
+  record.suggestedPrice=100;
+  record.suggestedPriceDate=record.researchDate;
   await route.fulfill({response,body:JSON.stringify(data)});
  });
  await page.setViewportSize({width:390,height:850});
  await page.goto('http://127.0.0.1:8000/#money');
- const first=page.locator('.stock-performance-card').first();
+ const first=page.locator('.stock-performance-card[data-stock-symbol="IOLCP"]');
  await expect(first).toContainText('₹100.00');
  await expect(first.locator('a[href*="nseindia.com/get-quotes/equity"]')).toHaveAttribute('target','_blank');
  await first.locator('[data-current-price="IOLCP"]').fill('112.50');
@@ -192,7 +231,7 @@ test('reader-entered NSE prices calculate and persist the return against publish
  await expect(page.locator('#stockPositiveCount')).toHaveText('1');
  await expect(page.locator('#stockUpdatedCount')).toHaveText('1');
  await page.reload();
- await expect(page.locator('.stock-performance-card').first().locator('[data-current-price="IOLCP"]')).toHaveValue('112.5');
+ await expect(page.locator('.stock-performance-card[data-stock-symbol="IOLCP"]').locator('[data-current-price="IOLCP"]')).toHaveValue('112.5');
 });test('laptop and tablet header dropdown submenus remain visible below header until outside click or Escape',async({page})=>{
  for(const [width,height] of [[1024,768],[1280,800],[1440,900]]){
   await page.setViewportSize({width,height});

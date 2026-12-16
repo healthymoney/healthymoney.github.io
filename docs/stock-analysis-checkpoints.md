@@ -36,3 +36,8 @@ Record the value, unit, financial period, source URL and source date for every m
 ## Watchlist behaviour
 
 The watchlist stores checkpoint inputs locally in the reader's browser. Values are reader-entered, not independently verified by HealthyMoney. Add a source URL and source date; re-check values before relying on them. Do not represent a reader's local checkpoint as an editorially verified published analysis.
+
+
+## Published-stock performance baselines
+
+The public performance register contains all 14 unique companies mentioned in the 13, 15 and 16 December 2026 stock research. If a published article states a dated reference close, retain that exact figure. If an earlier video/article names a stock but provides no entry price, a dated historical exchange close may be used only as a **market-reference baseline**, with the source URL and an explicit note that it is not a suggested entry or recommendation. Never invent a suggested entry price or current price. Keep current price and date reader-entered.
