@@ -182,19 +182,15 @@ test('desktop/tablet submenus avoid header clipping, stock quotes update at zero
   assert.ok(sync.includes('/Volumes/NVDocs/HealthyMoney'));
   assert.ok(sync.includes('sync-healthymoney.command'));
   const stocks=JSON.parse(read('data/stock-performance.json'));
-  assert.ok(stocks.records.length>=11,'Expected the existing watchlist records plus new research entries');
+  assert.equal(stocks.records.length,14);
   for(const rec of stocks.records){
     if(typeof rec.latestPrice==='number'&&rec.latestPrice>0){
       assert.match(rec.priceDate,/^\d{4}-\d{2}-\d{2}$/);
     }else{
       assert.equal(rec.latestPrice,null,'Unavailable live quote must remain null for '+rec.symbol);
       assert.equal(rec.priceDate,null,'A missing live quote must not have a live price date for '+rec.symbol);
-      if(typeof rec.referencePrice==='number'&&rec.referencePrice>0){
-        assert.match(rec.referenceDate,/^\d{4}-\d{2}-\d{2}$/);
-      }else{
-        assert.equal(rec.referencePrice,null,'Unavailable reference price must remain null for '+rec.symbol);
-        assert.equal(rec.referenceDate,null,'Unavailable reference price must not have a reference date for '+rec.symbol);
-      }
+      assert.ok(typeof rec.referencePrice==='number'&&rec.referencePrice>0,'Missing dated reference price for '+rec.symbol);
+      assert.match(rec.referenceDate,/^\d{4}-\d{2}-\d{2}$/);
     }
   }
   assert.ok(fs.existsSync(path.join(root,'scripts','update_stock_prices.py')));
