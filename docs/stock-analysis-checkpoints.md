@@ -19,8 +19,8 @@ Record the value, unit, financial period, source URL and source date for every m
 ## Checkpoint outcomes
 
 - **PASS:** the supplied numeric value satisfies the stated comparison.
-- **FAIL:** the supplied numeric value does not satisfy it. Do not publish as a Level 1-qualified idea.
-- **PENDING:** value is missing or invalid. Never treat missing data as a pass.
+- **FAIL:** the supplied numeric value does not satisfy it. Keep the failure visible; do not describe the stock as Level 1-qualified.
+- **PENDING:** value is unavailable or cannot be compared. Record `null` for an unavailable metric and its status as PENDING; never fabricate a value or treat missing data as a pass.
 - **READY FOR REVIEW:** all five checks pass and a dated HTTPS source URL is recorded. This is not an automatic buy signal or publication approval; complete the technical, news, risk, valuation-context and editorial review as well.
 
 ## Before publication
@@ -40,4 +40,9 @@ The watchlist stores checkpoint inputs locally in the reader's browser. Values a
 
 ## Published-stock performance baselines
 
-The public performance register contains all 14 unique companies mentioned in the 13, 15 and 16 December 2026 stock research. If a published article states a dated reference close, retain that exact figure. If an earlier video/article names a stock but provides no entry price, a dated historical exchange close may be used only as a **market-reference baseline**, with the source URL and an explicit note that it is not a suggested entry or recommendation. Never invent a suggested entry price or current price. Keep current price and date reader-entered.
+The public performance register contains all 16 unique companies mentioned in the 13, 15, 16 and 17 December 2026 stock research. If a published article states a dated reference close, retain that exact figure. If an earlier video/article names a stock but provides no entry price, a dated historical exchange close may be used only as a **market-reference baseline**, with the source URL and an explicit note that it is not a suggested entry or recommendation. Never invent a suggested entry price or current price. Keep current price and date reader-entered.
+
+
+## Publication treatment for failed or pending checkpoints
+
+A stock may be covered in an educational research article even when one or more Level 1 checks are FAIL or PENDING, provided the results, data dates, source links and limitations are disclosed. The article must not label it Level 1-qualified or READY FOR REVIEW. The automated data gate validates that checkpoint evidence is complete and internally consistent; it does not convert a failed metric into a pass or suppress the stock from the dated research register. Human editorial review remains required.
