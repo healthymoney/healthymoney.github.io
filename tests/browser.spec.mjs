@@ -58,6 +58,7 @@ test('published blog articles use fluid, centred reading space across aspect rat
     documentWidth:document.documentElement.scrollWidth,
     card:rect(card),body:rect(body),paragraph:paragraph?rect(paragraph):null,
     paragraphMaxWidth:paragraph?getComputedStyle(paragraph).maxWidth:null,
+    proseWidths:Array.from(card.querySelectorAll('.editorial-article-body p, .editorial-article-body li, :scope > p')).map(el=>({maxWidth:getComputedStyle(el).maxWidth,width:el.getBoundingClientRect().width,parentWidth:el.parentElement.getBoundingClientRect().width})),
     bodyMaxWidth:getComputedStyle(body).maxWidth,
     bodyMarginLeft:getComputedStyle(body).marginLeft,
     bodyMarginRight:getComputedStyle(body).marginRight
@@ -67,6 +68,11 @@ test('published blog articles use fluid, centred reading space across aspect rat
   expect(metrics.card.width).toBeGreaterThan(width*0.65);
   expect(metrics.body.width).toBeGreaterThan(0);
   expect(metrics.paragraphMaxWidth).toBe('none');
+  expect(metrics.proseWidths.length).toBeGreaterThan(0);
+  for(const prose of metrics.proseWidths){
+   expect(prose.maxWidth).toBe('none');
+   expect(prose.width).toBeCloseTo(prose.parentWidth,0);
+  }
   expect(metrics.paragraph.width).toBeCloseTo(metrics.body.width,0);
   expect(Math.abs(metrics.body.left-(metrics.card.left+(metrics.card.width-metrics.body.width)/2))).toBeLessThanOrEqual(3);
   if(width>=1200) expect(metrics.card.width).toBeGreaterThan(900);
