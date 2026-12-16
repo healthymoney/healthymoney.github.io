@@ -23,7 +23,7 @@ test('three complete language dictionaries and localized content',()=>{
     for(const a of data.assets){assert.ok(a.name[lang]);assert.equal(a.factors[lang].length,3);}
     for(const e of data.events){assert.ok(e.title[lang]);assert.ok(e.details[lang]);}
   }
-  assert.equal(data.articles.length,4);
+  assert.equal(data.articles.length,5);
   assert.equal(data.articles[0].isSample,true);
   assert.ok([0,1,2].includes(data.articles[0].category));
 });
@@ -120,11 +120,12 @@ test('public blog is read-only and page sections use expandable main-menu submen
   assert.equal(call('hasActiveSample',data.articles,[]),true);
   const firstPost=call('buildArticleFromInput',{id:'my-first-idea',category:1,title:'Track monthly bills first',summary:'Record rent and utilities before optional spending.',details:'Full household checklist for monthly salary tracking and bill reserves.',pointsText:'List fixed bills\nKeep an emergency buffer\nReview monthly statements',takeaway:'Clarity prevents surprise shortfalls.',resourceTitle:'RBI Financial Education',resourceUrl:'https://www.rbi.org.in/FinancialEducation/'});
   const merged=call('mergeArticlesWithSampleReplacement',data.articles,[firstPost]);
-  assert.equal(merged.length,4);
+  assert.equal(merged.length,5);
   assert.ok(merged.some(a=>a.id==='my-first-idea'));
   assert.ok(merged.some(a=>a.id==='delivery-volume-open-interest-bollinger-dec-2026'));
   assert.ok(merged.some(a=>a.id==='five-stocks-fundamental-technical-news-dec-15-2026'));
   assert.ok(merged.some(a=>a.id==='dec-16-2026-sai-shivalik-iol-research'));
+  assert.ok(merged.some(a=>a.id==='dec-17-2026-lotus-eye-paradeep-phosphates'));
   assert.equal(Boolean(merged.find(a=>a.id==='my-first-idea').isSample),false);
   assert.equal(call('hasActiveSample',data.articles,[firstPost]),false);
   const cleanDb=call('buildCleanDatabase',data,[firstPost],true);
@@ -187,7 +188,7 @@ test('desktop/tablet submenus, external market quote links, and Safari repo sync
   assert.ok(sync.includes('/Volumes/NVDocs/HealthyMoney'));
   assert.ok(sync.includes('sync-healthymoney.command'));
   const stocks=JSON.parse(read('data/stock-performance.json'));
-  assert.equal(stocks.records.length,14);
+  assert.equal(stocks.records.length,16);
   for(const rec of stocks.records){
     if(typeof rec.latestPrice==='number'&&rec.latestPrice>0){
       assert.match(rec.priceDate,/^\d{4}-\d{2}-\d{2}$/);
@@ -236,8 +237,8 @@ test('manual stock price comparison calculates return from the published article
 
 test('published stock register imports only exact published article reference prices and keeps latest prices out of public data',()=>{
   const stocks=JSON.parse(read('data/stock-performance.json'));
-  assert.equal(stocks.records.length,14);
-  const expected={GANDHAR:243.58,RPTECH:648,AETHER:1913.90,SONACOMS:980,IOC:145.98,BBOX:1076,SAILIFE:2076.30,SBCL:1170.60,IOLCP:171.11};
+  assert.equal(stocks.records.length,16);
+  const expected={GANDHAR:243.58,RPTECH:648,AETHER:1913.90,SONACOMS:980,IOC:145.98,BBOX:1076,SAILIFE:2076.30,SBCL:1170.60,IOLCP:171.11,LOTUSEYE:94.59,PARADEEP:152};
   for(const record of stocks.records){
     if(Object.hasOwn(expected,record.id)) assert.equal(record.suggestedPrice,expected[record.id]);
     else assert.ok(record.suggestedPrice>0,'Missing dated baseline for '+record.symbol);
@@ -283,7 +284,7 @@ test('SEO landing pages expose stock research and multi-lender loan comparison',
   assert.ok(loan.includes('Key Facts Statement'));
   assert.ok(home.includes('href="/stocks/"'));
   assert.ok(home.includes('href="/loans/"'));
-  for(const path of ['/stocks/','/loans/','/stocks/dec-16-2026-sai-shivalik-iol-research/']) assert.ok(map.includes(path));
+  for(const path of ['/stocks/','/loans/','/stocks/dec-16-2026-sai-shivalik-iol-research/','/stocks/dec-17-2026-lotus-eye-paradeep-phosphates/']) assert.ok(map.includes(path));
 });
 
 
@@ -304,7 +305,7 @@ test('blog article typography stays compact and consistent for existing and futu
 
 test('all December stock mentions have dated source-linked reference baselines',()=>{
   const data=JSON.parse(read('data/stock-performance.json'));
-  assert.equal(data.records.length,14);
+  assert.equal(data.records.length,16);
   const missing=data.records.filter(r=>!(Number(r.suggestedPrice)>0)||!r.suggestedPriceDate||!r.researchUrl||!r.referenceSourceUrl||!r.referenceNote);
   assert.deepEqual(missing.map(r=>r.symbol),[]);
   for(const symbol of ['HFCL','JYOTICNC','NRL','RPEL','SOLARA']){
@@ -319,4 +320,42 @@ test('all December stock mentions have dated source-linked reference baselines',
     assert.equal(r.priceDate,null);
     assert.match(r.researchUrl,/^https:\/\//);
   }
+});
+
+
+test('17 December Lotus Eye and Paradeep article and publication baselines are complete',()=>{
+  const article=data.articles.find(a=>a.id==='dec-17-2026-lotus-eye-paradeep-phosphates');
+  assert.ok(article);
+  assert.equal(article.date,'2026-12-17');
+  for(const l of langs){
+    assert.ok(article.title[l]&&article.body[l]&&article.details[l].length>250&&article.takeaway[l]);
+    assert.ok(article.points[l].length>=3);
+  }
+  assert.match(article.details.en,/Level 1 fundamental checkpoint/i);
+  assert.match(article.details.en,/₹94\.59/);
+  assert.match(article.details.en,/₹152\.00/);
+  for(const [symbol,price,entry] of [['LOTUSEYE',94.59,109.26],['PARADEEP',152,135.36]]){
+    const r=JSON.parse(read('data/stock-performance.json')).records.find(x=>x.symbol===symbol);
+    assert.ok(r);
+    assert.equal(r.researchDate,'2026-12-17');
+    assert.equal(r.suggestedPriceDate,'2026-12-17');
+    assert.equal(r.suggestedPrice,price);
+    assert.equal(r.referencePrice,price);
+    assert.equal(r.latestPrice,null);
+    assert.equal(r.priceDate,null);
+    assert.equal(r.referenceType,'article-publication-reference');
+    assert.equal(r.researchUrl,'https://healthymoney.github.io/#blog-article-dec-17-2026-lotus-eye-paradeep-phosphates');
+    assert.match(r.referenceNote,/earlier holding entry/i);
+    assert.ok(entry>0);
+  }
+});
+test('published stock watchlist supports full and publication-date views',()=>{
+  const app=read('app.js');
+  assert.match(app,/id="stockWatchlistView"/);
+  assert.match(app,/id="stockWatchlistDate"/);
+  assert.match(app,/Full watchlist/);
+  assert.match(app,/By publication date/);
+  assert.match(app,/data-research-date=/);
+  assert.match(app,/healthymoney-stock-watchlist-view/);
+  assert.match(read('styles.css'),/\.stock-watchlist-controls/);
 });

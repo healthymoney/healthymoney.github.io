@@ -17,7 +17,7 @@ for(const width of [375,768,1440]){
 
 test('mission, footer links and natural bottom placement',async({page})=>{await page.setViewportSize({width:390,height:900});await page.goto('http://127.0.0.1:8000/');await expect(page.locator('#home h1')).toContainText('Real connections');await expect(page.locator('#home')).toContainText('Our vision');await page.locator('#siteFooter a[href="#contact"]').click();await expect(page.locator('#contact')).toBeVisible();await expect(page.locator('.editorial-content > section:visible')).toHaveCount(1);await expect(page.locator('#contact')).toContainText('tracker is public');await expect(page.locator('#contact a.cta')).toHaveAttribute('href','https://github.com/healthymoney/healthymoney.github.io/issues');await page.locator('#siteFooter a[href="#disclaimer"]').first().click();await expect(page.locator('#disclaimer')).toBeVisible();await expect(page.locator('#disclaimer')).toContainText('Investments can lose value');await expect(page.locator('#disclaimer')).toContainText('not a diagnosis');const box=await page.locator('#siteFooter').boundingBox();const docHeight=await page.evaluate(()=>document.documentElement.scrollHeight);expect(Math.abs(box.y+box.height+await page.evaluate(()=>scrollY)-docHeight)).toBeLessThan(3);await page.setViewportSize({width:1440,height:1200});await page.goto('http://127.0.0.1:8000/#contact');await expect(page.locator('#contact')).toBeVisible();expect(await page.evaluate(()=>document.querySelector('footer').getBoundingClientRect().bottom>=innerHeight-2)).toBeTruthy()});
 
-test('News tab keeps Read free of audio controls and places Radio player in Radio section',async({page})=>{await page.setViewportSize({width:390,height:850});await page.goto('http://127.0.0.1:8000/#news');await expect(page.locator('#news')).toBeVisible();await expect(page.locator('#newsReadSection .radio-panel')).toHaveCount(0);await expect(page.locator('#newsRadioSection .radio-panel')).toBeVisible();await expect(page.locator('#briefing article').first()).toContainText('In this article');await expect(page.locator('#briefing article').first()).toContainText('The Bottom Line');await expect(page.locator('#briefing article').first().locator('a')).toContainText('Read the original source');await page.locator('#newsReadSection summary').click();await expect(page.locator('#newsList .news-source').first()).toContainText('Why it may matter to your household');await expect(page.locator('#feed article').first()).toContainText('In this article');await expect(page.locator('#feed article').first()).toContainText('Practical points to remember');await expect(page.locator('#feed article').first().locator('a')).toHaveAttribute('href','https://www.iocl.com/admin/uploads/IOCL_Investor_Presentation_FY26-27Q2.pdf');});
+test('News tab keeps Read free of audio controls and places Radio player in Radio section',async({page})=>{await page.setViewportSize({width:390,height:850});await page.goto('http://127.0.0.1:8000/#news');await expect(page.locator('#news')).toBeVisible();await expect(page.locator('#newsReadSection .radio-panel')).toHaveCount(0);await expect(page.locator('#newsRadioSection .radio-panel')).toBeVisible();await expect(page.locator('#briefing article').first()).toContainText('In this article');await expect(page.locator('#briefing article').first()).toContainText('The Bottom Line');await expect(page.locator('#briefing article').first().locator('a')).toContainText('Read the original source');await page.locator('#newsReadSection summary').click();await expect(page.locator('#newsList .news-source').first()).toContainText('Why it may matter to your household');await expect(page.locator('#feed article').first()).toContainText('In this article');await expect(page.locator('#feed article').first()).toContainText('Practical points to remember');await expect(page.locator('#feed article a[href="https://www.iocl.com/admin/uploads/IOCL_Investor_Presentation_FY26-27Q2.pdf"]')).toHaveCount(1);});
 test('Dil Se area selection hides circles until a PIN area is selected; Blogs is last',async({page})=>{await page.setViewportSize({width:390,height:850});await page.goto('http://127.0.0.1:8000/#dil-se');await expect(page.locator('#events')).toBeEmpty();await page.locator('#pin').fill('560004');await expect(page.locator('#areaSelect')).toBeVisible();await expect(page.locator('#areaSelect')).toContainText('Basavanagudi');await page.locator('#areaSelect').selectOption('Basavanagudi');await expect(page.locator('#events')).toBeEmpty();await page.locator('#continueAreas').click();await expect(page.locator('#events')).toContainText('Proposed park walk');await expect(page.locator('#siteHeader')).toHaveCSS('position','sticky');await page.locator('#menuToggle').click();await page.locator('#sectionLinks [data-menu-page="blogs"]').click();await page.locator('#sectionLinks [data-page-id="blogs"][data-subnav-target="blogs-published"]').click();await expect(page.locator('#blogs')).toBeVisible();await page.goto('http://127.0.0.1:8000/#money');await expect(page.locator('#moneyResourcesList .blog-resource').first()).toContainText('RBI — Financial Education — 13 December 2026');await expect(page.locator('#sectionLinks [data-menu-page]').last()).toHaveAttribute('data-menu-page','blogs');});
 
 test('Come share what you know stays inline and opens a prefilled Gmail draft without displaying the recipient',async({page})=>{await page.goto('http://127.0.0.1:8000/#home');await page.locator('a[href="#share-idea"]').first().click();await expect(page.locator('#share-idea')).toBeVisible();await expect(page.locator('#share-idea')).toContainText('Come share what you know');await page.locator('#ideaText').fill('A useful household budgeting idea');const popupPromise=page.waitForEvent('popup');await page.locator('#sendIdea').click();const popup=await popupPromise;await expect(popup).toHaveURL(/mail\.google\.com\/mail/);const popupUrl=new URL(popup.url());const destination=popupUrl.searchParams.get('continue')||popup.url();expect(destination).toContain('mail.google.com/mail');expect(destination).toContain('A+useful+household+budgeting+idea');await expect(page.locator('#share-idea')).not.toContainText('vivekscode@gmail.com');});
@@ -32,7 +32,7 @@ test('Quick Find and public Blogs page expose published content without editor c
   await page.locator('#quickFindInput').fill('BMI');
   await expect(page.locator('#quickFindResults .quick-find-item').first()).toBeVisible();
   await page.goto('http://127.0.0.1:8000/#blogs');
-  await expect(page.locator('#blogList article')).toHaveCount(4);
+  await expect(page.locator('#blogList article')).toHaveCount(5);
   await expect(page.locator('#blogList')).toContainText('Beyond Trading Volume');
   await expect(page.locator('#blogList')).toContainText('Five Stocks Under the Lens');
   await expect(page.locator('#blogWriter')).toHaveCount(0);
@@ -176,17 +176,17 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await page.goto('http://127.0.0.1:8000/#money');
  await expect(page.locator('#money-watchlist')).toBeVisible();
  const cards=page.locator('#stockPerformanceList .stock-performance-card');
- await expect(cards).toHaveCount(14);
+ await expect(cards).toHaveCount(16);
  await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
  const iolCard=page.locator('#stockPerformanceList [data-stock-symbol="IOLCP"]');
  await expect(iolCard).toContainText('Published reference value');
  await expect(iolCard).toContainText('₹171.11');
  await expect(iolCard).toContainText('Reference source ↗');
- await expect(page.locator('#stockPerformanceList').getByText('Reference source ↗')).toHaveCount(14);
+ await expect(page.locator('#stockPerformanceList').getByText('Reference source ↗')).toHaveCount(16);
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
  await expect(page.locator('#stockPriceStatus')).toContainText('Enter one current price per stock and submit');
- await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(14);
+ await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(16);
  await expect(iolCard.locator('.stock-quote-link')).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
  await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
  await expect(page.locator('#money-stock-performance')).toBeVisible();
@@ -267,4 +267,38 @@ test('reader-entered NSE prices calculate and persist the return against publish
   await page.keyboard.press('Escape');
   await expect(blogsBtn).toHaveAttribute('aria-expanded','false');
  }
+});
+
+
+test('published stock watchlist switches between full list and a selected publication date',async({page})=>{
+ await page.setViewportSize({width:390,height:850});
+ await page.goto('http://127.0.0.1:8000/#money');
+ const cards=page.locator('#stockPerformanceList .stock-performance-card');
+ await expect(cards).toHaveCount(16);
+ await page.locator('#stockWatchlistView').selectOption('date');
+ await expect(page.locator('#stockWatchlistDateWrap')).toBeVisible();
+ await page.locator('#stockWatchlistDate').selectOption('2026-12-17');
+ await expect(cards).toHaveCount(2);
+ await expect(page.locator('#stockPerformanceList')).toContainText('Lotus Eye Hospital and Institute');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Paradeep Phosphates Limited');
+ await expect(page.locator('#stockWatchlistViewStatus')).toContainText('2 stocks published on');
+ await page.locator('#stockWatchlistView').selectOption('all');
+ await expect(page.locator('#stockWatchlistDateWrap')).toBeHidden();
+ await expect(cards).toHaveCount(16);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+
+test('17 December Lotus Eye and Paradeep research appears in the Blogs date edition',async({page})=>{
+ await page.setViewportSize({width:390,height:850});
+ await page.goto('http://127.0.0.1:8000/#blogs');
+ const blog=page.locator('#blogList');
+ await expect(blog).toContainText('Articles for');
+ await expect(blog).toContainText('17 December 2026');
+ await expect(blog).toContainText('Two Very Different Setups: Lotus Eye Hospital and Paradeep Phosphates');
+ await expect(blog).toContainText('₹94.59');
+ await expect(blog).toContainText('₹152.00');
+ await expect(blog).toContainText('Level 1 fundamental checkpoint');
+ await expect(blog).toContainText('Rabi 2026–27');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
