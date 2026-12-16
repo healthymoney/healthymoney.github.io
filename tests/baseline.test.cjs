@@ -209,6 +209,6 @@ test('market quote widgets use display-only NSE and BSE symbols',()=>{
   assert.equal(call('tradingViewSymbol','INFY.NS','BSE'),'NSE:INFY');
   assert.equal(call('tradingViewSymbol','BAD SYMBOL','NSE'),'');
   assert.match(call('tradingViewWidgetMarkup','NSE:RELIANCE'),/Quotes by TradingView/);
-  assert.match(read('app.js'),/embed-widget-mini-symbol-overview\\.js/);
-  assert.doesNotMatch(read('app.js'),/\\/api\\/quotes\\?symbols=/);
+  assert.ok(read('app.js').includes('embed-widget-mini-symbol-overview.js'));
+  assert.equal(read('app.js').includes('/api/quotes?symbols='),false);
 });
