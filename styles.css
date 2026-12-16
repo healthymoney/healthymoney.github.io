@@ -2171,3 +2171,12 @@ html, body { width:100%; max-width:100%; min-width:0; }
     line-height: 1.55;
   }
 }
+
+
+/* Override the higher-specificity global prose rule inside published blog cards. */
+main#app #blogList article.blog-resource .editorial-article-body p,
+main#app #blogList article.blog-resource .editorial-article-body li,
+main#app #blogList article.blog-resource > p {
+  width: 100%;
+  max-width: none;
+}
