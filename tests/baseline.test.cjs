@@ -201,3 +201,14 @@ test('desktop/tablet submenus avoid header clipping, stock quotes update at zero
   assert.ok(fs.existsSync(path.join(root,'docs','update-stock-prices-workflow.yml')));
 });
 
+
+
+test('market quote widgets use display-only NSE and BSE symbols',()=>{
+  assert.equal(call('tradingViewSymbol','RELIANCE','NSE'),'NSE:RELIANCE');
+  assert.equal(call('tradingViewSymbol','TCS.BO','NSE'),'BSE:TCS');
+  assert.equal(call('tradingViewSymbol','INFY.NS','BSE'),'NSE:INFY');
+  assert.equal(call('tradingViewSymbol','BAD SYMBOL','NSE'),'');
+  assert.match(call('tradingViewWidgetMarkup','NSE:RELIANCE'),/Quotes by TradingView/);
+  assert.match(read('app.js'),/embed-widget-mini-symbol-overview\\.js/);
+  assert.doesNotMatch(read('app.js'),/\\/api\\/quotes\\?symbols=/);
+});
