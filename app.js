@@ -361,7 +361,7 @@ function renderStockPerformance(){
     const ref=Number(r.referencePrice),hasRef=Number.isFinite(ref)&&ref>0;
     const latest=Number(r.latestPrice),hasLatestPrice=Number.isFinite(latest)&&latest>0&&Boolean(stockDate(r.priceDate));
     const hasRefDelta=hasRef&&hasLatestPrice&&Boolean(stockDate(r.referenceDate))&&stockDate(r.priceDate)>=stockDate(r.referenceDate);
-    const dayPct=Number.isFinite(Number(r.dayChangePct))?Number(r.dayChangePct):null;
+    const dayPctRaw=r.dayChangePct,dayPct=dayPctRaw!==null&&dayPctRaw!==undefined&&dayPctRaw!==''&&Number.isFinite(Number(dayPctRaw))?Number(dayPctRaw):null;
     const delta=hasRefDelta?latest-ref:null,pct=hasRefDelta?delta/ref*100:null;
     const days=hasRef&&stockDate(r.referenceDate)?Math.max(0,Math.floor(((hasRefDelta?stockDate(r.priceDate):today)-stockDate(r.referenceDate))/86400000)):null;
     if(hasRefDelta){if(delta>=0)positive++;else negative++;}else if(dayPct!==null){if(dayPct>=0)positive++;else negative++;}
