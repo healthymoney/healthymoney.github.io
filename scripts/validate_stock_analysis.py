@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "stock-performance.json"
 # Existing published entries predate the checkpoint workflow; new entries must comply.
-LEGACY_IDS = {"IOLCP", "SBCL", "SAILIFE", "AETHER", "GANDHAR", "IOC", "RPTECH", "SONACOMS", "BBOX", "HFCL", "JYOTICNC", "NRL", "RPEL", "SOLARA"}
+LEGACY_IDS = {"IOLCP", "SBCL", "SAILIFE", "AETHER", "GANDHAR", "IOC", "RPTECH", "SONACOMS", "BBOX", "HFCL", "JYOTICNC", "NRL", "RAGHAV", "SOLARA"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL_RE = re.compile(r"^https://", re.I)
 
