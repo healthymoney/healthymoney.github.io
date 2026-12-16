@@ -246,6 +246,12 @@ test('published stock register imports only exact published article reference pr
   }
   const app=read('app.js');
   assert.ok(app.includes('healthymoney-manual-stock-prices'));
-  assert.ok(app.includes('Open official NSE quote'));
-  assert.ok(app.includes('Save &amp; compare'));
+  assert.ok(app.includes('Check exchange quote'));
+  assert.ok(app.includes('Submit price'));
+  assert.ok(app.includes('Clear price'));
+  assert.ok(app.includes('Change from suggested value'));
+  assert.ok(app.includes('Suggested value (published article)'));
+  assert.ok(app.includes('stock-performance-compact-grid'));
+  assert.ok(app.includes('stock-performance-note'));
+  assert.ok(app.includes('setCustomValidity'));
 });
