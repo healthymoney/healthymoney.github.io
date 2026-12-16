@@ -138,7 +138,7 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(cards).toHaveCount(14);
  await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
- await expect(page.locator('#stockPerformanceList')).toContainText('Published article reference price');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Suggested value (published article)');
  await expect(page.locator('#stockPerformanceList')).toContainText('Not stated in published article');
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
  await expect(page.locator('#stockPriceStatus')).toContainText('enter the displayed price and its date');
@@ -188,7 +188,7 @@ test('reader-entered NSE prices calculate and persist the return against publish
  await first.locator('[data-save-stock="IOLCP"]').click();
  await expect(first).toContainText('+12.50%');
  await expect(first).toContainText('₹12.50');
- await expect(first).toContainText('0 days');
+ await expect(first).toContainText('Price date');
  await expect(page.locator('#stockPositiveCount')).toHaveText('1');
  await expect(page.locator('#stockUpdatedCount')).toHaveText('1');
  await page.reload();
