@@ -166,14 +166,16 @@ test('Money Analyzer splits Owned and Debt sections and calculates borrowing opt
 
 test('debt analyzer shares principal while each option owns its own tenure, rate and fee',()=>{const app=read('app.js');assert.match(app,/let debtAmount='200000';/);assert.doesNotMatch(app,/debtTenureInput|debtTenure=/);assert.match(app,/data-debt-tenure/);assert.match(app,/calculateLoanOption\(amt,Number\(o\.tenure\),Number\(o\.rate\),Number\(o\.fee\),o\.kind\)/);for(const [id,tenure] of [['local','24'],['overdraft','12'],['hometopup','60'],['apploan','12']]){const option=app.match(new RegExp("id:'"+id+"'[^}]*"));assert.ok(option);assert.match(option[0],new RegExp("tenure:'"+tenure+"'"));}assert.match(app,/data-debt-rate/);assert.match(app,/data-debt-fee/);});
 
-test('desktop/tablet submenus, display-only market quote widgets, and Safari repo sync work',()=>{
+test('desktop/tablet submenus, external market quote links, and Safari repo sync work',()=>{
   assert.ok(fs.existsSync(path.join(root,'server.js')));
   const app=read('app.js'),css=read('styles.css'),srv=read('server.js'),sync=read('sync.html');
   assert.ok(app.includes('class="menu-arrow"'));
   assert.ok(css.includes('.menu-page-toggle .menu-arrow'));
   assert.ok(app.includes('function syncSubmenuState'));
-  assert.ok(app.includes('function mountTradingViewWidgets'));
-  assert.ok(app.includes('embed-widget-mini-symbol-overview.js'));
+  assert.ok(app.includes('function exchangeQuoteUrl'));
+  assert.ok(app.includes('function yahooQuoteUrl'));
+  assert.equal(app.includes('tradingview.com'),false);
+  assert.equal(app.includes('market-quote-widget'),false);
   assert.equal(app.includes('/api/quotes?symbols='),false);
   assert.ok(app.includes('watch-live-row'));
   assert.match(css,/#siteHeader\s*\{[^}]*overflow:\s*visible;/);
@@ -205,12 +207,15 @@ test('desktop/tablet submenus, display-only market quote widgets, and Safari rep
 
 
 
-test('market quote widgets use display-only NSE and BSE symbols',()=>{
-  assert.equal(call('tradingViewSymbol','RELIANCE','NSE'),'NSE:RELIANCE');
-  assert.equal(call('tradingViewSymbol','TCS.BO','NSE'),'BSE:TCS');
-  assert.equal(call('tradingViewSymbol','INFY.NS','BSE'),'NSE:INFY');
-  assert.equal(call('tradingViewSymbol','BAD SYMBOL','NSE'),'');
-  assert.match(call('tradingViewWidgetMarkup','NSE:RELIANCE'),/Quotes by TradingView/);
-  assert.ok(read('app.js').includes('embed-widget-mini-symbol-overview.js'));
-  assert.equal(read('app.js').includes('/api/quotes?symbols='),false);
+test('market quote actions link out safely without embedding prices',()=>{
+  assert.match(call('exchangeQuoteUrl','RELIANCE','NSE'),/nseindia.com\/get-quotes\/equity\?symbol=RELIANCE/);
+  assert.equal(call('exchangeQuoteUrl','TCS.BO','NSE'),'https://www.bseindia.com/');
+  assert.match(call('yahooQuoteUrl','INFY.NS','BSE'),/INFY\.NS/);
+  assert.match(call('yahooQuoteUrl','TCS.BO','NSE'),/TCS\.BO/);
+  assert.equal(call('exchangeQuoteUrl','BAD SYMBOL','NSE'),'');
+  assert.equal(call('yahooQuoteUrl','BAD SYMBOL','NSE'),'');
+  const app=read('app.js');
+  assert.equal(app.includes('tradingview.com'),false);
+  assert.equal(app.includes('embed-widget-mini-symbol-overview.js'),false);
+  assert.equal(app.includes('/api/quotes?symbols='),false);
 });
