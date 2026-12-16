@@ -31,3 +31,8 @@ See `docs/news-editorial.md` for the mandatory news structure and exclusion rule
 
 ## Mission and community (v0.2.2)
 The homepage describes the aspirational Reel to Real mission. Information pages and disclaimers are localized. Feedback uses public GitHub Issues; do not submit sensitive information. No dedicated support email, private messaging or confidential counselling is offered. The footer stays at the bottom on short pages without covering content.
+
+
+## Public market quotes
+
+The watchlist uses an embedded TradingView mini symbol overview for direct, display-only quotes and charts. It does not extract prices into the site dataset or calculate performance from widget values. Exchange coverage and delays vary; see [market quote limitations and licensing](docs/market-quotes.md). Because HealthyMoney has optional paid offerings, confirm TradingView's commercial-use permission before relying on the widgets in a monetised production service.
