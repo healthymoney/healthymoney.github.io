@@ -139,9 +139,9 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Suggested value (published article)');
- await expect(page.locator('#stockPerformanceList')).toContainText('Not stated in published article');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Not stated');
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
- await expect(page.locator('#stockPriceStatus')).toContainText('enter the displayed price and its date');
+ await expect(page.locator('#stockPriceStatus')).toContainText('Enter one current price per stock and submit');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(14);
  await expect(page.locator('#stockPerformanceList .stock-quote-link').first()).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
  await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
