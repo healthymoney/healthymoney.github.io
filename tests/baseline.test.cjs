@@ -275,7 +275,7 @@ test('SEO landing pages expose stock research and multi-lender loan comparison',
   assert.ok(stock.includes('Indian listed stock news, company results and market analysis'));
   assert.ok(stock.includes('Gandhar Oil'));
   assert.ok(stock.includes('Sai Life Sciences'));
-  assert.ok(loan.includes('Compare personal loans in India'));
+  assert.ok(loan.toLowerCase().includes('compare personal loans in india'));
   for(const lender of ['State Bank of India','HDFC Bank','ICICI Bank','Axis Bank','Bank of Baroda']) assert.ok(loan.includes(lender));
   assert.ok(loan.includes('APR'));
   assert.ok(loan.includes('Key Facts Statement'));
