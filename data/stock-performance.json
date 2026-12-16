@@ -296,8 +296,50 @@
       "referenceType": "article-stated-reference",
       "referenceSourceUrl": "https://healthymoney.github.io/#blog-article-dec-16-2026-sai-shivalik-iol-research",
       "referenceSourceName": "HealthyMoney published research"
+    },
+    {
+      "id": "LOTUSEYE",
+      "name": "Lotus Eye Hospital and Institute",
+      "symbol": "LOTUSEYE",
+      "exchange": "NSE",
+      "researchDate": "2026-12-17",
+      "referenceDate": "2026-12-17",
+      "referencePrice": 94.59,
+      "latestPrice": null,
+      "priceDate": null,
+      "dayChangePct": null,
+      "previousClose": null,
+      "suggestedPrice": 94.59,
+      "suggestedPriceDate": "2026-12-17",
+      "priceBasis": "publisher-supplied-publication-reference",
+      "referenceType": "article-publication-reference",
+      "researchUrl": "https://healthymoney.github.io/#blog-article-dec-17-2026-lotus-eye-paradeep-phosphates",
+      "referenceNote": "17 December 2026 publication reference supplied for this article. Public quote sources show ₹94.59 as the 16 December NSE close; it is used as the dated article baseline, not as a new buy recommendation. The earlier holding entry of ₹109.26 on 17 April 2026 is separate historical context.",
+      "referenceSourceUrl": "https://www.nseindia.com/get-quotes/equity?symbol=LOTUSEYE",
+      "referenceSourceName": "NSE quote page; publication value supplied by HealthyMoney"
+    },
+    {
+      "id": "PARADEEP",
+      "name": "Paradeep Phosphates Limited",
+      "symbol": "PARADEEP",
+      "exchange": "NSE",
+      "researchDate": "2026-12-17",
+      "referenceDate": "2026-12-17",
+      "referencePrice": 152,
+      "latestPrice": null,
+      "priceDate": null,
+      "dayChangePct": null,
+      "previousClose": null,
+      "suggestedPrice": 152,
+      "suggestedPriceDate": "2026-12-17",
+      "priceBasis": "publisher-supplied-publication-reference",
+      "referenceType": "article-publication-reference",
+      "researchUrl": "https://healthymoney.github.io/#blog-article-dec-17-2026-lotus-eye-paradeep-phosphates",
+      "referenceNote": "17 December 2026 publication reference supplied for this article. Public quote sources show ₹152.00 as the 16 December NSE close; it is used as the dated article baseline, not as a new buy recommendation. The earlier holding entry of ₹135.36 on 16 April 2025 is separate historical context.",
+      "referenceSourceUrl": "https://www.nseindia.com/get-quotes/equity?symbol=PARADEEP",
+      "referenceSourceName": "NSE quote page; publication value supplied by HealthyMoney"
     }
   ],
   "priceDisplay": "manual-user-entry",
-  "notes": "Register includes every stock named in the 13, 15 and 16 December 2026 HealthyMoney research/video coverage. Where the article gave a dated exact close, that figure is retained. For the five 13 December screen names without an explicit entry price, the 11 December 2026 NSE close is supplied as a clearly labelled historical market-reference baseline, not as a recommendation or suggested entry. Current prices remain reader-entered and are never fabricated or fetched into this public file."
+  "notes": "Register includes every stock named in the 13, 15 and 16 December 2026 HealthyMoney research/video coverage. Where the article gave a dated exact close, that figure is retained. For the five 13 December screen names without an explicit entry price, the 11 December 2026 NSE close is supplied as a clearly labelled historical market-reference baseline, not as a recommendation or suggested entry. Current prices remain reader-entered and are never fabricated or fetched into this public file. The 17 December 2026 edition adds LOTUSEYE and PARADEEP with publisher-supplied publication reference values of ₹94.59 and ₹152.00 respectively; public quote pages show these as 16 December closes. The prior holding-entry values are separate context, not the new performance baseline."
 }
