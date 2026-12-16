@@ -268,3 +268,18 @@ test('stock watchlist includes Level 1 fundamental growth and quality publicatio
   assert.ok(guide.includes('A Level 1 pass alone is not a recommendation'));
   assert.ok(css.includes('.stock-checkpoint-grid'));
 });
+
+
+test('SEO landing pages expose stock research and multi-lender loan comparison',()=>{
+  const stock=read('stocks/index.html'),loan=read('loans/index.html'),home=read('index.html'),map=read('sitemap.xml');
+  assert.ok(stock.includes('Indian listed stock news, company results and market analysis'));
+  assert.ok(stock.includes('Gandhar Oil'));
+  assert.ok(stock.includes('Sai Life Sciences'));
+  assert.ok(loan.includes('Compare personal loans in India'));
+  for(const lender of ['State Bank of India','HDFC Bank','ICICI Bank','Axis Bank','Bank of Baroda']) assert.ok(loan.includes(lender));
+  assert.ok(loan.includes('APR'));
+  assert.ok(loan.includes('Key Facts Statement'));
+  assert.ok(home.includes('href="/stocks/"'));
+  assert.ok(home.includes('href="/loans/"'));
+  for(const path of ['/stocks/','/loans/','/stocks/dec-16-2026-sai-shivalik-iol-research/']) assert.ok(map.includes(path));
+});
