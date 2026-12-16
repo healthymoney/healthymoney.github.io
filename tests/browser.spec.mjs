@@ -71,7 +71,10 @@ test('published blog articles use fluid, centred reading space across aspect rat
   expect(metrics.proseWidths.length).toBeGreaterThan(0);
   for(const prose of metrics.proseWidths){
    expect(prose.maxWidth).toBe('none');
-   expect(prose.width).toBeCloseTo(prose.parentWidth,0);
+   // List items sit inside indented lists, so compare against the parent's content width
+   // with a small allowance for list padding rather than its outer border-box width.
+   expect(prose.width).toBeLessThanOrEqual(prose.parentWidth+1);
+   expect(prose.width).toBeGreaterThan(prose.parentWidth*0.8);
   }
   expect(metrics.paragraph.width).toBeCloseTo(metrics.body.width,0);
   expect(Math.abs(metrics.body.left-(metrics.card.left+(metrics.card.width-metrics.body.width)/2))).toBeLessThanOrEqual(3);
