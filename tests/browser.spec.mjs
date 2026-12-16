@@ -42,38 +42,35 @@ test('Quick Find and public Blogs page expose published content without editor c
   await expect(page.locator('#blogsDirectoryList')).toBeVisible();
 });
 
-test('published blog articles use compact responsive spacing on phone, tablet and desktop',async({page})=>{
- for(const [width,height] of [[375,812],[768,1024],[1024,768],[1440,900]]){
+test('published blog articles use fluid, centred reading space across aspect ratios and devices',async({page})=>{
+ for(const [width,height] of [[390,844],[768,1024],[1024,768],[1440,900],[1600,1000],[1920,1200]]){
   await page.setViewportSize({width,height});
   await page.goto('http://127.0.0.1:8000/#blogs');
-  const list=page.locator('#blogList');
-  const article=list.locator('article.blog-resource').first();
+  const article=page.locator('#blogList article.blog-resource').first();
   await expect(article).toBeVisible();
-  const layout=await page.evaluate(()=>{
-   const host=document.querySelector('#blogList');
-   const card=host.querySelector('article.blog-resource');
+  const metrics=await page.evaluate(()=>{
+   const card=document.querySelector('#blogList article.blog-resource');
    const body=card.querySelector('.editorial-article-body');
    const paragraph=body.querySelector('p');
-   const cardStyle=getComputedStyle(card),bodyStyle=getComputedStyle(body);
+   const rect=el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}};
    return {
-    viewport:innerWidth,
+    viewportWidth:innerWidth,
     documentWidth:document.documentElement.scrollWidth,
-    hostWidth:host.getBoundingClientRect().width,
-    cardWidth:card.getBoundingClientRect().width,
-    cardPadding:parseFloat(cardStyle.paddingLeft),
-    bodyWidth:body.getBoundingClientRect().width,
-    lineHeight:parseFloat(bodyStyle.lineHeight),
-    paragraphGap:paragraph?parseFloat(getComputedStyle(paragraph).marginBottom):0
+    card:rect(card),body:rect(body),paragraph:paragraph?rect(paragraph):null,
+    paragraphMaxWidth:paragraph?getComputedStyle(paragraph).maxWidth:null,
+    bodyMaxWidth:getComputedStyle(body).maxWidth,
+    bodyMarginLeft:getComputedStyle(body).marginLeft,
+    bodyMarginRight:getComputedStyle(body).marginRight
    };
   });
-  expect(layout.documentWidth).toBeLessThanOrEqual(width+1);
-  expect(layout.cardWidth).toBeLessThanOrEqual(layout.hostWidth+1);
-  expect(layout.bodyWidth).toBeGreaterThan(0);
-  expect(layout.cardPadding).toBeGreaterThanOrEqual(11);
-  expect(layout.cardPadding).toBeLessThanOrEqual(23);
-  expect(layout.paragraphGap).toBeLessThanOrEqual(8);
-  expect(layout.lineHeight).toBeGreaterThanOrEqual(22);
-  expect(layout.lineHeight).toBeLessThanOrEqual(26);
+  expect(metrics.documentWidth).toBeLessThanOrEqual(width+1);
+  expect(metrics.card.width).toBeGreaterThan(width*0.65);
+  expect(metrics.body.width).toBeGreaterThan(0);
+  expect(metrics.paragraphMaxWidth).toBe('none');
+  expect(metrics.paragraph.width).toBeCloseTo(metrics.body.width,0);
+  expect(Math.abs(metrics.body.left-(metrics.card.left+(metrics.card.width-metrics.body.width)/2))).toBeLessThanOrEqual(3);
+  if(width>=1200) expect(metrics.card.width).toBeGreaterThan(900);
+  if(width<800) expect(metrics.body.width).toBeGreaterThan(metrics.card.width*0.85);
  }
 });
 test('Money Analyzer shows Owned and Debt options, switches modes, and fits 375px cleanly',async({page})=>{
