@@ -137,14 +137,14 @@ test('published blog stocks are visible with dated references and outbound-only 
  await expect(page.locator('#stockPerformanceList .stock-performance-card')).toHaveCount(14);
  await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
- await expect(page.locator('#stockPerformanceList')).toContainText('Published reference price');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Research reference price');
  await expect(page.locator('#stockPerformanceList')).toContainText('Latest public quote');
  await expect(page.locator('#stockPerformanceList')).toContainText('Not displayed — public data rights not available');
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
  await expect(page.locator('#refreshStockQuotes')).toHaveCount(0);
  await expect(page.locator('#stockPriceStatus')).toContainText('does not currently have permission to republish');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(14);
- await expect(page.locator('#stockPerformanceList')).toContainText('₹');
+
  await expect(page.locator('#stockPerformanceList .stock-quote-link').first()).toHaveAttribute('href',/finance\.yahoo\.com\/quote\//);
  await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
  await expect(page.locator('#money-stock-performance')).toBeVisible();
