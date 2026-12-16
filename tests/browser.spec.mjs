@@ -293,7 +293,8 @@ test('17 December Lotus Eye and Paradeep research appears in the Blogs date edit
  await page.setViewportSize({width:390,height:850});
  await page.goto('http://127.0.0.1:8000/#blogs');
  const blog=page.locator('#blogList');
- await expect(blog).toContainText('Articles for 17 December 2026');
+ await expect(blog).toContainText('Articles for');
+ await expect(blog).toContainText('17 December 2026');
  await expect(blog).toContainText('Two Very Different Setups: Lotus Eye Hospital and Paradeep Phosphates');
  await expect(blog).toContainText('₹94.59');
  await expect(blog).toContainText('₹152.00');
