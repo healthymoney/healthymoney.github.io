@@ -23,7 +23,7 @@ test('three complete language dictionaries and localized content',()=>{
     for(const a of data.assets){assert.ok(a.name[lang]);assert.equal(a.factors[lang].length,3);}
     for(const e of data.events){assert.ok(e.title[lang]);assert.ok(e.details[lang]);}
   }
-  assert.equal(data.articles.length,3);
+  assert.equal(data.articles.length,4);
   assert.equal(data.articles[0].isSample,true);
   assert.ok([0,1,2].includes(data.articles[0].category));
 });
@@ -120,10 +120,11 @@ test('public blog is read-only and page sections use expandable main-menu submen
   assert.equal(call('hasActiveSample',data.articles,[]),true);
   const firstPost=call('buildArticleFromInput',{id:'my-first-idea',category:1,title:'Track monthly bills first',summary:'Record rent and utilities before optional spending.',details:'Full household checklist for monthly salary tracking and bill reserves.',pointsText:'List fixed bills\nKeep an emergency buffer\nReview monthly statements',takeaway:'Clarity prevents surprise shortfalls.',resourceTitle:'RBI Financial Education',resourceUrl:'https://www.rbi.org.in/FinancialEducation/'});
   const merged=call('mergeArticlesWithSampleReplacement',data.articles,[firstPost]);
-  assert.equal(merged.length,3);
+  assert.equal(merged.length,4);
   assert.ok(merged.some(a=>a.id==='my-first-idea'));
   assert.ok(merged.some(a=>a.id==='delivery-volume-open-interest-bollinger-dec-2026'));
   assert.ok(merged.some(a=>a.id==='five-stocks-fundamental-technical-news-dec-15-2026'));
+  assert.ok(merged.some(a=>a.id==='dec-16-2026-sai-shivalik-iol-research'));
   assert.equal(Boolean(merged.find(a=>a.id==='my-first-idea').isSample),false);
   assert.equal(call('hasActiveSample',data.articles,[firstPost]),false);
   const cleanDb=call('buildCleanDatabase',data,[firstPost],true);
@@ -181,10 +182,20 @@ test('desktop/tablet submenus avoid header clipping, stock quotes update at zero
   assert.ok(sync.includes('/Volumes/NVDocs/HealthyMoney'));
   assert.ok(sync.includes('sync-healthymoney.command'));
   const stocks=JSON.parse(read('data/stock-performance.json'));
-  assert.equal(stocks.records.length,11);
+  assert.equal(stocks.records.length,14);
   for(const rec of stocks.records){
-    assert.ok(typeof rec.latestPrice==='number'&&rec.latestPrice>0,'Missing latestPrice for '+rec.symbol);
-    assert.match(rec.priceDate,/^\d{4}-\d{2}-\d{2}$/);
+    if(typeof rec.latestPrice==='number'&&rec.latestPrice>0){
+      assert.match(rec.priceDate,/^\d{4}-\d{2}-\d{2}$/);
+    }else{
+      assert.equal(rec.latestPrice,null,'Unavailable live quote must remain null for '+rec.symbol);
+      assert.equal(rec.priceDate,null,'A missing live quote must not have a live price date for '+rec.symbol);
+      if(typeof rec.referencePrice==='number'&&rec.referencePrice>0){
+        assert.match(rec.referenceDate,/^\d{4}-\d{2}-\d{2}$/);
+      }else{
+        assert.equal(rec.referencePrice,null,'Unavailable reference price must remain null for '+rec.symbol);
+        assert.equal(rec.referenceDate,null,'Unavailable reference price must not have a reference date for '+rec.symbol);
+      }
+    }
   }
   assert.ok(fs.existsSync(path.join(root,'scripts','update_stock_prices.py')));
   assert.ok(fs.existsSync(path.join(root,'docs','update-stock-prices-workflow.yml')));

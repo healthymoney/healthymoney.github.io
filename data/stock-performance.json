@@ -4,6 +4,45 @@
   "priceBasis": "price-only",
   "records": [
     {
+      "id": "IOLCP",
+      "name": "IOL Chemicals & Pharmaceuticals",
+      "symbol": "IOLCP",
+      "exchange": "NSE",
+      "researchDate": "2026-12-16",
+      "referenceDate": "2026-12-16",
+      "referencePrice": 163.71,
+      "latestPrice": null,
+      "priceDate": null,
+      "researchUrl": "https://healthymoney.github.io/#blogs",
+      "referenceNote": "₹163.71 is the reported 16 Dec 2026 closing price. It is a dated research reference, not a recommended entry price."
+    },
+    {
+      "id": "SBCL",
+      "name": "Shivalik Bimetal Controls",
+      "symbol": "SBCL",
+      "exchange": "NSE",
+      "researchDate": "2026-12-16",
+      "referenceDate": "2026-12-15",
+      "referencePrice": 1170.6,
+      "latestPrice": null,
+      "priceDate": null,
+      "researchUrl": "https://healthymoney.github.io/#blogs",
+      "referenceNote": "₹1,170.60 is the 15 Dec 2026 closing price used as the last completed-session baseline; 16 Dec intraday values are not treated as a closing price."
+    },
+    {
+      "id": "SAILIFE",
+      "name": "Sai Life Sciences",
+      "symbol": "SAILIFE",
+      "exchange": "NSE",
+      "researchDate": "2026-12-16",
+      "referenceDate": "2026-12-16",
+      "referencePrice": 2085.8,
+      "latestPrice": null,
+      "priceDate": null,
+      "researchUrl": "https://healthymoney.github.io/#blogs",
+      "referenceNote": "₹2,085.80 is the reported 16 Dec 2026 closing price. It is a dated research reference, not a recommended entry price."
+    },
+    {
       "id": "AETHER",
       "name": "Aether Industries",
       "symbol": "AETHER",
@@ -11,13 +50,10 @@
       "researchDate": "2026-12-15",
       "referenceDate": "2026-12-14",
       "referencePrice": 1913.9,
-      "latestPrice": 1889.7,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹1,913.90 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price.",
-      "previousClose": 1961.2,
-      "dayChangePct": -3.65,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "₹1,913.90 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price."
     },
     {
       "id": "GANDHAR",
@@ -27,13 +63,10 @@
       "researchDate": "2026-12-15",
       "referenceDate": "2026-12-14",
       "referencePrice": 243.58,
-      "latestPrice": 242.94,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹243.58 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price.",
-      "previousClose": 239.04,
-      "dayChangePct": 1.63,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "₹243.58 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price."
     },
     {
       "id": "IOC",
@@ -43,13 +76,10 @@
       "researchDate": "2026-12-15",
       "referenceDate": "2026-12-14",
       "referencePrice": 145.98,
-      "latestPrice": 146.05,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹145.98 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price.",
-      "previousClose": 148.76,
-      "dayChangePct": -1.82,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "₹145.98 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price."
     },
     {
       "id": "RPTECH",
@@ -59,13 +89,10 @@
       "researchDate": "2026-12-15",
       "referenceDate": "2026-12-14",
       "referencePrice": 648,
-      "latestPrice": 647.65,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Approximately ₹648 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price.",
-      "previousClose": 686.15,
-      "dayChangePct": -5.61,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "Approximately ₹648 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price."
     },
     {
       "id": "SONACOMS",
@@ -75,13 +102,10 @@
       "researchDate": "2026-12-15",
       "referenceDate": "2026-12-14",
       "referencePrice": 980,
-      "latestPrice": 999.0,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "₹980 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price.",
-      "previousClose": 983.8,
-      "dayChangePct": 1.55,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "₹980 was the 14 Dec 2026 closing price cited in the 15 Dec research article. It is an observation baseline, not a recommended entry price."
     },
     {
       "id": "BBOX",
@@ -91,13 +115,10 @@
       "researchDate": "2026-12-13",
       "referenceDate": null,
       "referencePrice": null,
-      "latestPrice": 1021.35,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Mentioned in the 13 Dec research article. No dated reference price was recorded; the ticker BBOX is verified against the company's investor-relations information.",
-      "previousClose": 1117.45,
-      "dayChangePct": -8.6,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "Mentioned in the 13 Dec research article. No dated reference price was recorded; the ticker BBOX is verified against the company's investor-relations information."
     },
     {
       "id": "HFCL",
@@ -107,13 +128,10 @@
       "researchDate": "2026-12-13",
       "referenceDate": null,
       "referencePrice": null,
-      "latestPrice": 183.15,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending.",
-      "previousClose": 181.34,
-      "dayChangePct": 1.0,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending."
     },
     {
       "id": "JYOTICNC",
@@ -123,13 +141,10 @@
       "researchDate": "2026-12-13",
       "referenceDate": null,
       "referencePrice": null,
-      "latestPrice": 1163.6,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending.",
-      "previousClose": 1196.1,
-      "dayChangePct": -2.72,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending."
     },
     {
       "id": "NRL",
@@ -139,13 +154,10 @@
       "researchDate": "2026-12-13",
       "referenceDate": null,
       "referencePrice": null,
-      "latestPrice": 206.66,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "The 13 Dec article wrote NRL. NSE records identify NRL as Nupur Recyclers Limited; no dated suggestion/reference price was recorded in the article.",
-      "previousClose": 202.82,
-      "dayChangePct": 1.89,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "The 13 Dec article wrote NRL. NSE records identify NRL as Nupur Recyclers Limited; no dated suggestion/reference price was recorded in the article."
     },
     {
       "id": "RAGHAV",
@@ -155,13 +167,10 @@
       "researchDate": "2026-12-13",
       "referenceDate": null,
       "referencePrice": null,
-      "latestPrice": 2096.6,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending.",
-      "previousClose": 2102.6,
-      "dayChangePct": -0.29,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending."
     },
     {
       "id": "SOLARA",
@@ -171,13 +180,10 @@
       "researchDate": "2026-12-13",
       "referenceDate": null,
       "referencePrice": null,
-      "latestPrice": 693.05,
-      "priceDate": "2026-12-15",
+      "latestPrice": null,
+      "priceDate": null,
       "researchUrl": "https://healthymoney.github.io/#blogs",
-      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending.",
-      "previousClose": 626.95,
-      "dayChangePct": 10.54,
-      "priceSource": "Yahoo Finance public NSE feed (free delayed/EOD)"
+      "referenceNote": "Mentioned in the earlier weekly delivery-screen discussion. No verified suggestion price or exact screen date is established; baseline pending."
     }
   ]
 }
