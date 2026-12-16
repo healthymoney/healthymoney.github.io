@@ -164,3 +164,29 @@ test('Money Analyzer splits Owned and Debt sections and calculates borrowing opt
 });
 
 test('debt analyzer shares principal while each option owns its own tenure, rate and fee',()=>{const app=read('app.js');assert.match(app,/let debtAmount='200000';/);assert.doesNotMatch(app,/debtTenureInput|debtTenure=/);assert.match(app,/data-debt-tenure/);assert.match(app,/calculateLoanOption\(amt,Number\(o\.tenure\),Number\(o\.rate\),Number\(o\.fee\),o\.kind\)/);for(const [id,tenure] of [['local','24'],['overdraft','12'],['hometopup','60'],['apploan','12']]){const option=app.match(new RegExp("id:'"+id+"'[^}]*"));assert.ok(option);assert.match(option[0],new RegExp("tenure:'"+tenure+"'"));}assert.match(app,/data-debt-rate/);assert.match(app,/data-debt-fee/);});
+
+test('desktop/tablet submenus avoid header clipping, stock quotes update at zero cost, and Safari repo sync exists',()=>{
+  assert.ok(fs.existsSync(path.join(root,'server.js')));
+  const app=read('app.js'),css=read('styles.css'),srv=read('server.js'),sync=read('sync.html');
+  assert.ok(app.includes('class="menu-arrow"'));
+  assert.ok(css.includes('.menu-page-toggle .menu-arrow'));
+  assert.ok(app.includes('function syncSubmenuState'));
+  assert.ok(app.includes('function refreshLiveStockQuotes'));
+  assert.ok(app.includes('watch-live-row'));
+  assert.match(css,/#siteHeader\s*\{[^}]*overflow:\s*visible;/);
+  assert.ok(css.includes('#siteHeader:not(.is-compact) .menu-page-group:nth-last-child(-n+2) .menu-page-submenu'));
+  assert.ok(css.includes('.stock-status-bar'));
+  assert.ok(srv.includes('/api/quotes'));
+  assert.ok(srv.includes('/api/sync-bundle'));
+  assert.ok(sync.includes('/Volumes/NVDocs/HealthyMoney'));
+  assert.ok(sync.includes('sync-healthymoney.command'));
+  const stocks=JSON.parse(read('data/stock-performance.json'));
+  assert.equal(stocks.records.length,11);
+  for(const rec of stocks.records){
+    assert.ok(typeof rec.latestPrice==='number'&&rec.latestPrice>0,'Missing latestPrice for '+rec.symbol);
+    assert.match(rec.priceDate,/^\d{4}-\d{2}-\d{2}$/);
+  }
+  assert.ok(fs.existsSync(path.join(root,'scripts','update_stock_prices.py')));
+  assert.ok(fs.existsSync(path.join(root,'docs','update-stock-prices-workflow.yml')));
+});
+

@@ -83,3 +83,9 @@
 ## Unreleased — Remove reader formatting controls
 - Remove the non-functional font-size and line-spacing controls from the section rail.
 - Use browser-relative text sizing and retain readable default line spacing so browser zoom and accessibility preferences remain available.
+
+## Unreleased — Unclipped laptop/tablet submenus, zero-cost live NSE quotes & Safari local repo sync
+- Fixed laptop and tablet header submenu dropdowns clipping or collapsing immediately on click by switching `#siteHeader` to `overflow: visible`, moving `.menu-probe` offscreen, right-aligning the rightmost dropdown groups, and stabilizing compact/non-compact `ResizeObserver` measurements.
+- Added zero-cost live NSE market price updates: `/api/quotes` public Yahoo Finance proxy in `server.js` (with 3-minute cache), manual **Refresh live prices** button + personal watchlist live price rows in **Money Analyzer**, plus `scripts/update_stock_prices.py` and `docs/update-stock-prices-workflow.yml` to keep static `data/stock-performance.json` fresh on weekday closes.
+- Added `/sync.html` so Chromium browsers can write updated files directly to `/Volumes/NVDocs/HealthyMoney` and Apple Safari users can run a single downloaded `sync-healthymoney.command` script instead of copying individual files.
+

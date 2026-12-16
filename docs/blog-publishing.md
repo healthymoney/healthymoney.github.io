@@ -39,3 +39,10 @@ The public website is read-only for blog articles. Visitors can read published a
 - Keep all three language versions complete.
 - Do not add credentials, private drafts, or unpublished personal data to the public repository.
 - Keep public articles in `data/content.json`; the site itself does not provide a public article editor.
+
+## Syncing updates from AI Studio to `/Volumes/NVDocs/HealthyMoney`
+
+1. Open `/sync.html` in your AI Studio preview window.
+2. In **Chrome / Edge / Brave**, click **Select /Volumes/NVDocs/HealthyMoney & Write Directly** to write all modified files straight into your local repo folder.
+3. In **Apple Safari** (which restricts direct folder write from websites), click **Download 1-Click Safari Sync Script (.command)** and run `bash ~/Downloads/sync-healthymoney.command` to apply every updated file into `/Volumes/NVDocs/HealthyMoney` and run all checks in one step.
+

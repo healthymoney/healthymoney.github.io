@@ -130,7 +130,7 @@ test('tablet submenu stays selected until the user chooses another page menu',as
  await expect(submenu).toHaveAttribute('hidden');
 });
 
-test('published blog stocks are visible inside My Watchlist with pending quotes clearly labelled',async({page})=>{
+test('published blog stocks are visible inside My Watchlist with latest quotes clearly labelled',async({page})=>{
  await page.setViewportSize({width:834,height:1194});
  await page.goto('http://127.0.0.1:8000/#money');
  await expect(page.locator('#money-watchlist')).toBeVisible();
@@ -138,9 +138,12 @@ test('published blog stocks are visible inside My Watchlist with pending quotes 
  await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Published reference price');
- await expect(page.locator('#stockPriceStatus')).toContainText('Yahoo Finance, Moneycontrol and official NSE quote/search links');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Latest price on HealthyMoney');
+ await expect(page.locator('#stockUpdatedCount')).toHaveText('11');
+ await expect(page.locator('#refreshStockQuotes')).toBeVisible();
+ await expect(page.locator('#stockPriceStatus')).toContainText('Yahoo, Moneycontrol and NSE');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(11);
- await expect(page.locator('#stockPerformanceList')).toContainText('Not embedded — use NSE quote');
+ await expect(page.locator('#stockPerformanceList')).toContainText('₹');
  await expect(page.locator('#stockPerformanceList .stock-quote-link').first()).toHaveAttribute('href',/finance\.yahoo\.com\/quote\//);
  await expect(page.locator('#money-stock-performance')).toBeVisible();
 });
@@ -168,4 +171,35 @@ test('Money Analyzer submenu remains usable on iPad portrait and landscape width
  }
 });
 
-test('published stock cards provide Yahoo, Moneycontrol and official NSE cross-check links without embedding external prices',async({page})=>{await page.setViewportSize({width:390,height:850});await page.goto('http://127.0.0.1:8000/#home');await page.locator('#menuToggle').click();await page.locator('#sectionLinks [data-menu-page="money"]').click();await page.locator('#sectionLinks [data-subnav-target="money-stock-performance"]').click();const cards=page.locator('.stock-performance-card');await expect(cards).toHaveCount(11);const first=cards.first();await expect(first.getByText('Not embedded — use NSE quote')).toBeVisible();await expect(first.locator('a[href*="finance.yahoo.com/quote/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="moneycontrol.com/search/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="nseindia.com/get-quotes/equity"]')).toHaveAttribute('target','_blank');await expect(page.locator('#stockPriceStatus')).toContainText('does not scrape or republish');});
+test('published stock cards show updated prices plus Yahoo, Moneycontrol and official NSE cross-check links',async({page})=>{await page.setViewportSize({width:390,height:850});await page.goto('http://127.0.0.1:8000/#home');await page.locator('#menuToggle').click();await page.locator('#sectionLinks [data-menu-page="money"]').click();await page.locator('#sectionLinks [data-subnav-target="money-stock-performance"]').click();const cards=page.locator('.stock-performance-card');await expect(cards).toHaveCount(11);const first=cards.first();await expect(first).toContainText('₹');await expect(first.locator('a[href*="finance.yahoo.com/quote/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="moneycontrol.com/search/"]')).toHaveAttribute('target','_blank');await expect(first.locator('a[href*="nseindia.com/get-quotes/equity"]')).toHaveAttribute('target','_blank');await expect(page.locator('#stockPriceStatus')).toContainText('Latest NSE market prices');});
+
+test('laptop and tablet header dropdown submenus remain visible below header until outside click or Escape',async({page})=>{
+ for(const [width,height] of [[1024,768],[1280,800],[1440,900]]){
+  await page.setViewportSize({width,height});
+  await page.goto('http://127.0.0.1:8000/#home');
+  await page.evaluate(()=>document.fonts.ready);
+  const headerBox=await page.locator('#siteHeader').boundingBox();
+  const moneyBtn=page.locator('#sectionLinks [data-menu-page="money"]');
+  await moneyBtn.click();
+  const submenu=page.locator('#menu-submenu-money');
+  await expect(moneyBtn).toHaveAttribute('aria-expanded','true');
+  await expect(submenu).toBeVisible();
+  const subBox=await submenu.boundingBox();
+  expect(subBox).not.toBeNull();
+  expect(subBox.height).toBeGreaterThan(80);
+  expect(subBox.y).toBeGreaterThanOrEqual(headerBox.y+headerBox.height-2);
+  expect(subBox.x).toBeGreaterThanOrEqual(0);
+  expect(subBox.x+subBox.width).toBeLessThanOrEqual(width+1);
+  await page.locator('#home h1').click();
+  await expect(moneyBtn).toHaveAttribute('aria-expanded','false');
+  await expect(submenu).toBeHidden();
+  const blogsBtn=page.locator('#sectionLinks [data-menu-page="blogs"]');
+  await blogsBtn.click();
+  const blogsSub=page.locator('#menu-submenu-blogs');
+  await expect(blogsSub).toBeVisible();
+  const blogsBox=await blogsSub.boundingBox();
+  expect(blogsBox.x+blogsBox.width).toBeLessThanOrEqual(width+1);
+  await page.keyboard.press('Escape');
+  await expect(blogsBtn).toHaveAttribute('aria-expanded','false');
+ }
+});
