@@ -317,7 +317,7 @@ function renderBlogs(){
   }
 }
 const watchlist=[];try{watchlist.push(...JSON.parse(localStorage.getItem('healthymoney-watchlist')||'[]'))}catch{}
-let stockPerformanceRecords=[],liveQuotesBySymbol={},liveFeedInfo='';
+let stockPerformanceRecords=[];
 const stockMoney=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(value);
 function stockDate(value){if(!value)return null;const d=new Date(String(value)+'T00:00:00');return Number.isNaN(d.getTime())?null:d;}
 function stockDateLabel(value){const d=stockDate(value);return d?new Intl.DateTimeFormat(lang==='hi'?'hi-IN':lang==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}).format(d):'Not recorded';}
