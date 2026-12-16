@@ -120,11 +120,12 @@ test('public blog is read-only and page sections use expandable main-menu submen
   assert.equal(call('hasActiveSample',data.articles,[]),true);
   const firstPost=call('buildArticleFromInput',{id:'my-first-idea',category:1,title:'Track monthly bills first',summary:'Record rent and utilities before optional spending.',details:'Full household checklist for monthly salary tracking and bill reserves.',pointsText:'List fixed bills\nKeep an emergency buffer\nReview monthly statements',takeaway:'Clarity prevents surprise shortfalls.',resourceTitle:'RBI Financial Education',resourceUrl:'https://www.rbi.org.in/FinancialEducation/'});
   const merged=call('mergeArticlesWithSampleReplacement',data.articles,[firstPost]);
-  assert.equal(merged.length,4);
+  assert.equal(merged.length,5);
   assert.ok(merged.some(a=>a.id==='my-first-idea'));
   assert.ok(merged.some(a=>a.id==='delivery-volume-open-interest-bollinger-dec-2026'));
   assert.ok(merged.some(a=>a.id==='five-stocks-fundamental-technical-news-dec-15-2026'));
   assert.ok(merged.some(a=>a.id==='dec-16-2026-sai-shivalik-iol-research'));
+  assert.ok(merged.some(a=>a.id==='dec-17-2026-lotus-eye-paradeep-phosphates'));
   assert.equal(Boolean(merged.find(a=>a.id==='my-first-idea').isSample),false);
   assert.equal(call('hasActiveSample',data.articles,[firstPost]),false);
   const cleanDb=call('buildCleanDatabase',data,[firstPost],true);
@@ -187,7 +188,7 @@ test('desktop/tablet submenus, external market quote links, and Safari repo sync
   assert.ok(sync.includes('/Volumes/NVDocs/HealthyMoney'));
   assert.ok(sync.includes('sync-healthymoney.command'));
   const stocks=JSON.parse(read('data/stock-performance.json'));
-  assert.equal(stocks.records.length,14);
+  assert.equal(stocks.records.length,16);
   for(const rec of stocks.records){
     if(typeof rec.latestPrice==='number'&&rec.latestPrice>0){
       assert.match(rec.priceDate,/^\d{4}-\d{2}-\d{2}$/);
@@ -236,8 +237,8 @@ test('manual stock price comparison calculates return from the published article
 
 test('published stock register imports only exact published article reference prices and keeps latest prices out of public data',()=>{
   const stocks=JSON.parse(read('data/stock-performance.json'));
-  assert.equal(stocks.records.length,14);
-  const expected={GANDHAR:243.58,RPTECH:648,AETHER:1913.90,SONACOMS:980,IOC:145.98,BBOX:1076,SAILIFE:2076.30,SBCL:1170.60,IOLCP:171.11};
+  assert.equal(stocks.records.length,16);
+  const expected={GANDHAR:243.58,RPTECH:648,AETHER:1913.90,SONACOMS:980,IOC:145.98,BBOX:1076,SAILIFE:2076.30,SBCL:1170.60,IOLCP:171.11,LOTUSEYE:94.59,PARADEEP:152};
   for(const record of stocks.records){
     if(Object.hasOwn(expected,record.id)) assert.equal(record.suggestedPrice,expected[record.id]);
     else assert.ok(record.suggestedPrice>0,'Missing dated baseline for '+record.symbol);
