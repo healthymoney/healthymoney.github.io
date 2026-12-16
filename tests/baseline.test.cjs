@@ -246,6 +246,40 @@ test('published stock register imports only exact published article reference pr
   }
   const app=read('app.js');
   assert.ok(app.includes('healthymoney-manual-stock-prices'));
-  assert.ok(app.includes('Open official NSE quote'));
-  assert.ok(app.includes('Save &amp; compare'));
+  assert.ok(app.includes('Check exchange quote'));
+  assert.ok(app.includes('Submit price'));
+  assert.ok(app.includes('Clear price'));
+  assert.ok(app.includes('Change from suggested value'));
+  assert.ok(app.includes('Suggested value (published article)'));
+  assert.ok(app.includes('stock-performance-compact-grid'));
+  assert.ok(app.includes('stock-performance-note'));
+  assert.ok(app.includes('setCustomValidity'));
+});
+
+
+test('stock watchlist includes Level 1 fundamental growth and quality publication checkpoints',()=>{
+  const app=read('app.js'),guide=read('docs/stock-analysis-checkpoints.md'),css=read('styles.css');
+  for(const field of ['salesGrowth','salesGrowth3Y','profitGrowth','profitGrowth3Y','marketCapCr','pe','roe5Y','source','sourceDate']) assert.ok(app.includes(field),'missing checkpoint field '+field);
+  for(const rule of ['Sales growth > 3Y sales growth','Profit growth > 3Y profit growth','Market cap > ₹1,000 Cr','P/E < 50','ROE 5Y growth > 15%']) assert.ok(app.includes(rule));
+  assert.ok(app.includes('READY FOR REVIEW'));
+  assert.ok(app.includes('DO NOT PUBLISH'));
+  assert.ok(app.includes('PENDING'));
+  assert.ok(guide.includes('Before publication'));
+  assert.ok(guide.includes('A Level 1 pass alone is not a recommendation'));
+  assert.ok(css.includes('.stock-checkpoint-grid'));
+});
+
+
+test('SEO landing pages expose stock research and multi-lender loan comparison',()=>{
+  const stock=read('stocks/index.html'),loan=read('loans/index.html'),home=read('index.html'),map=read('sitemap.xml');
+  assert.ok(stock.includes('Indian listed stock news, company results and market analysis'));
+  assert.ok(stock.includes('Gandhar Oil'));
+  assert.ok(stock.includes('Sai Life Sciences'));
+  assert.ok(loan.toLowerCase().includes('compare personal loans in india'));
+  for(const lender of ['State Bank of India','HDFC Bank','ICICI Bank','Axis Bank','Bank of Baroda']) assert.ok(loan.includes(lender));
+  assert.ok(loan.includes('APR'));
+  assert.ok(loan.includes('Key Facts Statement'));
+  assert.ok(home.includes('href="/stocks/"'));
+  assert.ok(home.includes('href="/loans/"'));
+  for(const path of ['/stocks/','/loans/','/stocks/dec-16-2026-sai-shivalik-iol-research/']) assert.ok(map.includes(path));
 });

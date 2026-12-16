@@ -138,10 +138,10 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(cards).toHaveCount(14);
  await expect(page.locator('#stockPerformanceList')).toContainText('Black Box Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
- await expect(page.locator('#stockPerformanceList')).toContainText('Published article reference price');
- await expect(page.locator('#stockPerformanceList')).toContainText('Not stated in published article');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Suggested value (published article)');
+ await expect(page.locator('#stockPerformanceList')).toContainText('Not stated');
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
- await expect(page.locator('#stockPriceStatus')).toContainText('enter the displayed price and its date');
+ await expect(page.locator('#stockPriceStatus')).toContainText('Enter one current price per stock and submit');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(14);
  await expect(page.locator('#stockPerformanceList .stock-quote-link').first()).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
  await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
@@ -188,11 +188,11 @@ test('reader-entered NSE prices calculate and persist the return against publish
  await first.locator('[data-save-stock="IOLCP"]').click();
  await expect(first).toContainText('+12.50%');
  await expect(first).toContainText('₹12.50');
- await expect(first).toContainText('0 days');
+ await expect(first).toContainText('Price date');
  await expect(page.locator('#stockPositiveCount')).toHaveText('1');
  await expect(page.locator('#stockUpdatedCount')).toHaveText('1');
  await page.reload();
- await expect(page.locator('.stock-performance-card').first()).toContainText('₹112.50');
+ await expect(page.locator('.stock-performance-card').first().locator('[data-current-price="IOLCP"]')).toHaveValue('112.5');
 });test('laptop and tablet header dropdown submenus remain visible below header until outside click or Escape',async({page})=>{
  for(const [width,height] of [[1024,768],[1280,800],[1440,900]]){
   await page.setViewportSize({width,height});
