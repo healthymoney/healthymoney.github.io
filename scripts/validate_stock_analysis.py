@@ -13,6 +13,11 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL_RE = re.compile(r"^https://", re.I)
 
 def checkpoint_errors(record):
+    """Validate that checkpoint evidence is recorded, not that every stock passes.
+
+    PASS/FAIL/PENDING are research outcomes. A failed screen must remain visible
+    in the article and watchlist; it must not be hidden by suppressing the record.
+    """
     errors = []
     cp = record.get("analysisCheckpoint")
     if not isinstance(cp, dict):
@@ -20,20 +25,36 @@ def checkpoint_errors(record):
     required = ("salesGrowth", "salesGrowth3Y", "profitGrowth", "profitGrowth3Y", "marketCapCr", "pe", "roe5Y")
     values = {}
     for key in required:
+        if key not in cp:
+            errors.append(f"{key} must be present (use null when unavailable)")
+            continue
         value = cp.get(key)
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
-            errors.append(f"{key} must be a numeric value")
+        if value is None:
+            values[key] = None
+        elif isinstance(value, bool) or not isinstance(value, (int, float)):
+            errors.append(f"{key} must be numeric or null")
         else:
             values[key] = float(value)
     if len(values) == len(required):
-        checks = {
-            "salesGrowth": values["salesGrowth"] > values["salesGrowth3Y"],
-            "profitGrowth": values["profitGrowth"] > values["profitGrowth3Y"],
-            "marketCapCr": values["marketCapCr"] > 1000,
-            "pe": values["pe"] < 50,
-            "roe5Y": values["roe5Y"] > 15,
+        comparisons = {
+            "salesGrowth": ("salesGrowth", "salesGrowth3Y", lambda a, b: a > b),
+            "profitGrowth": ("profitGrowth", "profitGrowth3Y", lambda a, b: a > b),
+            "marketCapCr": ("marketCapCr", None, lambda a, _: a > 1000),
+            "pe": ("pe", None, lambda a, _: a < 50),
+            "roe5Y": ("roe5Y", None, lambda a, _: a > 15),
         }
-        errors.extend(f"{key} does not meet Level 1 threshold" for key, passed in checks.items() if not passed)
+        calculated = {}
+        for name, (left, right, compare) in comparisons.items():
+            a = values[left]
+            b = values[right] if right else None
+            calculated[name] = "PENDING" if a is None or (right and b is None) else ("PASS" if compare(a, b) else "FAIL")
+        supplied = cp.get("status", {})
+        if supplied and not isinstance(supplied, dict):
+            errors.append("status must be an object when supplied")
+        elif isinstance(supplied, dict):
+            for name, status in supplied.items():
+                if name in calculated and status != calculated[name]:
+                    errors.append(f"status.{name} does not match checkpoint values")
     if not URL_RE.match(str(cp.get("sourceUrl", ""))):
         errors.append("sourceUrl must be an HTTPS URL")
     if not DATE_RE.match(str(cp.get("sourceDate", ""))):
@@ -57,7 +78,7 @@ def main():
         print("Stock analysis checkpoint failed:")
         print("\n".join(f"- {error}" for error in errors))
         return 1
-    print("Stock analysis checkpoint passed for all newly added stock records.")
+    print("Stock checkpoint evidence validated; PASS/FAIL/PENDING outcomes are retained for review.")
     return 0
 
 if __name__ == "__main__":
