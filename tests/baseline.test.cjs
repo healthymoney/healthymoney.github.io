@@ -283,3 +283,16 @@ test('SEO landing pages expose stock research and multi-lender loan comparison',
   assert.ok(home.includes('href="/loans/"'));
   for(const path of ['/stocks/','/loans/','/stocks/dec-16-2026-sai-shivalik-iol-research/']) assert.ok(map.includes(path));
 });
+
+
+test('blog article typography stays compact and consistent for existing and future posts',()=>{
+  const css=read('styles.css'),app=read('app.js');
+  assert.ok(css.includes('#blogList .blog-resource {'));
+  assert.ok(css.includes('#blogList .editorial-article-body p'));
+  assert.ok(css.includes('white-space: normal;'));
+  assert.ok(css.includes('line-height: 1.58;'));
+  assert.ok(css.includes('@media (min-width: 1100px)'));
+  assert.ok(css.includes('@media (max-width: 700px)'));
+  assert.ok(app.includes("renderEditorialMarkdown(tr(a.details)||tr(a.body))"));
+  assert.ok(app.includes("paragraph.map(renderInlineMarkdown).join(' ')"));
+});
