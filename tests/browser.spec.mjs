@@ -177,7 +177,7 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(iolCard).toContainText('Published reference value');
  await expect(iolCard).toContainText('₹171.11');
  await expect(iolCard).toContainText('Reference source ↗');
- await expect(page.locator('#stockPerformanceList .stock-performance-actions a[href*="reference"]')).toHaveCount(0);
+ await expect(page.locator('#stockPerformanceList').getByText('Reference source ↗')).toHaveCount(14);
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
  await expect(page.locator('#stockPriceStatus')).toContainText('Enter one current price per stock and submit');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(14);
