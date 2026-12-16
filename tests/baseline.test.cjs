@@ -240,7 +240,7 @@ test('published stock register imports only exact published article reference pr
   const expected={GANDHAR:243.58,RPTECH:648,AETHER:1913.90,SONACOMS:980,IOC:145.98,BBOX:1076,SAILIFE:2076.30,SBCL:1170.60,IOLCP:171.11};
   for(const record of stocks.records){
     if(Object.hasOwn(expected,record.id)) assert.equal(record.suggestedPrice,expected[record.id]);
-    else assert.equal(record.suggestedPrice,null);
+    else assert.ok(record.suggestedPrice>0,'Missing dated baseline for '+record.symbol);
     assert.equal(record.latestPrice,null);
     assert.equal(record.priceDate,null);
   }
@@ -249,8 +249,8 @@ test('published stock register imports only exact published article reference pr
   assert.ok(app.includes('Check exchange quote'));
   assert.ok(app.includes('Submit price'));
   assert.ok(app.includes('Clear price'));
-  assert.ok(app.includes('Change from suggested value'));
-  assert.ok(app.includes('Suggested value (published article)'));
+  assert.ok(app.includes('Change from published reference'));
+  assert.ok(app.includes('Published reference value'));
   assert.ok(app.includes('stock-performance-compact-grid'));
   assert.ok(app.includes('stock-performance-note'));
   assert.ok(app.includes('setCustomValidity'));
@@ -295,4 +295,24 @@ test('blog article typography stays compact and consistent for existing and futu
   assert.ok(css.includes('@media (max-width: 700px)'));
   assert.ok(app.includes("renderEditorialMarkdown(tr(a.details)||tr(a.body))"));
   assert.ok(app.includes("paragraph.map(renderInlineMarkdown).join(' ')"));
+});
+
+
+test('all December stock mentions have dated source-linked reference baselines',()=>{
+  const data=JSON.parse(read('data/stock-performance.json'));
+  assert.equal(data.records.length,14);
+  const missing=data.records.filter(r=>!(Number(r.suggestedPrice)>0)||!r.suggestedPriceDate||!r.researchUrl||!r.referenceSourceUrl||!r.referenceNote);
+  assert.deepEqual(missing.map(r=>r.symbol),[]);
+  for(const symbol of ['HFCL','JYOTICNC','NRL','RPEL','SOLARA']){
+    const r=data.records.find(x=>x.symbol===symbol);
+    assert.equal(r.referenceDate,'2026-12-11');
+    assert.equal(r.referenceType,'historical-market-close');
+    assert.match(r.referenceSourceUrl,/^https:\/\//);
+    assert.match(r.referenceNote,/not as a recommended or suggested entry/i);
+  }
+  for(const r of data.records){
+    assert.equal(r.latestPrice,null);
+    assert.equal(r.priceDate,null);
+    assert.match(r.researchUrl,/^https:\/\//);
+  }
 });
