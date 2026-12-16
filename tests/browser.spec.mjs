@@ -287,3 +287,17 @@ test('published stock watchlist switches between full list and a selected public
  await expect(cards).toHaveCount(16);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+
+test('17 December Lotus Eye and Paradeep research appears in the Blogs date edition',async({page})=>{
+ await page.setViewportSize({width:390,height:850});
+ await page.goto('http://127.0.0.1:8000/#blogs');
+ const blog=page.locator('#blogList');
+ await expect(blog).toContainText('Articles for 17 December 2026');
+ await expect(blog).toContainText('Two Very Different Setups: Lotus Eye Hospital and Paradeep Phosphates');
+ await expect(blog).toContainText('₹94.59');
+ await expect(blog).toContainText('₹152.00');
+ await expect(blog).toContainText('Level 1 fundamental checkpoint');
+ await expect(blog).toContainText('Rabi 2026–27');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
