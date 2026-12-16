@@ -253,6 +253,8 @@ test('published stock register imports only exact published article reference pr
   assert.ok(app.includes('Published reference value'));
   assert.ok(app.includes('stock-performance-compact-grid'));
   assert.ok(app.includes('stock-performance-note'));
+  assert.ok(app.includes('Reference source ↗'));
+  assert.ok(app.includes('referenceSourceUrl'));
   assert.ok(app.includes('setCustomValidity'));
 });
 
