@@ -1896,3 +1896,20 @@ html, body { width:100%; max-width:100%; min-width:0; }
 .stock-save-price:hover,.stock-save-price:focus-visible{filter:brightness(1.15)}
 .stock-performance-metrics{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
 @media(max-width:640px){.stock-manual-entry{grid-template-columns:1fr}.stock-save-price{width:100%}}
+
+/* Compact published-stock tracker: one current-price input and one combined change metric */
+.stock-performance-compact{padding:16px;margin:12px 0}
+.stock-performance-compact .stock-performance-head{margin-bottom:10px}
+.stock-performance-compact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.stock-performance-compact-grid>div,.stock-performance-compact-grid>label{min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-subtle)}
+.stock-performance-compact-grid>div{display:grid;align-content:start;gap:4px}
+.stock-performance-compact-grid span{font-size:12px}
+.stock-performance-compact-grid strong{font-size:16px;overflow-wrap:anywhere}
+.stock-performance-compact-grid small{color:var(--muted)}
+.stock-current-field,.stock-date-field{display:grid;gap:6px;font-size:12px;font-weight:700}
+.stock-current-field input,.stock-date-field input{width:100%;min-width:0;min-height:40px;padding:8px 9px;border:1px solid var(--line-strong);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
+.stock-performance-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.stock-performance-actions .stock-quote-link{min-height:40px}
+.stock-clear-price{min-height:40px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:7px;background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer}
+.stock-performance-note{margin:9px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+@media(max-width:520px){.stock-performance-compact{padding:12px}.stock-performance-compact-grid{grid-template-columns:1fr 1fr;gap:7px}.stock-performance-compact-grid>div,.stock-performance-compact-grid>label{padding:8px}.stock-performance-compact-grid strong{font-size:14px}.stock-performance-actions>*{flex:1 1 100%;text-align:center}}
