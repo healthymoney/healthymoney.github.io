@@ -255,3 +255,16 @@ test('published stock register imports only exact published article reference pr
   assert.ok(app.includes('stock-performance-note'));
   assert.ok(app.includes('setCustomValidity'));
 });
+
+
+test('stock watchlist includes Level 1 fundamental growth and quality publication checkpoints',()=>{
+  const app=read('app.js'),guide=read('docs/stock-analysis-checkpoints.md'),css=read('styles.css');
+  for(const field of ['salesGrowth','salesGrowth3Y','profitGrowth','profitGrowth3Y','marketCapCr','pe','roe5Y','source','sourceDate']) assert.ok(app.includes(field),'missing checkpoint field '+field);
+  for(const rule of ['Sales growth > 3Y sales growth','Profit growth > 3Y profit growth','Market cap > ₹1,000 Cr','P/E < 50','ROE 5Y growth > 15%']) assert.ok(app.includes(rule));
+  assert.ok(app.includes('READY FOR REVIEW'));
+  assert.ok(app.includes('DO NOT PUBLISH'));
+  assert.ok(app.includes('PENDING'));
+  assert.ok(guide.includes('Before publication'));
+  assert.ok(guide.includes('A Level 1 pass alone is not a recommendation'));
+  assert.ok(css.includes('.stock-checkpoint-grid'));
+});
