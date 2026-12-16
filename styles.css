@@ -2225,3 +2225,8 @@ main#app #blogList article.blog-resource > p {
     min-height:44px;
   }
 }
+
+/* Author display rules must not override the native hidden state of watchlist controls. */
+.stock-watchlist-controls [hidden]{
+  display:none!important;
+}
