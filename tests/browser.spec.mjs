@@ -139,13 +139,15 @@ test('published blog stocks are visible with dated references and display-only m
  await expect(page.locator('#stockPerformanceList')).toContainText('Nupur Recyclers Limited');
  await expect(page.locator('#stockPerformanceList')).toContainText('Published reference price');
  await expect(page.locator('#stockPerformanceList')).toContainText('Latest market quote · display only');
- // No live quote values are committed to the static register; only dated research references are shown until a live feed responds.\n await expect(page.locator('#stockUpdatedCount')).toHaveText('14');
+ // No live quote values are committed to the static register; only dated research references are shown until a live feed responds.
+ await expect(page.locator('#stockUpdatedCount')).toHaveText('14');
  await expect(page.locator('#refreshStockQuotes')).toBeVisible();
  await expect(page.locator('#stockPriceStatus')).toContainText('embedded from TradingView for display only');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(14);
  await expect(page.locator('#stockPerformanceList')).toContainText('₹');
  await expect(page.locator('#stockPerformanceList .stock-quote-link').first()).toHaveAttribute('href',/finance\.yahoo\.com\/quote\//);
- await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(14);\n await expect(page.locator('#money-stock-performance')).toBeVisible();
+ await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(14);
+ await expect(page.locator('#money-stock-performance')).toBeVisible();
 });
 test('Money Analyzer submenu remains usable on iPad portrait and landscape widths',async({page})=>{
  for(const [width,height] of [[768,1024],[834,1194],[1024,1366],[1194,834],[1366,1024]]){
