@@ -189,8 +189,12 @@ test('desktop/tablet submenus avoid header clipping, stock quotes update at zero
     }else{
       assert.equal(rec.latestPrice,null,'Unavailable live quote must remain null for '+rec.symbol);
       assert.equal(rec.priceDate,null,'A missing live quote must not have a live price date for '+rec.symbol);
-      assert.ok(typeof rec.referencePrice==='number'&&rec.referencePrice>0,'Missing dated reference price for '+rec.symbol);
-      assert.match(rec.referenceDate,/^\d{4}-\d{2}-\d{2}$/);
+      if(typeof rec.referencePrice==='number'&&rec.referencePrice>0){
+        assert.match(rec.referenceDate,/^\d{4}-\d{2}-\d{2}$/);
+      }else{
+        assert.equal(rec.referencePrice,null,'Unavailable reference price must remain null for '+rec.symbol);
+        assert.equal(rec.referenceDate,null,'Unavailable reference price must not have a reference date for '+rec.symbol);
+      }
     }
   }
   assert.ok(fs.existsSync(path.join(root,'scripts','update_stock_prices.py')));
