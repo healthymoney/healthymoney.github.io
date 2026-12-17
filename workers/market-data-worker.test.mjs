@@ -1,7 +1,6 @@
-'use strict';
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { parseProviderPayload, fetchLicensedQuotes, handleRequest } = await import('./market-data-worker.mjs');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseProviderPayload, fetchLicensedQuotes, handleRequest } from './market-data-worker.mjs';
 
 test('provider payload keeps only requested symbols with valid positive prices and dates', () => {
   const result = parseProviderPayload({ asOf: '2026-12-17', quotes: [
