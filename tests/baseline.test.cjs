@@ -246,6 +246,7 @@ test('published stock register imports only exact published article reference pr
     assert.equal(record.priceDate,null);
   }
   const app=read('app.js');
+  const css=read('styles.css');
   assert.ok(app.includes('healthymoney-manual-stock-prices'));
   assert.ok(app.includes('View NSE price'));
   assert.ok(app.includes('stockNseDialog'));
