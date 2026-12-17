@@ -185,7 +185,8 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(iolCard).toContainText('Reference source ↗');
  await expect(page.locator('#stockPerformanceList').getByText('Reference source ↗')).toHaveCount(16);
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
- await expect(page.locator('#stockPriceStatus')).toContainText('Enter one current price per stock and submit');
+ await expect(page.locator('#stockPriceStatus')).toContainText('Automatic EOD prices are not configured yet');
+ await expect(page.locator('#stockPriceStatus')).toContainText('Enter a current price and date as a fallback');
  await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(16);
  await expect(iolCard.locator('.stock-quote-link')).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
  await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
