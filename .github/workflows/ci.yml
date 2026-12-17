@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  unit-and-data:
-    name: Unit, worker and data validation
+  validate:
+    name: validate
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
