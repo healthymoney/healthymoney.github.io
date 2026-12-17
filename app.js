@@ -318,6 +318,8 @@ function renderBlogs(){
 }
 const watchlist=[];try{watchlist.push(...JSON.parse(localStorage.getItem('healthymoney-watchlist')||'[]'))}catch{}
 let stockPerformanceRecords=[];
+let automaticStockQuotes={};
+let marketDataApiUrl='';
 let stockWatchlistView='all',stockWatchlistDate='';
 try{
   stockWatchlistView=localStorage.getItem('healthymoney-stock-watchlist-view')==='date'?'date':'all';
@@ -393,20 +395,24 @@ function renderStockPerformance(){
   const manualPrices=readManualStockPrices();
   let positive=0,negative=0,updated=0;
   records.forEach(r=>{
-    const symbol=String(r.symbol||'').toUpperCase(),saved=manualPrices[symbol]||{};
-    const hasCurrent=Number.isFinite(Number(saved.price))&&Number(saved.price)>0&&Boolean(stockDate(saved.date));
+    const symbol=String(r.symbol||'').toUpperCase(),saved=manualPrices[symbol]||{},automatic=automaticStockQuotes[symbol]||{};
+    const autoValid=Number.isFinite(Number(automatic.price))&&Number(automatic.price)>0&&Boolean(stockDate(automatic.date));
+    const currentPrice=autoValid?Number(automatic.price):Number(saved.price),currentDate=autoValid?automatic.date:saved.date;
+    const hasCurrent=Number.isFinite(currentPrice)&&currentPrice>0&&Boolean(stockDate(currentDate));
     if(hasCurrent)updated++;
     const baseDate=r.suggestedPriceDate||r.referenceDate||r.researchDate;
-    const comparison=hasCurrent&&Number(r.suggestedPrice)>0?calculateStockPerformance(r.suggestedPrice,saved.price,baseDate,saved.date):null;
+    const comparison=hasCurrent&&Number(r.suggestedPrice)>0?calculateStockPerformance(r.suggestedPrice,currentPrice,baseDate,currentDate):null;
     if(comparison){if(comparison.delta>0)positive++;else if(comparison.delta<0)negative++;}
   });
   host.innerHTML=visibleRecords.map(r=>{
     const symbol=String(r.symbol||'').toUpperCase();
     const suggested=Number(r.suggestedPrice),hasSuggested=Number.isFinite(suggested)&&suggested>0;
     const suggestedDate=r.suggestedPriceDate||r.referenceDate||r.researchDate;
-    const saved=manualPrices[symbol]||{};
-    const current=Number(saved.price),hasCurrent=Number.isFinite(current)&&current>0&&Boolean(stockDate(saved.date));
-    const comparison=hasSuggested&&hasCurrent?calculateStockPerformance(suggested,current,suggestedDate,saved.date):null;
+    const saved=manualPrices[symbol]||{},automatic=automaticStockQuotes[symbol]||{};
+    const autoValid=Number.isFinite(Number(automatic.price))&&Number(automatic.price)>0&&Boolean(stockDate(automatic.date));
+    const current=autoValid?Number(automatic.price):Number(saved.price),currentDate=autoValid?automatic.date:saved.date;
+    const hasCurrent=Number.isFinite(current)&&current>0&&Boolean(stockDate(currentDate));
+    const comparison=hasSuggested&&hasCurrent?calculateStockPerformance(suggested,current,suggestedDate,currentDate):null;
     const tone=comparison?comparison.direction:'pending';
     const badgeText=comparison?((comparison.pct>0?'+':'')+comparison.pct.toFixed(2)+'%'):'Awaiting price';
     const changeText=comparison?((comparison.delta>0?'+':'')+stockMoney(comparison.delta)+' ('+(comparison.pct>0?'+':'')+comparison.pct.toFixed(2)+'%)'):'Enter a current price to compare';
@@ -414,11 +420,27 @@ function renderStockPerformance(){
     const articleUrl=typeof r.researchUrl==='string'&&/^https:\/\//.test(r.researchUrl)?r.researchUrl:'';
     const referenceSourceUrl=typeof r.referenceSourceUrl==='string'&&/^https:\/\//.test(r.referenceSourceUrl)?r.referenceSourceUrl:'';
     const safeId=symbol.replace(/[^A-Z0-9_-]/g,'');
-    return '<article class="stock-performance-card stock-performance-compact" data-stock-symbol="'+esc(symbol)+'" data-research-date="'+esc(r.researchDate)+'"><div class="stock-performance-head"><div><h4>'+esc(r.name)+'</h4><small>'+esc(symbol)+' · '+esc(r.exchange||'NSE')+'</small></div><strong class="stock-performance-return '+tone+'">'+esc(badgeText)+'</strong></div><div class="stock-performance-compact-grid"><div class="stock-performance-reference"><span>Published reference value</span><strong>'+(hasSuggested?esc(stockMoney(suggested)):'Not stated')+'</strong><small>'+esc(stockDateLabel(suggestedDate))+'</small></div><div class="stock-performance-change"><span>Change from published reference</span><strong>'+esc(changeText)+'</strong></div><label class="stock-current-field" for="stock-current-'+safeId+'">Current price (₹)<input id="stock-current-'+safeId+'" data-current-price="'+esc(symbol)+'" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="Enter NSE price" value="'+(hasCurrent?esc(String(saved.price)):'')+'"></label><label class="stock-date-field" for="stock-date-'+safeId+'">Price date<input id="stock-date-'+safeId+'" data-current-date="'+esc(symbol)+'" type="date" value="'+(hasCurrent?esc(saved.date):stockLocalDate())+'"></label></div><div class="stock-performance-actions"><button type="button" class="stock-save-price" data-save-stock="'+esc(symbol)+'">Submit price</button>'+(hasCurrent?'<button type="button" class="stock-clear-price" data-clear-stock="'+esc(symbol)+'">Clear price</button>':'')+(quoteUrl?'<a class="stock-quote-link" href="'+quoteUrl+'" target="_blank" rel="noopener noreferrer">Check exchange quote ↗</a>':'')+(articleUrl?'<a href="'+esc(articleUrl)+'" target="_blank" rel="noopener noreferrer">Research ↗</a>':'')+(referenceSourceUrl?'<a href="'+esc(referenceSourceUrl)+'" target="_blank" rel="noopener noreferrer">Reference source ↗</a>':'')+'</div><p class="stock-performance-note">Change is calculated against the dated published reference value. '+esc(r.referenceNote||'')+' Enter the latest displayed exchange price and its date; it is stored only in this browser and is not independently verified by HealthyMoney.</p></article>';
+    return '<article class="stock-performance-card stock-performance-compact" data-stock-symbol="'+esc(symbol)+'" data-research-date="'+esc(r.researchDate)+'"><div class="stock-performance-head"><div><h4>'+esc(r.name)+'</h4><small>'+esc(symbol)+' · '+esc(r.exchange||'NSE')+'</small></div><strong class="stock-performance-return '+tone+'">'+esc(badgeText)+'</strong></div><div class="stock-performance-compact-grid"><div class="stock-performance-reference"><span>Published reference value</span><strong>'+(hasSuggested?esc(stockMoney(suggested)):'Not stated')+'</strong><small>'+esc(stockDateLabel(suggestedDate))+'</small></div><div class="stock-performance-change"><span>Change from published reference</span><strong>'+esc(changeText)+'</strong></div><label class="stock-current-field" for="stock-current-'+safeId+'">Current price (₹)<input id="stock-current-'+safeId+'" data-current-price="'+esc(symbol)+'" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="Enter NSE price" value="'+(hasCurrent?esc(String(current)):'')+'" '+(autoValid?'readonly aria-label="Automatically updated EOD price"':'')+'></label><label class="stock-date-field" for="stock-date-'+safeId+'">Price date<input id="stock-date-'+safeId+'" data-current-date="'+esc(symbol)+'" type="date" value="'+(hasCurrent?esc(currentDate):stockLocalDate())+'" '+(autoValid?'readonly':'')+'></label></div><div class="stock-performance-actions"><button type="button" class="stock-save-price" data-save-stock="'+esc(symbol)+'">Submit price</button>'+(hasCurrent?'<button type="button" class="stock-clear-price" data-clear-stock="'+esc(symbol)+'">Clear price</button>':'')+(quoteUrl?'<button type="button" class="stock-quote-link stock-nse-open" data-open-nse="'+esc(symbol)+'">View NSE price</button>':'')+(articleUrl?'<a href="'+esc(articleUrl)+'" target="_blank" rel="noopener noreferrer">Research ↗</a>':'')+(referenceSourceUrl?'<a href="'+esc(referenceSourceUrl)+'" target="_blank" rel="noopener noreferrer">Reference source ↗</a>':'')+'</div><p class="stock-performance-note">Change is calculated against the dated published reference value. '+esc(r.referenceNote||'')+' Enter the latest displayed exchange price and its date; it is stored only in this browser and is not independently verified by HealthyMoney.</p></article>';
   }).join('');
   if(!visibleRecords.length)host.innerHTML='<p class="notice">No published stocks are available for this date.</p>';
+  host.insertAdjacentHTML('beforeend','<dialog id="stockNseDialog" class="stock-nse-dialog" aria-labelledby="stockNseDialogTitle"><div class="stock-nse-dialog-head"><div><h3 id="stockNseDialogTitle">NSE stock quote</h3><p>Official exchange page. If NSE blocks the embedded view, use the new-tab option below.</p></div><form method="dialog"><button type="submit" class="stock-nse-close" aria-label="Close NSE quote">Close ✕</button></form></div><iframe id="stockNseFrame" title="NSE stock quote" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="stock-nse-dialog-actions"><a id="stockNseNewTab" class="stock-quote-link" href="https://www.nseindia.com/" target="_blank" rel="noopener noreferrer">Open on NSE in new tab ↗</a><form method="dialog"><button type="submit" class="stock-nse-close">Close</button></form></div></dialog>');
   if(!host._stockTrackerBound){
     host.addEventListener('click',event=>{
+      const openQuote=event.target.closest('[data-open-nse]');
+      if(openQuote){
+        const symbol=openQuote.getAttribute('data-open-nse');
+        const record=stockPerformanceRecords.find(r=>String(r.symbol||'').toUpperCase()===symbol);
+        const quoteUrl=record?exchangeQuoteUrl(symbol,record.exchange):'';
+        const dialog=host.querySelector('#stockNseDialog');
+        const frame=host.querySelector('#stockNseFrame');
+        const external=host.querySelector('#stockNseNewTab');
+        if(!quoteUrl||!dialog||!frame||!external)return;
+        host.querySelector('#stockNseDialogTitle').textContent=(record.name||symbol)+' · NSE quote';
+        frame.src=quoteUrl;external.href=quoteUrl;
+        if(typeof dialog.showModal==='function')dialog.showModal();
+        else window.open(quoteUrl,'_blank','noopener,noreferrer');
+        return;
+      }
       const button=event.target.closest('[data-save-stock],[data-clear-stock]');if(!button)return;
       const symbol=button.getAttribute('data-save-stock')||button.getAttribute('data-clear-stock');
       if(button.hasAttribute('data-clear-stock')){
@@ -446,9 +468,24 @@ function renderStockPerformance(){
   $('#stockUpdatedCount').textContent=updated;
   const viewStatus=$('#stockWatchlistViewStatus');
   if(viewStatus)viewStatus.textContent=stockWatchlistView==='date'?'Showing '+visibleRecords.length+' stocks published on '+stockDateLabel(stockWatchlistDate)+'. Choose Full watchlist to see every published stock.':'Showing all '+records.length+' stocks across all publication dates.';
-  $('#stockPriceStatus').textContent='Enter one current price per stock and submit. The comparison shows the absolute and percentage change from the dated published reference value. Current prices are reader-entered and saved in this browser only.';
+  const autoCount=Object.keys(automaticStockQuotes).length;
+  $('#stockPriceStatus').textContent=autoCount?'Latest licensed EOD prices are applied automatically where available; manual entry remains the fallback. Prices are compared with the original dated published reference.':'Automatic EOD prices are not configured yet. Enter a current price and date as a fallback; values are saved only in this browser.';
 }
-function loadStockPerformance(){fetch('data/stock-performance.json').then(response=>{if(!response.ok)throw Error('Could not load stock register');return response.json();}).then(data=>{stockPerformanceRecords=Array.isArray(data.records)?data.records:[];renderStockPerformance();}).catch(()=>{const host=$('#stockPerformanceList');if(host)host.innerHTML='<p class="notice">Stock research records could not be loaded. Please try again later.</p>';});}
+async function loadStockPerformance(){
+  try{
+    const response=await fetch('data/stock-performance.json');if(!response.ok)throw Error('Could not load stock register');
+    const data=await response.json();stockPerformanceRecords=Array.isArray(data.records)?data.records:[];
+    renderStockPerformance();
+    try{
+      const configResponse=await fetch('data/market-data-config.json');
+      if(configResponse.ok){const config=await configResponse.json();marketDataApiUrl=typeof config.apiBaseUrl==='string'?config.apiBaseUrl.trim():'';}
+      if(marketDataApiUrl){
+        const quoteResponse=await fetch(marketDataApiUrl.replace(/\/$/,'')+'/api/market-prices',{headers:{accept:'application/json'}});
+        if(quoteResponse.ok){const snapshot=await quoteResponse.json();if(snapshot.enabled===true&&Array.isArray(snapshot.quotes)){automaticStockQuotes={};snapshot.quotes.forEach(q=>{const symbol=String(q.symbol||'').toUpperCase(),price=Number(q.price),date=String(q.asOf||snapshot.asOf||'');if(symbol&&Number.isFinite(price)&&price>0&&stockDate(date))automaticStockQuotes[symbol]={price,date,previousClose:q.previousClose??null};});renderStockPerformance();}}
+      }
+    }catch(error){console.warn('Automatic EOD prices unavailable; retaining manual fallback.',error);}
+  }catch(error){const host=$('#stockPerformanceList');if(host)host.innerHTML='<p class="notice">Stock research records could not be loaded. Please try again later.</p>';}
+}
 function renderMoneyResources(){const items=[...(data.blogs||[])].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));$('#moneyResourcesList').innerHTML=items.map(b=>'<article class="blog-resource"><small>'+esc(t('resourceDate'))+': '+esc(b.date)+'</small><h4>'+esc(b.name)+' — '+esc(b.date)+'</h4><p>'+esc(tr(b.description))+'</p><p><strong>'+esc(t('whyFollow'))+':</strong> '+esc(tr(b.whyFollow))+'</p><a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t('visitResource'))+' →</a></article>').join('')}
 function addTicker(){const el=$('#tickerInput'),symbol=String(el.value||'').trim().toUpperCase().replace(/[^A-Z0-9.:-]/g,'').slice(0,24);if(!/^(?:(?:NSE|BSE):)?[A-Z0-9]+(?:\.(?:NS|BO))?$/.test(symbol))return;if(!watchlist.some(x=>x.symbol===symbol))watchlist.push({symbol,move:'',technical:'',fundamental:'',news:'',salesGrowth:'',salesGrowth3Y:'',profitGrowth:'',profitGrowth3Y:'',marketCapCr:'',pe:'',roe5Y:'',source:'',sourceDate:''});el.value='';localStorage.setItem('healthymoney-watchlist',JSON.stringify(watchlist));renderWatchlist();}
 function renderWatchlist(){

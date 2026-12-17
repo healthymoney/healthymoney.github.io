@@ -1,27 +1,70 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
+    name: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Pin actions to the exact revisions already resolved by GitHub Actions.
+      - name: Check out repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.23.5'
+
+      - name: Check application JavaScript syntax
+        run: node --check app.js
+
+      - name: Run application and regression tests
+        run: node --test tests/*.test.cjs
+
+      - name: Run market-data worker tests
+        run: node --test workers/*.test.mjs
+
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: Validate published stock research data
+        run: python3 scripts/validate_stock_analysis.py
+
+  browser-regression:
+    name: Browser regression tests
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22'
-      - run: node --check app.js
-      - run: node --test tests/*.test.cjs
-      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
-      - run: python3 scripts/validate_stock_analysis.py
-      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
-      - run: npx playwright install --with-deps chromium
-      - run: |
+          node-version: '22.23.5'
+
+      # Keep the browser runner version explicit so its Chromium revision is reproducible.
+      - name: Install pinned Playwright test runner
+        run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Start local site and run browser tests
+        run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/healthymoney-http.log 2>&1 &
           SERVER_PID=$!
           for attempt in $(seq 1 30); do
