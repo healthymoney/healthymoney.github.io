@@ -452,7 +452,7 @@ function renderStockPerformance(){
   $('#stockUpdatedCount').textContent=updated;
   const viewStatus=$('#stockWatchlistViewStatus');
   if(viewStatus)viewStatus.textContent=stockWatchlistView==='date'?'Showing '+visibleRecords.length+' stocks published on '+stockDateLabel(stockWatchlistDate)+'. Choose Full watchlist to see every published stock.':'Showing all '+records.length+' stocks across all publication dates.';
-  $('#stockPriceStatus').textContent='const autoCount=Object.keys(automaticStockQuotes).length;
+  const autoCount=Object.keys(automaticStockQuotes).length;
   $('#stockPriceStatus').textContent=autoCount?'Latest licensed EOD prices are applied automatically where available; manual entry remains the fallback. Prices are compared with the original dated published reference.':'Automatic EOD prices are not configured yet. Enter a current price and date as a fallback; values are saved only in this browser.';
 }
 async function loadStockPerformance(){
