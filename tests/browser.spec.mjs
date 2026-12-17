@@ -237,7 +237,15 @@ test('reader-entered NSE prices calculate and persist the return against publish
  await page.goto('http://127.0.0.1:8000/#money');
  const first=page.locator('.stock-performance-card[data-stock-symbol="IOLCP"]');
  await expect(first).toContainText('₹100.00');
- await expect(first.locator('a[href*="nseindia.com/get-quotes/equity"]')).toHaveAttribute('target','_blank');
+ const nseButton=first.getByRole('button',{name:'View NSE price'});
+ await expect(nseButton).toBeVisible();
+ await nseButton.click();
+ const nseDialog=page.locator('#stockNseDialog');
+ await expect(nseDialog).toBeVisible();
+ await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('href',/nseindia\\.com\\/get-quotes\\/equity\\?symbol=IOLCP/);
+ await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('target','_blank');
+ await nseDialog.getByRole('button',{name:'Close NSE quote'}).click();
+ await expect(nseDialog).not.toBeVisible();
  await first.locator('[data-current-price="IOLCP"]').fill('112.50');
  await first.locator('[data-current-date="IOLCP"]').fill('2026-12-16');
  await first.locator('[data-save-stock="IOLCP"]').click();
