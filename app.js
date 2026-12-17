@@ -335,6 +335,23 @@ function marketSymbolParts(input,defaultExchange='NSE'){
   if(!['NSE','BSE'].includes(venue)||! /^[A-Z0-9&_-]{1,20}$/.test(value))return null;
   return {symbol:value,exchange:venue};
 }
+const moneycontrolQuotePaths=Object.freeze({
+  BBOX:'/computers-software/blackbox/AGC',HFCL:'/telecommunications-equipment/hfcl/HFC',
+  JYOTICNC:'/misc-commercial-services/jyoticncautomation/JCA',NRL:'/trading/nupurrecyclers/NR02',
+  RPEL:'/refractories/raghavproductivityenhancers/RRM01',SOLARA:'/pharmaceuticals/solaraactivepharmasciences/SOLAR54154',
+  AETHER:'/speciality-chemicals/aetherindustries/AI84',GANDHAR:'/refineries/gandharoilrefineryindia/GOR',
+  IOC:'/refineries/indianoilcorporation/IOC',RPTECH:'/miscellaneous/rashiperipherals/RPL04',
+  SONACOMS:'/auto-ancillaries-castingsforgings/sonablwprecisionforgings/SBP04',
+  IOLCP:'/pharmaceuticals/iolchemicalspharmaceuticals/IOL01',SAILIFE:'/pharmaceuticalsdrugs/sailifesciences/SLS03',
+  SBCL:'/steel-mediumsmall/shivalikbimetalcontrols/SBC01',
+  LOTUSEYE:'/hospitalsmedical-services/lotuseyecarehospital/LEC01',PARADEEP:'/fertilizers/paradeepphosphates/PP33'
+});
+function moneycontrolQuoteUrl(input,defaultExchange='NSE'){
+  const parts=marketSymbolParts(input,defaultExchange);
+  if(!parts||parts.exchange!=='NSE')return '';
+  const path=moneycontrolQuotePaths[parts.symbol];
+  return path?'https://www.moneycontrol.com/india/stockpricequote'+path:'';
+}
 function exchangeQuoteUrl(input,defaultExchange='NSE'){
   const parts=marketSymbolParts(input,defaultExchange);if(!parts)return '';
   return parts.exchange==='NSE'?'https://www.nseindia.com/get-quotes/equity?symbol='+encodeURIComponent(parts.symbol):'https://www.bseindia.com/';
@@ -416,26 +433,26 @@ function renderStockPerformance(){
     const tone=comparison?comparison.direction:'pending';
     const badgeText=comparison?((comparison.pct>0?'+':'')+comparison.pct.toFixed(2)+'%'):'Awaiting price';
     const changeText=comparison?((comparison.delta>0?'+':'')+stockMoney(comparison.delta)+' ('+(comparison.pct>0?'+':'')+comparison.pct.toFixed(2)+'%)'):'Enter a current price to compare';
-    const quoteUrl=exchangeQuoteUrl(symbol,r.exchange);
+    const quoteUrl=moneycontrolQuoteUrl(symbol,r.exchange);
     const articleUrl=typeof r.researchUrl==='string'&&/^https:\/\//.test(r.researchUrl)?r.researchUrl:'';
     const referenceSourceUrl=typeof r.referenceSourceUrl==='string'&&/^https:\/\//.test(r.referenceSourceUrl)?r.referenceSourceUrl:'';
     const safeId=symbol.replace(/[^A-Z0-9_-]/g,'');
-    return '<article class="stock-performance-card stock-performance-compact" data-stock-symbol="'+esc(symbol)+'" data-research-date="'+esc(r.researchDate)+'"><div class="stock-performance-head"><div><h4>'+esc(r.name)+'</h4><small>'+esc(symbol)+' · '+esc(r.exchange||'NSE')+'</small></div><strong class="stock-performance-return '+tone+'">'+esc(badgeText)+'</strong></div><div class="stock-performance-compact-grid"><div class="stock-performance-reference"><span>Published reference value</span><strong>'+(hasSuggested?esc(stockMoney(suggested)):'Not stated')+'</strong><small>'+esc(stockDateLabel(suggestedDate))+'</small></div><div class="stock-performance-change"><span>Change from published reference</span><strong>'+esc(changeText)+'</strong></div><label class="stock-current-field" for="stock-current-'+safeId+'">Current price (₹)<input id="stock-current-'+safeId+'" data-current-price="'+esc(symbol)+'" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="Enter NSE price" value="'+(hasCurrent?esc(String(current)):'')+'" '+(autoValid?'readonly aria-label="Automatically updated EOD price"':'')+'></label><label class="stock-date-field" for="stock-date-'+safeId+'">Price date<input id="stock-date-'+safeId+'" data-current-date="'+esc(symbol)+'" type="date" value="'+(hasCurrent?esc(currentDate):stockLocalDate())+'" '+(autoValid?'readonly':'')+'></label></div><div class="stock-performance-actions"><button type="button" class="stock-save-price" data-save-stock="'+esc(symbol)+'">Submit price</button>'+(hasCurrent?'<button type="button" class="stock-clear-price" data-clear-stock="'+esc(symbol)+'">Clear price</button>':'')+(quoteUrl?'<button type="button" class="stock-quote-link stock-nse-open" data-open-nse="'+esc(symbol)+'">View NSE price</button>':'')+(articleUrl?'<a href="'+esc(articleUrl)+'" target="_blank" rel="noopener noreferrer">Research ↗</a>':'')+(referenceSourceUrl?'<a href="'+esc(referenceSourceUrl)+'" target="_blank" rel="noopener noreferrer">Reference source ↗</a>':'')+'</div><p class="stock-performance-note">Change is calculated against the dated published reference value. '+esc(r.referenceNote||'')+' Enter the latest displayed exchange price and its date; it is stored only in this browser and is not independently verified by HealthyMoney.</p></article>';
+    return '<article class="stock-performance-card stock-performance-compact" data-stock-symbol="'+esc(symbol)+'" data-research-date="'+esc(r.researchDate)+'"><div class="stock-performance-head"><div><h4>'+esc(r.name)+'</h4><small>'+esc(symbol)+' · '+esc(r.exchange||'NSE')+'</small></div><strong class="stock-performance-return '+tone+'">'+esc(badgeText)+'</strong></div><div class="stock-performance-compact-grid"><div class="stock-performance-reference"><span>Published reference value</span><strong>'+(hasSuggested?esc(stockMoney(suggested)):'Not stated')+'</strong><small>'+esc(stockDateLabel(suggestedDate))+'</small></div><div class="stock-performance-change"><span>Change from published reference</span><strong>'+esc(changeText)+'</strong></div><label class="stock-current-field" for="stock-current-'+safeId+'">Current price (₹)<input id="stock-current-'+safeId+'" data-current-price="'+esc(symbol)+'" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="Enter NSE price" value="'+(hasCurrent?esc(String(current)):'')+'" '+(autoValid?'readonly aria-label="Automatically updated EOD price"':'')+'></label><label class="stock-date-field" for="stock-date-'+safeId+'">Price date<input id="stock-date-'+safeId+'" data-current-date="'+esc(symbol)+'" type="date" value="'+(hasCurrent?esc(currentDate):stockLocalDate())+'" '+(autoValid?'readonly':'')+'></label></div><div class="stock-performance-actions"><button type="button" class="stock-save-price" data-save-stock="'+esc(symbol)+'">Submit price</button>'+(hasCurrent?'<button type="button" class="stock-clear-price" data-clear-stock="'+esc(symbol)+'">Clear price</button>':'')+(quoteUrl?'<button type="button" class="stock-quote-link stock-moneycontrol-open" data-open-moneycontrol="'+esc(symbol)+'">View Moneycontrol quote</button>':'')+(articleUrl?'<a href="'+esc(articleUrl)+'" target="_blank" rel="noopener noreferrer">Research ↗</a>':'')+(referenceSourceUrl?'<a href="'+esc(referenceSourceUrl)+'" target="_blank" rel="noopener noreferrer">Reference source ↗</a>':'')+'</div><p class="stock-performance-note">Change is calculated against the dated published reference value. '+esc(r.referenceNote||'')+' Enter the latest displayed exchange price and its date; it is stored only in this browser and is not independently verified by HealthyMoney.</p></article>';
   }).join('');
   if(!visibleRecords.length)host.innerHTML='<p class="notice">No published stocks are available for this date.</p>';
 
   if(!host._stockTrackerBound){
     host.addEventListener('click',event=>{
-      const openQuote=event.target.closest('[data-open-nse]');
+      const openQuote=event.target.closest('[data-open-moneycontrol]');
       if(openQuote){
-        const symbol=openQuote.getAttribute('data-open-nse');
+        const symbol=openQuote.getAttribute('data-open-moneycontrol');
         const record=stockPerformanceRecords.find(r=>String(r.symbol||'').toUpperCase()===symbol);
-        const quoteUrl=record?exchangeQuoteUrl(symbol,record.exchange):'';
+        const quoteUrl=record?moneycontrolQuoteUrl(symbol,record.exchange):'';
         if(!quoteUrl)return;
-        // Open the official NSE page directly from this user click. The popup
+        // Open the Moneycontrol stock quote directly from this user click. The popup
         // feature requests a separate resizable browser window on desktop.
         // Mobile browsers may present the same request as a tab.
-        const popup=window.open(quoteUrl,'healthymoney-nse-'+symbol,
+        const popup=window.open(quoteUrl,'healthymoney-moneycontrol-'+symbol,
           'popup=yes,width=1100,height=800,resizable=yes,scrollbars=yes');
         if(popup)popup.focus();
         return;
