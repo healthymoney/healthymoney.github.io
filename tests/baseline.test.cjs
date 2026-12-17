@@ -249,12 +249,11 @@ test('published stock register imports only exact published article reference pr
   const css=read('styles.css');
   assert.ok(app.includes('healthymoney-manual-stock-prices'));
   assert.ok(app.includes('View NSE price'));
-  assert.ok(app.includes('stockNseDialog'));
-  assert.ok(app.includes('stock-nse-embed-fallback'));
-  assert.ok(app.includes('NSE restricts its quote pages from being displayed inside other websites'));
-  assert.ok(app.includes('Open on NSE in new tab'));
-  assert.ok(app.includes('dialog.showModal'));
-  assert.ok(css.includes('.stock-nse-dialog::backdrop'));
+  assert.ok(app.includes("window.open(quoteUrl,'healthymoney-nse-'+symbol"));
+  assert.ok(app.includes('popup=yes,width=1100,height=800,resizable=yes,scrollbars=yes'));
+  assert.ok(app.includes('popup.focus()'));
+  assert.ok(!app.includes('stockNseDialog'));
+  assert.ok(!app.includes('stock-nse-embed-fallback'));
   assert.ok(app.includes('Submit price'));
   assert.ok(app.includes('Clear price'));
   assert.ok(app.includes('Change from published reference'));
