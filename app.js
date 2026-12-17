@@ -437,8 +437,10 @@ function renderStockPerformance(){
         if(!quoteUrl||!dialog||!frame||!external)return;
         host.querySelector('#stockNseDialogTitle').textContent=(record.name||symbol)+' · NSE quote';
         frame.src=quoteUrl;external.href=quoteUrl;
+        // Keep the exchange view inside HealthyMoney. Never fall back to opening
+        // the quote automatically in another tab; that is an explicit user choice.
         if(typeof dialog.showModal==='function')dialog.showModal();
-        else window.open(quoteUrl,'_blank','noopener,noreferrer');
+        else dialog.setAttribute('open','');
         return;
       }
       const button=event.target.closest('[data-save-stock],[data-clear-stock]');if(!button)return;
