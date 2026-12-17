@@ -250,7 +250,8 @@ test('published stock register imports only exact published article reference pr
   assert.ok(app.includes('healthymoney-manual-stock-prices'));
   assert.ok(app.includes('View NSE price'));
   assert.ok(app.includes('stockNseDialog'));
-  assert.ok(app.includes('stockNseFrame'));
+  assert.ok(app.includes('stock-nse-embed-fallback'));
+  assert.ok(app.includes('NSE restricts its quote pages from being displayed inside other websites'));
   assert.ok(app.includes('Open on NSE in new tab'));
   assert.ok(app.includes('dialog.showModal'));
   assert.ok(css.includes('.stock-nse-dialog::backdrop'));

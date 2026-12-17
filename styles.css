@@ -2245,3 +2245,11 @@ main#app #blogList article.blog-resource > p {
 .stock-nse-close{min-height:40px;padding:8px 13px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink);font:700 13px var(--font-sans);cursor:pointer}
 .stock-nse-close:hover,.stock-nse-close:focus-visible{background:var(--surface)}
 @media(max-width:600px){.stock-nse-dialog{width:calc(100vw - 16px);max-height:92dvh;border-radius:11px}.stock-nse-dialog-head{padding:13px}.stock-nse-dialog-head h3{font-size:16px}.stock-nse-dialog iframe{height:60dvh;min-height:260px}.stock-nse-dialog-actions{padding:10px;display:grid;grid-template-columns:1fr 1fr}.stock-nse-dialog-actions>*{width:100%;text-align:center}.stock-nse-dialog-actions .stock-quote-link{min-height:42px}}
+
+/* NSE prevents its quote pages from being embedded by third-party sites.
+   Show a useful in-dialog explanation instead of a permanently blank iframe. */
+.stock-nse-embed-fallback{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:34px 28px;text-align:center;background:var(--paper)}
+.stock-nse-fallback-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--surface-subtle);color:var(--navy);font-size:28px;font-weight:800}
+.stock-nse-embed-fallback h4{margin:4px 0 0;color:var(--navy);font:700 19px/1.3 var(--font-sans)}
+.stock-nse-embed-fallback p{max-width:620px;margin:0;color:var(--muted);font:14px/1.6 var(--font-sans)}
+@media(max-width:600px){.stock-nse-embed-fallback{min-height:260px;padding:24px 18px}.stock-nse-embed-fallback h4{font-size:17px}}
