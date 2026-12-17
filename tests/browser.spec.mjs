@@ -191,6 +191,9 @@ test('published stock register provides suggested-price fields and manual NSE qu
  const nseButton=iolCard.locator('.stock-nse-open');
  await expect(nseButton).toHaveText('View NSE price');
  await nseButton.click();
+ // Opening the quote must stay in the current page; only the explicit
+ // "Open on NSE in new tab" link may create another tab.
+ expect(page.context().pages()).toHaveLength(1);
  const nseDialog=page.locator('#stockNseDialog');
  await expect(nseDialog).toBeVisible();
  await expect(nseDialog.locator('#stockNseDialogTitle')).toContainText('IOL Chemicals & Pharmaceuticals');
