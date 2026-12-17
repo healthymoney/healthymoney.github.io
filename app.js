@@ -464,7 +464,7 @@ async function loadStockPerformance(){
       const configResponse=await fetch('data/market-data-config.json');
       if(configResponse.ok){const config=await configResponse.json();marketDataApiUrl=typeof config.apiBaseUrl==='string'?config.apiBaseUrl.trim():'';}
       if(marketDataApiUrl){
-        const quoteResponse=await fetch(marketDataApiUrl.replace(/\\/$/,'')+'/api/market-prices',{headers:{accept:'application/json'}});
+        const quoteResponse=await fetch(marketDataApiUrl.replace(/\/$/,'')+'/api/market-prices',{headers:{accept:'application/json'}});
         if(quoteResponse.ok){const snapshot=await quoteResponse.json();if(snapshot.enabled===true&&Array.isArray(snapshot.quotes)){automaticStockQuotes={};snapshot.quotes.forEach(q=>{const symbol=String(q.symbol||'').toUpperCase(),price=Number(q.price),date=String(q.asOf||snapshot.asOf||'');if(symbol&&Number.isFinite(price)&&price>0&&stockDate(date))automaticStockQuotes[symbol]={price,date,previousClose:q.previousClose??null};});renderStockPerformance();}}
       }
     }catch(error){console.warn('Automatic EOD prices unavailable; retaining manual fallback.',error);}
