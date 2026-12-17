@@ -187,8 +187,17 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
  await expect(page.locator('#stockPriceStatus')).toContainText('Automatic EOD prices are not configured yet');
  await expect(page.locator('#stockPriceStatus')).toContainText('Enter a current price and date as a fallback');
- await expect(page.locator('#stockPerformanceList .stock-quote-link')).toHaveCount(16);
- await expect(iolCard.locator('.stock-quote-link')).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
+ await expect(page.locator('#stockPerformanceList .stock-nse-open')).toHaveCount(16);
+ const nseButton=iolCard.locator('.stock-nse-open');
+ await expect(nseButton).toHaveText('View NSE price');
+ await nseButton.click();
+ const nseDialog=page.locator('#stockNseDialog');
+ await expect(nseDialog).toBeVisible();
+ await expect(nseDialog.locator('#stockNseDialogTitle')).toContainText('Indian Oil Corporation');
+ await expect(nseDialog.locator('#stockNseFrame')).toHaveAttribute('src',/nseindia\\.com\\/get-quotes\\/equity\\?symbol=IOLCP/);
+ await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('href',/nseindia\\.com\\/get-quotes\\/equity\\?symbol=IOLCP/);
+ await nseDialog.getByRole('button',{name:'Close NSE quote'}).click();
+ await expect(nseDialog).not.toBeVisible();
  await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
  await expect(page.locator('#money-stock-performance')).toBeVisible();
 });test('Money Analyzer submenu remains usable on iPad portrait and landscape widths',async({page})=>{
