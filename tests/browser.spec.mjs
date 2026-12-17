@@ -190,18 +190,11 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(page.locator('#stockPerformanceList .stock-nse-open')).toHaveCount(16);
  const nseButton=iolCard.locator('.stock-nse-open');
  await expect(nseButton).toHaveText('View NSE price');
+ const popupPromise=page.waitForEvent('popup');
  await nseButton.click();
- // Opening the quote must stay in the current page; only the explicit
- // "Open on NSE in new tab" link may create another tab.
- expect(page.context().pages()).toHaveLength(1);
- const nseDialog=page.locator('#stockNseDialog');
- await expect(nseDialog).toBeVisible();
- await expect(nseDialog.locator('#stockNseDialogTitle')).toContainText('IOL Chemicals & Pharmaceuticals');
- await expect(nseDialog.locator('.stock-nse-embed-fallback')).toBeVisible();
- await expect(nseDialog).toContainText('NSE restricts its quote pages from being displayed inside other websites');
- await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
- await nseDialog.getByRole('button',{name:'Close NSE quote'}).click();
- await expect(nseDialog).not.toBeVisible();
+ const nsePopup=await popupPromise;
+ await expect(nsePopup).toHaveURL(/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
+ await nsePopup.close();
  await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
  await expect(page.locator('#money-stock-performance')).toBeVisible();
 });test('Money Analyzer submenu remains usable on iPad portrait and landscape widths',async({page})=>{
@@ -243,13 +236,11 @@ test('reader-entered NSE prices calculate and persist the return against publish
  await expect(first).toContainText('₹100.00');
  const nseButton=first.getByRole('button',{name:'View NSE price'});
  await expect(nseButton).toBeVisible();
+ const popupPromise=page.waitForEvent('popup');
  await nseButton.click();
- const nseDialog=page.locator('#stockNseDialog');
- await expect(nseDialog).toBeVisible();
- await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
- await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('target','_blank');
- await nseDialog.getByRole('button',{name:'Close NSE quote'}).click();
- await expect(nseDialog).not.toBeVisible();
+ const nsePopup=await popupPromise;
+ await expect(nsePopup).toHaveURL(/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
+ await nsePopup.close();
  await first.locator('[data-current-price="IOLCP"]').fill('112.50');
  await first.locator('[data-current-date="IOLCP"]').fill('2026-12-16');
  await first.locator('[data-save-stock="IOLCP"]').click();
