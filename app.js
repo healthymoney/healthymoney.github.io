@@ -318,6 +318,8 @@ function renderBlogs(){
 }
 const watchlist=[];try{watchlist.push(...JSON.parse(localStorage.getItem('healthymoney-watchlist')||'[]'))}catch{}
 let stockPerformanceRecords=[];
+let automaticStockQuotes={};
+let marketDataApiUrl='';
 let stockWatchlistView='all',stockWatchlistDate='';
 try{
   stockWatchlistView=localStorage.getItem('healthymoney-stock-watchlist-view')==='date'?'date':'all';
@@ -393,20 +395,24 @@ function renderStockPerformance(){
   const manualPrices=readManualStockPrices();
   let positive=0,negative=0,updated=0;
   records.forEach(r=>{
-    const symbol=String(r.symbol||'').toUpperCase(),saved=manualPrices[symbol]||{};
-    const hasCurrent=Number.isFinite(Number(saved.price))&&Number(saved.price)>0&&Boolean(stockDate(saved.date));
+    const symbol=String(r.symbol||'').toUpperCase(),saved=manualPrices[symbol]||{},automatic=automaticStockQuotes[symbol]||{};
+    const autoValid=Number.isFinite(Number(automatic.price))&&Number(automatic.price)>0&&Boolean(stockDate(automatic.date));
+    const currentPrice=autoValid?Number(automatic.price):Number(saved.price),currentDate=autoValid?automatic.date:saved.date;
+    const hasCurrent=Number.isFinite(currentPrice)&&currentPrice>0&&Boolean(stockDate(currentDate));
     if(hasCurrent)updated++;
     const baseDate=r.suggestedPriceDate||r.referenceDate||r.researchDate;
-    const comparison=hasCurrent&&Number(r.suggestedPrice)>0?calculateStockPerformance(r.suggestedPrice,saved.price,baseDate,saved.date):null;
+    const comparison=hasCurrent&&Number(r.suggestedPrice)>0?calculateStockPerformance(r.suggestedPrice,currentPrice,baseDate,currentDate):null;
     if(comparison){if(comparison.delta>0)positive++;else if(comparison.delta<0)negative++;}
   });
   host.innerHTML=visibleRecords.map(r=>{
     const symbol=String(r.symbol||'').toUpperCase();
     const suggested=Number(r.suggestedPrice),hasSuggested=Number.isFinite(suggested)&&suggested>0;
     const suggestedDate=r.suggestedPriceDate||r.referenceDate||r.researchDate;
-    const saved=manualPrices[symbol]||{};
-    const current=Number(saved.price),hasCurrent=Number.isFinite(current)&&current>0&&Boolean(stockDate(saved.date));
-    const comparison=hasSuggested&&hasCurrent?calculateStockPerformance(suggested,current,suggestedDate,saved.date):null;
+    const saved=manualPrices[symbol]||{},automatic=automaticStockQuotes[symbol]||{};
+    const autoValid=Number.isFinite(Number(automatic.price))&&Number(automatic.price)>0&&Boolean(stockDate(automatic.date));
+    const current=autoValid?Number(automatic.price):Number(saved.price),currentDate=autoValid?automatic.date:saved.date;
+    const hasCurrent=Number.isFinite(current)&&current>0&&Boolean(stockDate(currentDate));
+    const comparison=hasSuggested&&hasCurrent?calculateStockPerformance(suggested,current,suggestedDate,currentDate):null;
     const tone=comparison?comparison.direction:'pending';
     const badgeText=comparison?((comparison.pct>0?'+':'')+comparison.pct.toFixed(2)+'%'):'Awaiting price';
     const changeText=comparison?((comparison.delta>0?'+':'')+stockMoney(comparison.delta)+' ('+(comparison.pct>0?'+':'')+comparison.pct.toFixed(2)+'%)'):'Enter a current price to compare';
@@ -446,9 +452,24 @@ function renderStockPerformance(){
   $('#stockUpdatedCount').textContent=updated;
   const viewStatus=$('#stockWatchlistViewStatus');
   if(viewStatus)viewStatus.textContent=stockWatchlistView==='date'?'Showing '+visibleRecords.length+' stocks published on '+stockDateLabel(stockWatchlistDate)+'. Choose Full watchlist to see every published stock.':'Showing all '+records.length+' stocks across all publication dates.';
-  $('#stockPriceStatus').textContent='Enter one current price per stock and submit. The comparison shows the absolute and percentage change from the dated published reference value. Current prices are reader-entered and saved in this browser only.';
+  $('#stockPriceStatus').textContent='const autoCount=Object.keys(automaticStockQuotes).length;
+  $('#stockPriceStatus').textContent=autoCount?'Latest licensed EOD prices are applied automatically where available; manual entry remains the fallback. Prices are compared with the original dated published reference.':'Automatic EOD prices are not configured yet. Enter a current price and date as a fallback; values are saved only in this browser.';
 }
-function loadStockPerformance(){fetch('data/stock-performance.json').then(response=>{if(!response.ok)throw Error('Could not load stock register');return response.json();}).then(data=>{stockPerformanceRecords=Array.isArray(data.records)?data.records:[];renderStockPerformance();}).catch(()=>{const host=$('#stockPerformanceList');if(host)host.innerHTML='<p class="notice">Stock research records could not be loaded. Please try again later.</p>';});}
+async function loadStockPerformance(){
+  try{
+    const response=await fetch('data/stock-performance.json');if(!response.ok)throw Error('Could not load stock register');
+    const data=await response.json();stockPerformanceRecords=Array.isArray(data.records)?data.records:[];
+    renderStockPerformance();
+    try{
+      const configResponse=await fetch('data/market-data-config.json');
+      if(configResponse.ok){const config=await configResponse.json();marketDataApiUrl=typeof config.apiBaseUrl==='string'?config.apiBaseUrl.trim():'';}
+      if(marketDataApiUrl){
+        const quoteResponse=await fetch(marketDataApiUrl.replace(/\\/$/,'')+'/api/market-prices',{headers:{accept:'application/json'}});
+        if(quoteResponse.ok){const snapshot=await quoteResponse.json();if(snapshot.enabled===true&&Array.isArray(snapshot.quotes)){automaticStockQuotes={};snapshot.quotes.forEach(q=>{const symbol=String(q.symbol||'').toUpperCase(),price=Number(q.price),date=String(q.asOf||snapshot.asOf||'');if(symbol&&Number.isFinite(price)&&price>0&&stockDate(date))automaticStockQuotes[symbol]={price,date,previousClose:q.previousClose??null};});renderStockPerformance();}}
+      }
+    }catch(error){console.warn('Automatic EOD prices unavailable; retaining manual fallback.',error);}
+  }catch(error){const host=$('#stockPerformanceList');if(host)host.innerHTML='<p class="notice">Stock research records could not be loaded. Please try again later.</p>';}
+}
 function renderMoneyResources(){const items=[...(data.blogs||[])].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));$('#moneyResourcesList').innerHTML=items.map(b=>'<article class="blog-resource"><small>'+esc(t('resourceDate'))+': '+esc(b.date)+'</small><h4>'+esc(b.name)+' — '+esc(b.date)+'</h4><p>'+esc(tr(b.description))+'</p><p><strong>'+esc(t('whyFollow'))+':</strong> '+esc(tr(b.whyFollow))+'</p><a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t('visitResource'))+' →</a></article>').join('')}
 function addTicker(){const el=$('#tickerInput'),symbol=String(el.value||'').trim().toUpperCase().replace(/[^A-Z0-9.:-]/g,'').slice(0,24);if(!/^(?:(?:NSE|BSE):)?[A-Z0-9]+(?:\.(?:NS|BO))?$/.test(symbol))return;if(!watchlist.some(x=>x.symbol===symbol))watchlist.push({symbol,move:'',technical:'',fundamental:'',news:'',salesGrowth:'',salesGrowth3Y:'',profitGrowth:'',profitGrowth3Y:'',marketCapCr:'',pe:'',roe5Y:'',source:'',sourceDate:''});el.value='';localStorage.setItem('healthymoney-watchlist',JSON.stringify(watchlist));renderWatchlist();}
 function renderWatchlist(){
