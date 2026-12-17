@@ -171,7 +171,7 @@ test('tablet submenu stays selected until the user chooses another page menu',as
  await expect(submenu).toHaveAttribute('hidden');
 });
 
-test('published stock register provides suggested-price fields and manual NSE quote comparison',async({page})=>{
+test('published stock register provides suggested-price fields and Moneycontrol popup quote comparison',async({page})=>{
  await page.setViewportSize({width:834,height:1194});
  await page.goto('http://127.0.0.1:8000/#money');
  await expect(page.locator('#money-watchlist')).toBeVisible();
@@ -187,17 +187,17 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(page.locator('#stockUpdatedCount')).toHaveText('0');
  await expect(page.locator('#stockPriceStatus')).toContainText('Automatic EOD prices are not configured yet');
  await expect(page.locator('#stockPriceStatus')).toContainText('Enter a current price and date as a fallback');
- await expect(page.locator('#stockPerformanceList .stock-nse-open')).toHaveCount(16);
- const nseButton=iolCard.locator('.stock-nse-open');
- await expect(nseButton).toHaveText('View NSE price');
- await page.route('https://www.nseindia.com/**',route=>route.fulfill({
-  status:200,contentType:'text/html',body:'<!doctype html><title>Mock NSE quote</title>'
+ await expect(page.locator('#stockPerformanceList .stock-moneycontrol-open')).toHaveCount(16);
+ const moneycontrolButton=iolCard.locator('.stock-moneycontrol-open');
+ await expect(moneycontrolButton).toHaveText('View Moneycontrol quote');
+ await page.route('https://www.moneycontrol.com/**',route=>route.fulfill({
+  status:200,contentType:'text/html',body:'<!doctype html><title>Mock Moneycontrol quote</title>'
  }));
  const popupPromise=page.waitForEvent('popup');
- await nseButton.click();
- const nsePopup=await popupPromise;
- await expect(nsePopup).toHaveURL(/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
- await nsePopup.close();
+ await moneycontrolButton.click();
+ const moneycontrolPopup=await popupPromise;
+ await expect(moneycontrolPopup).toHaveURL(/moneycontrol\.com\/india\/stockpricequote\/pharmaceuticals\/iolchemicalspharmaceuticals\/IOL01/);
+ await moneycontrolPopup.close();
  await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
  await expect(page.locator('#money-stock-performance')).toBeVisible();
 });test('Money Analyzer submenu remains usable on iPad portrait and landscape widths',async({page})=>{
@@ -224,7 +224,7 @@ test('published stock register provides suggested-price fields and manual NSE qu
  }
 });
 
-test('reader-entered NSE prices calculate and persist the return against published article reference price',async({page})=>{
+test('reader-entered stock prices calculate and persist the return against published article reference price',async({page})=>{
  await page.route('**/data/stock-performance.json',async route=>{
   const response=await route.fetch();
   const data=await response.json();
@@ -237,16 +237,16 @@ test('reader-entered NSE prices calculate and persist the return against publish
  await page.goto('http://127.0.0.1:8000/#money');
  const first=page.locator('.stock-performance-card[data-stock-symbol="IOLCP"]');
  await expect(first).toContainText('₹100.00');
- const nseButton=first.getByRole('button',{name:'View NSE price'});
- await expect(nseButton).toBeVisible();
- await page.route('https://www.nseindia.com/**',route=>route.fulfill({
-  status:200,contentType:'text/html',body:'<!doctype html><title>Mock NSE quote</title>'
+ const moneycontrolButton=first.getByRole('button',{name:'View Moneycontrol quote'});
+ await expect(moneycontrolButton).toBeVisible();
+ await page.route('https://www.moneycontrol.com/**',route=>route.fulfill({
+  status:200,contentType:'text/html',body:'<!doctype html><title>Mock Moneycontrol quote</title>'
  }));
  const popupPromise=page.waitForEvent('popup');
- await nseButton.click();
- const nsePopup=await popupPromise;
- await expect(nsePopup).toHaveURL(/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
- await nsePopup.close();
+ await moneycontrolButton.click();
+ const moneycontrolPopup=await popupPromise;
+ await expect(moneycontrolPopup).toHaveURL(/moneycontrol\.com\/india\/stockpricequote\/pharmaceuticals\/iolchemicalspharmaceuticals\/IOL01/);
+ await moneycontrolPopup.close();
  await first.locator('[data-current-price="IOLCP"]').fill('112.50');
  await first.locator('[data-current-date="IOLCP"]').fill('2026-12-16');
  await first.locator('[data-save-stock="IOLCP"]').click();
