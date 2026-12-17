@@ -17,6 +17,7 @@ jobs:
           node-version: '22'
       - run: node --check app.js
       - run: node --test tests/*.test.cjs
+      - run: node --test workers/*.test.mjs
       - run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - run: python3 scripts/validate_stock_analysis.py
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
