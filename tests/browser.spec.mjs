@@ -242,7 +242,7 @@ test('reader-entered NSE prices calculate and persist the return against publish
  await nseButton.click();
  const nseDialog=page.locator('#stockNseDialog');
  await expect(nseDialog).toBeVisible();
- await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('href',/nseindia\\.com\\/get-quotes\\/equity\\?symbol=IOLCP/);
+ await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
  await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('target','_blank');
  await nseDialog.getByRole('button',{name:'Close NSE quote'}).click();
  await expect(nseDialog).not.toBeVisible();
