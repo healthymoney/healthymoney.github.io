@@ -195,7 +195,7 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(nseDialog).toBeVisible();
  await expect(nseDialog.locator('#stockNseDialogTitle')).toContainText('IOL Chemicals & Pharmaceuticals');
  await expect(nseDialog.locator('#stockNseFrame')).toHaveAttribute('src',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
- await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('href',/nseindia\\.com\\/get-quotes\\/equity\\?symbol=IOLCP/);
+ await expect(nseDialog.locator('#stockNseNewTab')).toHaveAttribute('href',/nseindia\.com\/get-quotes\/equity\?symbol=IOLCP/);
  await nseDialog.getByRole('button',{name:'Close NSE quote'}).click();
  await expect(nseDialog).not.toBeVisible();
  await expect(page.locator('#stockPerformanceList .market-quote-widget')).toHaveCount(0);
