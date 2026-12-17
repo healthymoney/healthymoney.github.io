@@ -6,6 +6,9 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-24.04
@@ -15,14 +18,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check app.js
-      - run: node --test tests/*.test.cjs
-      - run: node --test workers/*.test.mjs
-      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
-      - run: python3 scripts/validate_stock_analysis.py
-      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
-      - run: npx playwright install --with-deps chromium
-      - run: |
+      - name: Check application JavaScript syntax
+        run: node --check app.js
+      - name: Run application and regression tests
+        run: node --test tests/*.test.cjs
+      - name: Run market-data worker tests
+        run: node --test workers/*.test.mjs
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Validate published stock research data
+        run: python3 scripts/validate_stock_analysis.py
+      - name: Install pinned Playwright test runner
+        run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run browser regression tests
+        run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/healthymoney-http.log 2>&1 &
           SERVER_PID=$!
           for attempt in $(seq 1 30); do
