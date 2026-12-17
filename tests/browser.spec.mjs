@@ -190,6 +190,9 @@ test('published stock register provides suggested-price fields and manual NSE qu
  await expect(page.locator('#stockPerformanceList .stock-nse-open')).toHaveCount(16);
  const nseButton=iolCard.locator('.stock-nse-open');
  await expect(nseButton).toHaveText('View NSE price');
+ await page.route('https://www.nseindia.com/**',route=>route.fulfill({
+  status:200,contentType:'text/html',body:'<!doctype html><title>Mock NSE quote</title>'
+ }));
  const popupPromise=page.waitForEvent('popup');
  await nseButton.click();
  const nsePopup=await popupPromise;
@@ -236,6 +239,9 @@ test('reader-entered NSE prices calculate and persist the return against publish
  await expect(first).toContainText('₹100.00');
  const nseButton=first.getByRole('button',{name:'View NSE price'});
  await expect(nseButton).toBeVisible();
+ await page.route('https://www.nseindia.com/**',route=>route.fulfill({
+  status:200,contentType:'text/html',body:'<!doctype html><title>Mock NSE quote</title>'
+ }));
  const popupPromise=page.waitForEvent('popup');
  await nseButton.click();
  const nsePopup=await popupPromise;
