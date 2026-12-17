@@ -248,8 +248,12 @@ test('published stock register imports only exact published article reference pr
   const app=read('app.js');
   const css=read('styles.css');
   assert.ok(app.includes('healthymoney-manual-stock-prices'));
-  assert.ok(app.includes('View NSE price'));
-  assert.ok(app.includes("window.open(quoteUrl,'healthymoney-nse-'+symbol"));
+  assert.ok(app.includes('View Moneycontrol quote'));
+  assert.ok(app.includes('moneycontrolQuotePaths'));
+  assert.equal(call('moneycontrolQuoteUrl','IOLCP'),'https://www.moneycontrol.com/india/stockpricequote/pharmaceuticals/iolchemicalspharmaceuticals/IOL01');
+  assert.equal(call('moneycontrolQuoteUrl','UNKNOWN'),'');
+  assert.equal(call('moneycontrolQuoteUrl','IOLCP','BSE'),'');
+  assert.ok(app.includes("window.open(quoteUrl,'healthymoney-moneycontrol-'+symbol"));
   assert.ok(app.includes('popup=yes,width=1100,height=800,resizable=yes,scrollbars=yes'));
   assert.ok(app.includes('popup.focus()'));
   assert.ok(!app.includes('stockNseDialog'));
