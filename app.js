@@ -423,7 +423,7 @@ function renderStockPerformance(){
     return '<article class="stock-performance-card stock-performance-compact" data-stock-symbol="'+esc(symbol)+'" data-research-date="'+esc(r.researchDate)+'"><div class="stock-performance-head"><div><h4>'+esc(r.name)+'</h4><small>'+esc(symbol)+' · '+esc(r.exchange||'NSE')+'</small></div><strong class="stock-performance-return '+tone+'">'+esc(badgeText)+'</strong></div><div class="stock-performance-compact-grid"><div class="stock-performance-reference"><span>Published reference value</span><strong>'+(hasSuggested?esc(stockMoney(suggested)):'Not stated')+'</strong><small>'+esc(stockDateLabel(suggestedDate))+'</small></div><div class="stock-performance-change"><span>Change from published reference</span><strong>'+esc(changeText)+'</strong></div><label class="stock-current-field" for="stock-current-'+safeId+'">Current price (₹)<input id="stock-current-'+safeId+'" data-current-price="'+esc(symbol)+'" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="Enter NSE price" value="'+(hasCurrent?esc(String(current)):'')+'" '+(autoValid?'readonly aria-label="Automatically updated EOD price"':'')+'></label><label class="stock-date-field" for="stock-date-'+safeId+'">Price date<input id="stock-date-'+safeId+'" data-current-date="'+esc(symbol)+'" type="date" value="'+(hasCurrent?esc(currentDate):stockLocalDate())+'" '+(autoValid?'readonly':'')+'></label></div><div class="stock-performance-actions"><button type="button" class="stock-save-price" data-save-stock="'+esc(symbol)+'">Submit price</button>'+(hasCurrent?'<button type="button" class="stock-clear-price" data-clear-stock="'+esc(symbol)+'">Clear price</button>':'')+(quoteUrl?'<button type="button" class="stock-quote-link stock-nse-open" data-open-nse="'+esc(symbol)+'">View NSE price</button>':'')+(articleUrl?'<a href="'+esc(articleUrl)+'" target="_blank" rel="noopener noreferrer">Research ↗</a>':'')+(referenceSourceUrl?'<a href="'+esc(referenceSourceUrl)+'" target="_blank" rel="noopener noreferrer">Reference source ↗</a>':'')+'</div><p class="stock-performance-note">Change is calculated against the dated published reference value. '+esc(r.referenceNote||'')+' Enter the latest displayed exchange price and its date; it is stored only in this browser and is not independently verified by HealthyMoney.</p></article>';
   }).join('');
   if(!visibleRecords.length)host.innerHTML='<p class="notice">No published stocks are available for this date.</p>';
-  host.insertAdjacentHTML('beforeend','<dialog id="stockNseDialog" class="stock-nse-dialog" aria-labelledby="stockNseDialogTitle"><div class="stock-nse-dialog-head"><div><h3 id="stockNseDialogTitle">NSE stock quote</h3><p>Official exchange page. If NSE blocks the embedded view, use the new-tab option below.</p></div><form method="dialog"><button type="submit" class="stock-nse-close" aria-label="Close NSE quote">Close ✕</button></form></div><section class="stock-nse-embed-fallback" aria-live="polite"><span class="stock-nse-fallback-icon" aria-hidden="true">↗</span><h4>View the official NSE quote</h4><p>NSE restricts its quote pages from being displayed inside other websites, so the live exchange page cannot load inside this pop-up.</p><p>Your pop-up is working. Open the official NSE page in a new tab to view the live quote, then return here and close this window.</p></section><div class="stock-nse-dialog-actions"><a id="stockNseNewTab" class="stock-quote-link" href="https://www.nseindia.com/" target="_blank" rel="noopener noreferrer">Open on NSE in new tab ↗</a><form method="dialog"><button type="submit" class="stock-nse-close">Close</button></form></div></dialog>');
+
   if(!host._stockTrackerBound){
     host.addEventListener('click',event=>{
       const openQuote=event.target.closest('[data-open-nse]');
@@ -431,15 +431,13 @@ function renderStockPerformance(){
         const symbol=openQuote.getAttribute('data-open-nse');
         const record=stockPerformanceRecords.find(r=>String(r.symbol||'').toUpperCase()===symbol);
         const quoteUrl=record?exchangeQuoteUrl(symbol,record.exchange):'';
-        const dialog=host.querySelector('#stockNseDialog');
-        const external=host.querySelector('#stockNseNewTab');
-        if(!quoteUrl||!dialog||!external)return;
-        host.querySelector('#stockNseDialogTitle').textContent=(record.name||symbol)+' · NSE quote';
-        external.href=quoteUrl;
-        // Keep the exchange view inside HealthyMoney. Never fall back to opening
-        // the quote automatically in another tab; that is an explicit user choice.
-        if(typeof dialog.showModal==='function')dialog.showModal();
-        else dialog.setAttribute('open','');
+        if(!quoteUrl)return;
+        // Open the official NSE page directly from this user click. The popup
+        // feature requests a separate resizable browser window on desktop.
+        // Mobile browsers may present the same request as a tab.
+        const popup=window.open(quoteUrl,'healthymoney-nse-'+symbol,
+          'popup=yes,width=1100,height=800,resizable=yes,scrollbars=yes');
+        if(popup)popup.focus();
         return;
       }
       const button=event.target.closest('[data-save-stock],[data-clear-stock]');if(!button)return;
